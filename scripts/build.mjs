@@ -8,6 +8,7 @@ import { HOME_UI } from '../src/home-ui.mjs';
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const snapshot = JSON.parse(read('data/catalog-snapshot.json'));
+const bundled = globalThis.CatalogView.bundledPlugins(snapshot);
 const json = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
 const site = 'https://browallia.github.io/';
 const meta = {
@@ -23,11 +24,11 @@ for (const page of ['home', 'shop']) {
     const c = COPY[lang];
     return [lang, { ...meta[lang], attr: c.langAttr, title: isShop ? SHOP_UI[lang].title : meta[lang].title,
       description: isShop ? c.shop.sub : c.hero.lead,
-      socialImage: `${site}${isShop ? 'assets/avatar.png' : c.hero.img}`,
+      socialImage: `${site}${isShop ? 'assets/avatar.png' : c.hero.img.replace(/\.webp$/, '.jpg')}`,
       ui: isShop ? SHOP_UI[lang] : { pause: c.hero.loopCtrl, play: HOME_UI[lang].play },
     }];
   }));
-  const render = isShop ? (lang) => shop(lang, snapshot.plugins) : home;
+  const render = isShop ? (lang) => shop(lang, bundled) : home;
   const title = escapeHtml(info.en.title);
   const desc = escapeHtml(info.en.description);
   const output = `<!doctype html>
@@ -47,6 +48,7 @@ for (const page of ['home', 'shop']) {
   <meta property="og:description" content="${desc}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${info.en.socialImage}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <link rel="stylesheet" href="${prefix}styles/base.css">

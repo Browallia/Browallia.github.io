@@ -1,15 +1,6 @@
 {
   "neko-plugin-apple-health": {
-    "category": 1,
     "icon": "heart",
-    "name": {
-      "zh": "苹果健康同步",
-      "en": "Apple Health Sync"
-    },
-    "description": {
-      "zh": "同步 iPhone 与 Apple Watch 睡眠、心率与运动记录，支持 WebDAV 同步与健康早报生成。",
-      "en": "Syncs iPhone & Apple Watch sleep, heart rate, and workouts via WebDAV or webhook for daily briefs."
-    },
     "tags": {
       "zh": [
         "健康数据",
@@ -22,16 +13,7 @@
     }
   },
   "neko-plugin-custom-theme": {
-    "category": 2,
     "icon": "palette",
-    "name": {
-      "zh": "自定义主题引擎",
-      "en": "Custom Theme Engine"
-    },
-    "description": {
-      "zh": "纯静态外观扩展，无需后端 Python 代码，支持配色令牌、字体、质感预设与本地壁纸，内置安全恢复模式。",
-      "en": "Pure static UI extension with no backend code—color tokens, typography, presets, and safe recovery."
-    },
     "tags": {
       "zh": [
         "零权限 · 纯静态",
@@ -44,16 +26,7 @@
     }
   },
   "neko-plugin-bark": {
-    "category": 3,
     "icon": "bell",
-    "name": {
-      "zh": "Bark iOS 推送",
-      "en": "Bark iOS Push"
-    },
-    "description": {
-      "zh": "订阅领域事件，将待办提醒、后台流水线完成及待审批确认项推送至已配对 iOS Bark 客户端。",
-      "en": "Subscribes to domain events to push reminders, finished pipelines, and approvals to iOS Bark."
-    },
     "tags": {
       "zh": [
         "通知推送",
@@ -66,16 +39,7 @@
     }
   },
   "neko-plugin-tunnel": {
-    "category": 3,
     "icon": "globe",
-    "name": {
-      "zh": "远程连接（跨网隧道）",
-      "en": "Remote Tunnel"
-    },
-    "description": {
-      "zh": "将本机 Neko 映射为受控 HTTPS 入口（Tailscale / Cloudflare），配合一次性二维码完成移动端配对。",
-      "en": "Exposes local Neko over HTTPS via Tailscale or Cloudflare with one-time QR codes for PWA pairing."
-    },
     "tags": {
       "zh": [
         "远程隧道",
@@ -88,16 +52,7 @@
     }
   },
   "neko-plugin-custom-providers": {
-    "category": 4,
     "icon": "sliders",
-    "name": {
-      "zh": "自定义 AI 模型接入",
-      "en": "Custom AI Providers"
-    },
-    "description": {
-      "zh": "基于 runtime_provider 接口接入 OpenAI / Anthropic 兼容网关、本机推理服务或独立 Codex 配置。",
-      "en": "Connects OpenAI/Anthropic-compatible gateways, local servers, or isolated Codex profiles via SDK."
-    },
     "tags": {
       "zh": [
         "runtime_provider",
@@ -110,16 +65,7 @@
     }
   },
   "neko-plugin-dev-projects": {
-    "category": 4,
     "icon": "code",
-    "name": {
-      "zh": "研发项目与桌面伴侣",
-      "en": "Dev Projects & Companion"
-    },
-    "description": {
-      "zh": "聚合多仓库研发进度、待决策事项与验收记录，按需注入每日简报与话题空间。",
-      "en": "Aggregates multi-repo milestones, pending decisions, and verification results into daily briefs."
-    },
     "tags": {
       "zh": [
         "研发协作",

@@ -7,7 +7,7 @@
   const all = (selector) => root.querySelectorAll(selector);
   const sheetViewport = matchMedia('(max-width: 760px)');
   const key = 'neko.site.devices.v1';
-  const snapshot = JSON.parse(document.querySelector('#catalog-snapshot').textContent).plugins;
+  const snapshot = view.bundledPlugins(JSON.parse(document.querySelector('#catalog-snapshot').textContent));
   let plugins = snapshot;
   let query = '';
   let category = 0;
@@ -65,7 +65,7 @@
     else sheet.replaceChildren();
     for (const selector of ['.inspector', '[data-sheet-content]']) {
       const details = find(`${selector} .package-info`);
-      if (details && p) { details.dataset.id = p.id; if (opened.includes(selector)) details.open = true; }
+      if (details && opened.includes(selector)) details.open = true;
     }
     if (action) (inspector.querySelector(`[${action}]`) || inspector.querySelector('.ins-cta'))?.focus({ preventScroll: true });
     find('.neko-status').classList.toggle('configured', Boolean(devices.active));

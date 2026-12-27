@@ -9,6 +9,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const origin = process.env.SITE_URL || 'http://127.0.0.1:8703';
 const screenshots = process.env.SCREENSHOTS_DIR;
 const snapshot = JSON.parse(readFileSync(new URL('../data/catalog-snapshot.json', import.meta.url)));
+const upstream = process.env.UPSTREAM_CATALOG ? JSON.parse(readFileSync(process.env.UPSTREAM_CATALOG)) :
+  { catalog_version: snapshot.catalog_version, default_locale: snapshot.default_locale, plugins: snapshot.plugins };
 const catalog = 'https://raw.githubusercontent.com/Browallia/neko-plugins/main/catalog.json';
 const registry = 'https://raw.githubusercontent.com/Browallia/neko-plugins/main/registry.json';
 const browser = await chromium.launch();
@@ -24,7 +26,7 @@ async function context(width, locale = 'en-US') {
     p.on('pageerror', (err) => errors.push(err.message));
     p.on('response', (res) => { if (res.status() >= 400 && res.url().startsWith(origin)) errors.push(`${res.status()} ${res.url()}`); });
     p.on('requestfailed', (req) => { if (req.url().startsWith(origin) && req.failure()?.errorText !== 'net::ERR_ABORTED') errors.push(`${req.failure()?.errorText} ${req.url()}`); });
-    p.on('console', (msg) => { if (msg.type() === 'error' && msg.location().url !== catalog) errors.push(msg.text()); });
+    p.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
   });
   return ctx;
 }
@@ -54,14 +56,27 @@ try {
   for (const width of [1440, 390]) {
     const isMobile = width === 390;
     const ctx = await context(width, 'zh-CN');
-    await ctx.route(catalog, (route) => route.abort());
+    await ctx.addInitScript((url) => {
+      const fetchPage = globalThis.fetch.bind(globalThis);
+      globalThis.fetch = (resource, options) => {
+        if (resource !== url) return fetchPage(resource, options);
+        globalThis.catalogFetchFailed = true;
+        return Promise.reject(new TypeError('Simulated offline catalog fetch'));
+      };
+    }, catalog);
     const p = await ctx.newPage();
     await p.goto(`${origin}/`);
     assert.equal(await p.locator('html').getAttribute('lang'), 'zh-CN');
+    assert.equal(await p.locator('meta[name="twitter:card"]').getAttribute('content'), 'summary_large_image');
     for (const lang of ['zh', 'en']) {
       await language(p, lang);
       await widthOK(p, `home-${width}-${lang}`);
       assert.match(await p.locator('.stage-img').getAttribute('src'), lang === 'zh' ? /hero-showcase\.webp$/ : /hero-showcase-en\.webp$/);
+      const image = new URL(await p.locator('meta[property="og:image"]').getAttribute('content'));
+      assert.equal(image.pathname, lang === 'zh' ? '/assets/hero-showcase.jpg' : '/assets/hero-showcase-en.jpg');
+      const social = await ctx.request.get(`${origin}${image.pathname}`);
+      assert.equal(social.headers()['content-type'], 'image/jpeg');
+      assert.equal((await social.body()).subarray(0, 3).toString('hex'), 'ffd8ff');
       await capture(p, `home-${width}-${lang}`);
     }
     for (const [i, image] of ['hero-showcase', 'tide-wiki-graph', 'tide-subtask-board'].entries()) {
@@ -87,6 +102,7 @@ try {
     assert.equal(await faq.getAttribute('open'), null);
     await p.locator('.hero-actions a[href="plugins/"]').click();
     assert.equal(await p.locator('html').getAttribute('lang'), 'zh-CN');
+    assert.equal(await p.evaluate(() => globalThis.catalogFetchFailed), true);
     const search = p.locator('[data-search]');
     const inspector = isMobile ? '[data-dialog=sheet]' : '.inspector';
     assert.equal(await p.locator('.pcard').count(), 6);
@@ -134,6 +150,7 @@ try {
       await device.locator('[name=label]').fill(label);
       await save.click();
     }
+    assert.equal(await p.locator(`${inspector} .package-info`).getAttribute('open'), '');
     assert.equal(await p.locator(`${inspector} [data-import]`).getAttribute('href'), `https://neko.example.test/base/#plugins/import?source=official&id=${devId}`);
     await p.locator(`${inspector} .target-val`).click();
     assert.equal(await device.locator('[data-device-index]').count(), 2);
@@ -158,32 +175,109 @@ try {
     await ctx.close();
   }
 
-  const ctx = await context(1440, 'fr-FR');
-  // A delayed response proves the snapshot is rendered before remote enrichment.
-  let respond;
-  const release = new Promise((resolve) => { respond = resolve; });
-  await ctx.route(catalog, async (r) => {
-    await release;
-    await r.fulfill({ json: { plugins: snapshot.plugins.map((p, i) => ({ ...p, downloads: [1400, 0, null, -1, 6.5, '99'][i] })) } });
-  });
-  const p = await ctx.newPage();
-  await p.goto(`${origin}/plugins/`);
-  assert.equal(await p.locator('html').getAttribute('lang'), 'en');
-  assert.equal(await p.locator('.pcard').count(), 6);
-  assert.equal(await p.locator('.pcard-meta').filter({ hasText: '↓' }).count(), 0);
-  respond();
-  await p.locator('.pcard-meta').filter({ hasText: '↓ 1.4k' }).waitFor();
-  assert.equal(await p.locator('.pcard-meta').filter({ hasText: '↓' }).count(), 1);
-  await p.evaluate((data) => {
-    const candidate = { ...data[0], version: '9.0.0', download_url: `dist/${data[0].id}-9.0.0.tar.gz`,
-      name: { en: '<img src=x onerror=alert(1)>', zh: '示例' } };
-    const view = globalThis.CatalogView;
-    const refreshed = view.reconcile({ plugins: [candidate] }, data);
-    if (!refreshed[0].remote || refreshed[0].version !== '9.0.0') throw Error('Valid metadata update rejected');
-    if (view.cards(refreshed, '', 'en', { install: 'Install' }).includes('<img src=x')) throw Error('Remote markup unescaped');
-    if (view.reconcile({ plugins: [{ ...candidate, permissions: undefined }] }, data)) throw Error('Incomplete release accepted');
-  }, snapshot.plugins);
-  await ctx.close();
+  const source = upstream.plugins.find((p) => p.id === 'neko-plugin-apple-health');
+  const newId = `catalog-${'x'.repeat(40)}`;
+  function release(plugin, id, version, sha256, downloads, names) {
+    const download_url = new URL(`dist/${encodeURIComponent(`${id}-${version}.tar.gz`)}`, catalog).href;
+    const i18n = Object.fromEntries(Object.entries(plugin.i18n).map(([locale, fields]) => [locale, {
+      ...fields, name: names[locale], version, sha256, download_url, downloads,
+      docs_url: fields.docs_url.replaceAll(plugin.id, id),
+      readme_url: fields.readme_url.replaceAll(plugin.id, id),
+      source_url: fields.source_url.replaceAll(plugin.id, id),
+    }]));
+    return { id, ...i18n['zh-CN'], i18n };
+  }
+  const upgraded = release(source, source.id, '0.7.4-rc.1+build.2', 'a'.repeat(64), 1400,
+    { 'zh-CN': '苹果健康同步新版', en: 'Apple Health Sync Update' });
+  const names = { 'zh-CN': '新增目录插件', en: 'New Catalog Plugin <img src=x onerror=alert(1)>' };
+  const added = release(source, newId, '1.0.0', 'b'.repeat(64), 0, names);
+  const invalidIds = [`${newId}x`, 'ab'].map((id) => release(source, id, added.version, added.sha256, 0, names));
+  const changed = { ...upstream, plugins: [...upstream.plugins.map((plugin, i) => plugin.id === upgraded.id ? upgraded :
+    { ...plugin, downloads: [null, -1, 6.5, '99'][i % 4] }), added] };
+  for (const width of [1440, 390]) {
+    const mobile = width === 390;
+    const ctx = await context(width, 'fr-FR');
+    const inspector = mobile ? '[data-dialog=sheet]' : '.inspector';
+    let remote = upstream;
+    let releaseRequest;
+    await ctx.route(catalog, async (route) => {
+      if (releaseRequest) await releaseRequest;
+      await route.fulfill({ json: remote });
+    });
+    const p = await ctx.newPage();
+    await p.goto(`${origin}/plugins/`);
+    if (mobile) await p.locator(`[data-pick="${source.id}"]`).click();
+    await p.locator(`${inspector} .ins-sec-title`).filter({ hasText: 'remote catalog' }).waitFor();
+    assert.equal(await p.locator('.pcard').count(), upstream.plugins.length);
+    assert.match(await p.locator(`${inspector} .perm-list`).innerText(), /Reads and writes the plugin's own credential vault/);
+
+    remote = changed;
+    let respond;
+    releaseRequest = new Promise((resolve) => { respond = resolve; });
+    await p.reload();
+    assert.equal(await p.locator('.pcard').count(), snapshot.plugins.length);
+    assert.equal(await p.locator('.pcard-meta').filter({ hasText: '↓' }).count(), 0);
+    if (mobile) await p.locator(`[data-pick="${source.id}"]`).click();
+    const details = p.locator(`${inspector} .package-info`);
+    await details.locator('summary').click();
+    respond();
+    const newCard = p.locator(`[data-card="${newId}"]`);
+    await newCard.waitFor();
+    assert.equal(await p.locator('.pcard').count(), upstream.plugins.length + 1);
+    assert.equal(await details.getAttribute('open'), '');
+    assert.equal(await p.locator(`${inspector} h2`).innerText(), upgraded.i18n.en.name);
+    assert.equal(await details.locator('a').getAttribute('href'), upgraded.download_url);
+    assert.deepEqual(await details.locator('dd').allTextContents(), [upgraded.id, upgraded.sha256]);
+    assert.match(await p.locator(`${inspector} .ins-meta`).innerText(), /contributors · ↓ 1\.4k · v0\.7\.4-rc\.1\+build\.2/);
+    assert.equal(await p.locator('.pcard-meta').filter({ hasText: '↓' }).count(), 1);
+    await widthOK(p, `remote upgrade ${width}`);
+
+    if (mobile) await p.keyboard.press('Escape');
+    await p.locator('[data-category="1"]').click();
+    assert.equal(await p.locator('.pcard').count(), 2);
+    await p.locator('[data-search]').fill(added.i18n['zh-CN'].name);
+    assert.equal(await p.locator('.pcard').count(), 1);
+    await newCard.locator('[data-pick]').click();
+    assert.equal(await newCard.locator('img').count(), 0);
+    assert.equal(await p.locator(`${inspector} h2`).innerText(), added.i18n.en.name);
+    assert.equal(await newCard.locator('.pcard-desc').innerText(), added.i18n.en.summary);
+    assert.equal(await newCard.locator('.ptag').innerText(), added.i18n.en.category_label);
+    await language(p, 'zh', mobile ? '[data-dialog=sheet]' : '.topbar');
+    assert.equal(await p.locator(`${inspector} h2`).innerText(), added.i18n['zh-CN'].name);
+    assert.equal(await newCard.locator('.pcard-desc').innerText(), added.i18n['zh-CN'].summary);
+    assert.equal(await newCard.locator('.ptag').innerText(), added.i18n['zh-CN'].category_label);
+    assert.match(await p.locator(`${inspector} .perm-list`).innerText(), /读写插件专属凭证库/);
+    await details.locator('summary').click();
+    assert.deepEqual(await details.locator('dd').allTextContents(), [added.id, added.sha256]);
+    await p.locator(`${inspector} .ins-cta`).click();
+    await p.locator('[data-dialog=devices] [name=url]').fill('http://127.0.0.1:8000');
+    await p.locator('[data-dialog=devices] [type=submit]').click();
+    assert.equal(await details.getAttribute('open'), '');
+    assert.equal(await p.locator(`${inspector} [data-import]`).getAttribute('href'),
+      `http://127.0.0.1:8000/#plugins/import?source=official&id=${newId}`);
+    await widthOK(p, `remote added plugin ${width}`);
+
+    await p.evaluate(({ upstream, added, invalidIds }) => {
+      const view = globalThis.CatalogView;
+      const invalid = [
+        ...invalidIds,
+        { ...added, official: false }, { ...added, sha256: 'bad' },
+        { ...added, download_url: `${added.download_url}?x` },
+        { ...added, download_url: added.download_url.replace('raw.githubusercontent.com', 'evil.test') },
+        { ...added, i18n: { ...added.i18n, en: null } },
+        { ...added, i18n: { ...added.i18n, en: { ...added.i18n.en, permissions_summary: null } } },
+        upstream.plugins[0],
+      ];
+      for (const entry of invalid) {
+        if (view.reconcile({ ...upstream, plugins: [...upstream.plugins, entry] }, [])) throw Error('Invalid release accepted');
+      }
+      if (invalidIds.some(({ id }) => view.importUrl('https://example.org', id))) {
+        throw Error('Invalid deep-link plugin ID accepted');
+      }
+    }, { upstream, added, invalidIds });
+    console.log(`${width}px: upstream catalog, delayed upgrade + 48-character new ID, bilingual details, preserved package state, download spacing, strict archive and ID validation`);
+    await ctx.close();
+  }
   const clockCtx = await context(1440);
   const clockPage = await clockCtx.newPage({});
   await clockPage.emulateMedia({ reducedMotion: 'no-preference' });
@@ -196,7 +290,9 @@ try {
   assert.equal(await clockPage.locator('[data-view="1"]').getAttribute('aria-pressed'), 'true');
   await clockCtx.close();
   const smoke = await context(1024);
-  await smoke.route(catalog, (r) => r.abort());
+  await smoke.route(catalog, (route) => route.fulfill({
+    contentType: 'application/json', body: 'malformed JSON',
+  }));
   const local = await smoke.newPage();
   for (const width of widthContext) {
     await local.setViewportSize({ width, height: 900 });
@@ -214,7 +310,7 @@ try {
   assert.equal(await local.locator('html').getAttribute('lang'), 'zh-CN');
   await smoke.close();
   assert.deepEqual(errors, []);
-  console.log(`PASS: ${checks} width checks, fetch failure + delayed enrichment, download-count rules, 10s playback/pause, 0 console/page errors (except expected raw GitHub fallback), 0 local resource errors.`);
+  console.log(`PASS: ${checks} width checks, fetch failure + delayed upstream refresh, download-count rules, 10s playback/pause, 0 console/page errors, 0 local resource errors.`);
 } finally {
   await browser.close();
 }
