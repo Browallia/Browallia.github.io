@@ -24,7 +24,9 @@ function demoControl(label, className) {
 }
 
 function demoVideo(lang, index, label, stage = false) {
-  return `<video class="demo-video" data-demo${stage ? ' data-stage-video' : ''} muted loop playsinline preload="metadata" poster="${demoAssets(DEMOS[index], lang).poster}" aria-label="${escapeHtml(label)}" width="1280" height="720"></video>`;
+  return `<div class="demo-frame">
+    <video class="demo-video" data-demo${stage ? ' data-stage-video' : ''} muted loop playsinline webkit-playsinline preload="metadata" poster="${demoAssets(DEMOS[index], lang).poster}" aria-label="${escapeHtml(label)}"></video>
+  </div>`;
 }
 
 export function home(lang) {

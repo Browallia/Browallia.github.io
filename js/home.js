@@ -5,6 +5,7 @@
   const queries = (selector) => [...root.querySelectorAll(selector)];
   const demos = JSON.parse(document.querySelector('#home-demos').textContent);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const visibleThreshold = 0.1;
   const playback = [null, null, null];
   let players = [];
   let activeView = 0;
@@ -18,23 +19,32 @@
     button.classList.toggle('playing', playing);
   }
 
-  function syncPlayer(player) {
+  function syncPlayer(player, userGesture = false) {
     const { video, index } = player;
-    const shouldPlay = (playback[index] ?? !motion.matches) && player.visible && !document.hidden;
+    const shouldPlay = (playback[index] ?? !motion.matches) && (player.visible || userGesture) && !document.hidden;
     if (shouldPlay === player.playing) return;
     player.playing = shouldPlay;
     updateControl(player, shouldPlay);
     if (!shouldPlay) {
+      player.pending = null;
       video.pause();
       return;
     }
     if (!video.firstElementChild) {
       const { sources } = demos[site.lang][index === 0 ? activeView : index];
-      for (const { src, type } of sources) {
+      const candidates = sources.filter(({ type }) => video.canPlayType(type));
+      if (!candidates.length) {
+        failPlayback(player);
+        return;
+      }
+      for (const [i, { src, type }] of candidates.entries()) {
         const source = document.createElement('source');
         source.src = src;
         source.type = type;
-        if (src === sources.at(-1).src) source.addEventListener('error', () => failPlayback(player, source));
+        // A failed earlier candidate still has a fallback.
+        if (i === candidates.length - 1) source.addEventListener('error', () => {
+          if (source.parentNode === video) failPlayback(player);
+        });
         video.append(source);
       }
       video.load();
@@ -42,14 +52,13 @@
     const pending = video.play();
     player.pending = pending;
     pending.catch((error) => {
-      if (error.name !== 'AbortError' && player.pending === pending) failPlayback(player, video.firstElementChild);
+      if (error.name !== 'AbortError' && player.pending === pending) failPlayback(player);
     });
   }
 
-  function failPlayback(player, source) {
-    if (!source?.isConnected || !player.playing) return;
+  function failPlayback(player) {
+    if (!player.video.isConnected || !player.playing) return;
     playback[player.index] = false;
-    syncPlayer(player);
     resetVideo(player);
   }
 
@@ -67,10 +76,10 @@
     for (const entry of entries) {
       const player = players.find(({ video }) => video === entry.target);
       if (!player) continue;
-      player.visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      player.visible = entry.isIntersecting && entry.intersectionRatio >= visibleThreshold;
       syncPlayer(player);
     }
-  }, { threshold: 0.25 });
+  }, { threshold: visibleThreshold });
 
   function showView(index) {
     activeView = index;
@@ -90,11 +99,17 @@
     players = queries('[data-demo-player]').map((element, index) => {
       const video = element.querySelector('[data-demo]');
       const button = element.querySelector('[data-demo-toggle]');
+      video.defaultMuted = true;
+      video.muted = true;
       video.addEventListener('playing', () => video.classList.add('has-frame'));
-      observer.observe(video);
-      return { video, button, index, visible: false, playing: false };
+      const player = { video, button, index, visible: false, playing: false, pending: null };
+      video.addEventListener('error', () => {
+        if (video.error) failPlayback(player);
+      });
+      return player;
     });
-    showView(activeView);
+    if (activeView !== 0) showView(activeView);
+    for (const { video } of players) observer.observe(video);
   }
 
   function showInstall(index, focus = false) {
@@ -127,11 +142,7 @@
     } else if (button.hasAttribute('data-demo-toggle')) {
       const player = players.find((item) => item.button === button);
       playback[player.index] = !player.playing;
-      if (playback[player.index]) {
-        const bounds = player.video.getBoundingClientRect();
-        player.visible = bounds.bottom > 0 && bounds.top < innerHeight;
-      }
-      syncPlayer(player);
+      syncPlayer(player, true);
     } else if (button.hasAttribute('data-install')) showInstall(Number(button.dataset.install));
     else if (button.hasAttribute('data-copy-code')) site.copy(button.parentElement.querySelector('code').textContent, button);
   });

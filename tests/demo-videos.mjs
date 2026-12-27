@@ -46,12 +46,25 @@ for (const lang of ['en', 'zh']) {
 async function advancing(page, video) {
   const videoElement = await video.elementHandle();
   await page.waitForFunction(el => el.readyState >= 2 && !el.paused && el.currentTime > 0.17, videoElement);
-  const { duration, width, height, muted, loop, playsInline } = await video.evaluate(el => ({
+  const { duration, width, height, muted, defaultMuted, loop, playsInline } = await video.evaluate(el => ({
     duration: el.duration, width: el.videoWidth, height: el.videoHeight,
-    muted: el.muted, loop: el.loop, playsInline: el.playsInline,
+    muted: el.muted, defaultMuted: el.defaultMuted, loop: el.loop, playsInline: el.playsInline,
   }));
   assert.ok(duration >= 9.5 && duration <= 10.5);
-  assert.deepEqual([width, height, muted, loop, playsInline], [1280, 720, true, true, true]);
+  assert.deepEqual([width, height, muted, defaultMuted, loop, playsInline], [1280, 720, true, true, true, true]);
+}
+
+async function videoFrame(video) {
+  const { width, height, frameWidth, frameHeight, fit } = await video.evaluate(el => {
+    const video = el.getBoundingClientRect();
+    const frame = el.parentElement.getBoundingClientRect();
+    return { width: video.width, height: video.height, frameWidth: frame.width,
+      frameHeight: frame.height, fit: getComputedStyle(el).objectFit };
+  });
+  assert.ok(width > 0 && height > 0);
+  assert.ok(Math.abs(width - height * 16 / 9) < 1, `Expected a 16:9 video, got ${width}×${height}`);
+  assert.deepEqual([width, height, fit], [frameWidth, frameHeight, 'contain']);
+  return { width, height };
 }
 
 async function paused(page, video) {
@@ -110,6 +123,8 @@ for (const [engine, width, mobile] of viewports) {
       }
     }
     await page.goto(origin + '/?lang=en');
+    await advancing(page, stage);
+    assert.ok((await videoFrame(stage)).height <= 520);
     for (const lang of ['en', 'zh']) {
       await language(lang).click();
       if (lang === 'zh') assert.equal(await tab(2).getAttribute('aria-pressed'), 'true');
@@ -163,8 +178,11 @@ for (const [engine, width, mobile] of viewports) {
       await paused(page, video);
       assert.equal(await video.locator('source').count(), 0);
       assert.notEqual(await video.getAttribute('poster'), null);
+      assert.equal(await video.getAttribute('webkit-playsinline'), '');
+      const posterFrame = await videoFrame(video);
       await control.click();
       await advancing(page, video);
+      assert.deepEqual(await videoFrame(video), posterFrame);
     }
     assert.deepEqual(errors, []);
     console.log(`${engine.name()} ${width}px: all demos, controls, locales, reduced motion and viewport playback passed`);
@@ -182,6 +200,30 @@ try {
   await advancing(page, stage);
   assert.match(await stage.evaluate(el => el.currentSrc), /demo-main-chat-en\.mp4$/);
   console.log('Chromium: MP4 fallback advances when WebM cannot be decoded');
+
+  const blocked = await fallbackBrowser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await blocked.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    let refuseAutoplay = true;
+    HTMLMediaElement.prototype.play = function () {
+      if (refuseAutoplay) {
+        refuseAutoplay = false;
+        document.documentElement.dataset.autoplayBlocked = 'true';
+        return Promise.reject(new DOMException('Autoplay blocked for test', 'NotAllowedError'));
+      }
+      return play.call(this);
+    };
+  });
+  await blocked.goto(origin + '/?lang=en');
+  const blockedStage = blocked.locator('[data-stage-video]');
+  await blocked.locator('html[data-autoplay-blocked]').waitFor();
+  await blocked.waitForFunction(() => !document.querySelector('[data-stage-video] source'));
+  await paused(blocked, blockedStage);
+  const posterFrame = await videoFrame(blockedStage);
+  await blocked.locator('.stage-ctrl').click();
+  await advancing(blocked, blockedStage);
+  assert.deepEqual(await videoFrame(blockedStage), posterFrame);
+  console.log('Chromium 390px: blocked autoplay preserves the poster and a tap starts playback');
 } finally {
   await fallbackBrowser.close();
 }

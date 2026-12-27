@@ -5,7 +5,7 @@ export const DEMOS = [
 ];
 
 export const demoFormats = [
-  { extension: 'webm', type: 'video/webm' },
+  { extension: 'webm', type: 'video/webm; codecs="vp9"' },
   { extension: 'mp4', type: 'video/mp4' },
 ];
 

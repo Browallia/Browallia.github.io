@@ -20,7 +20,7 @@ export const COPY = {
       cta: "快速部署",
     },
     hero: {
-      eyebrow: "v1.6.0 · Apache-2.0 开源 · 自部署 Personal Agent",
+      eyebrow: "v1.7.0 · Apache-2.0 开源 · 自部署 Personal Agent",
       h1: "自部署 Personal Agent<br/>与本地 AI 工作台",
       lead: "轻量主会话承接即时对话与决策，多模型异步编排后台任务，长期偏好与知识沉淀为本地 Markdown 与 Living Wiki。",
       ctaPrimary: "快速部署",
@@ -55,7 +55,7 @@ export const COPY = {
       h2: "可控的长期记忆与偏好系统",
       sub: "明文落盘 · 全链路生效 · 溯源回滚",
       sliceA: {
-        userMsg: "整理 v1.6.0 发布说明，直接输出完整变更清单，并派 Claude 做文案审校。",
+        userMsg: "整理 v1.7.0 发布说明，直接输出完整变更清单，并派 Claude 做文案审校。",
         replyText: "已按 behavior.md「结论先行」规范整理 4 项核心变更，文案审校已异步派发至 Claude；代码差异核对按路由偏好交由 Codex 执行。",
         citeLabel: "命中记忆",
         cites: ["behavior.md · 结论先行", "routing · 代码任务 → Codex"],
@@ -208,7 +208,7 @@ export const COPY = {
       cta: "Quick Start",
     },
     hero: {
-      eyebrow: "v1.6.0 · Apache-2.0 · Local-First Personal Agent",
+      eyebrow: "v1.7.0 · Apache-2.0 · Local-First Personal Agent",
       h1: "Self-hosted Personal Agent<br/>& local AI workbench.",
       lead: "A lightweight main thread for live decisions, async multi-model orchestration in the background, and long-term memory stored as local Markdown & a Living Wiki.",
       ctaPrimary: "Quick Start",
@@ -243,7 +243,7 @@ export const COPY = {
       h2: "Traceable long-term memory & preference system",
       sub: "Plain Markdown · End-to-end routing · Reversible",
       sliceA: {
-        userMsg: "Draft the v1.6.0 release notes as a full changelog, and dispatch copy review to Claude.",
+        userMsg: "Draft the v1.7.0 release notes as a full changelog, and dispatch copy review to Claude.",
         replyText: "Compiled 4 key changes following behavior.md (conclusion-first) and dispatched copy review to Claude in the background. Code verification remains routed to Codex.",
         citeLabel: "Cited",
         cites: ["behavior.md · conclusion-first", "routing · code → Codex"],

@@ -129,15 +129,26 @@
 .compat-models .dot {
   color: var(--line);
 }
-.demo-video {
+.demo-frame {
+  position: relative;
   width: 100%;
-  height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: contain;
+  overflow: hidden;
   background: #efeae0;
+}
+.stage-frame .demo-frame {
+  /* Keep the stage within 520px vertically by limiting its 16:9 width. */
+  max-width: calc(520px * 16 / 9);
+  margin-inline: auto;
+}
+.demo-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   display: block;
 }
-[data-stage-video] { max-height: 520px; }
 @media (prefers-reduced-motion: no-preference) {
   .demo-video.has-frame { animation: demo-reveal 160ms ease-out; }
 }
