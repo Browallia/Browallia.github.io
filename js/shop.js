@@ -34,7 +34,10 @@
     const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     return plugins.filter((p) => {
       if (category && category !== p.category) return false;
-      const haystack = [p.id, p.author, p.name.en, p.name.zh, p.description.en, p.description.zh, ...p.tags.en, ...p.tags.zh].join(' ').toLowerCase();
+      const haystack = [p.id, p.author, p.marketName, p.name.en, p.name.zh, p.displayName?.en, p.displayName?.zh,
+        p.upstreamSummary.en, p.upstreamSummary.zh, p.upstreamCategory.en, p.upstreamCategory.zh,
+        p.description?.en, p.description?.zh, ...(p.tags?.en ?? []), ...(p.tags?.zh ?? []),
+        site.ui.catalogCategories[p.category - 1], site.ui.catalogFallback[p.category - 1]].join(' ').toLowerCase();
       return words.every((word) => haystack.includes(word));
     });
   }
@@ -164,6 +167,7 @@
       saveAddresses();
       dialog('devices').close();
     } else if (button?.hasAttribute('data-instructions') && selected()) {
+      find('[data-how-name]').textContent = selected().marketName ?? selected().name[site.lang];
       find('[data-how-id]').textContent = selectedId;
       find('[data-how-path]').textContent = selectedId;
       dialog('instructions').showModal();

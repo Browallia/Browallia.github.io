@@ -56,11 +56,16 @@ export function shop(lang, plugins) {
   <dialog class="settings-dialog" data-dialog="instructions" aria-labelledby="how-title">
     <div class="dialog-head"><h2 id="how-title">${ui.howTitle}</h2>${close(ui)}</div>
     <p>${ui.howIntro}</p>
-    <div class="how-field"><span>${ui.howSource}</span><code>${view.reg}</code><button type="button" class="btn btn-secondary" data-copy-source>${ui.copySource}</button></div>
-    <div class="how-field"><span>${ui.howId}</span><code data-how-id></code><button type="button" class="btn btn-secondary" data-copy-id>${ui.copyId}</button></div>
-    <p>${ui.howTerminal}</p>
-    <pre class="how-command"><code>git clone ${PLUGINS}.git
+    <div class="how-field"><span>${ui.howName}</span><strong data-how-name></strong></div>
+    <details class="package-info">
+      <summary>${ui.howAdvanced}</summary>
+      <p>${ui.howSourceIntro}</p>
+      <div class="how-field"><span>${ui.howSource}</span><code>${view.reg}</code><button type="button" class="btn btn-secondary" data-copy-source>${ui.copySource}</button></div>
+      <div class="how-field"><span>${ui.packageId}</span><code data-how-id></code><button type="button" class="btn btn-secondary" data-copy-id>${ui.copyId}</button></div>
+      <p>${ui.howTerminal}</p>
+      <pre class="how-command"><code>git clone ${PLUGINS}.git
 # ${ui.folder}: neko-plugins/plugins/<span data-how-path></span></code></pre>
+    </details>
     <p class="dialog-note">${ui.trust}</p>
   </dialog>`;
 }

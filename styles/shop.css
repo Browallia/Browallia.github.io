@@ -122,8 +122,8 @@ body { background: var(--bg-paper); }
   margin-bottom: 13px;
   white-space: nowrap;
 }
-.ins-meta a { color: var(--teal); font-weight: 600; flex-shrink: 0; }
 .ins-sec-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.ins-description { font-size: 13px; line-height: 1.48; color: var(--ink-2); margin-bottom: 10px; }
 .perm-list {
   display: flex;
   flex-direction: column;
@@ -132,10 +132,6 @@ body { background: var(--bg-paper); }
   border-bottom: 1px solid var(--line-soft);
   margin-bottom: 13px;
 }
-.perm-row { display: flex; align-items: flex-start; gap: 8px; }
-.perm-row svg { color: var(--teal); flex-shrink: 0; margin-top: 2px; }
-.perm-row strong { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); }
-.perm-row span { font-size: 12px; line-height: 1.42; color: var(--ink-2); }
 .target-row {
   display: flex;
   align-items: center;
@@ -183,7 +179,6 @@ body { background: var(--bg-paper); }
 .ins-meta > span { min-width: 0; }
 .ins-body, .ins-head h2, .settings-dialog { overflow-wrap: anywhere; }
 .ins-sec-title, .perm-list { margin-bottom: 8px; }
-.perm-row strong { margin-bottom: 3px; }
 .perm-tokens { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; }
 .perm-tokens li { padding: 1px 5px; border-radius: 4px; color: var(--ink-2); background: var(--bg-band); font-size: 11px; min-width: 0; }
 .no-perms { font-size: 12px; color: var(--ink-2); }
@@ -191,6 +186,7 @@ body { background: var(--bg-paper); }
 .package-info summary { cursor: pointer; }
 .package-info dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 8px 0; font-size: 11px; overflow-wrap: anywhere; }
 .package-info p { margin-top: 4px; }
+.package-info ul { padding-left: 16px; margin: 4px 0 8px; overflow-wrap: anywhere; }
 .package-info a { color: var(--teal); text-decoration: underline; }
 .target-label { flex-shrink: 0; }
 .target-val { text-align: right; min-width: 0; display: inline; text-decoration: underline; text-decoration-color: var(--line); }

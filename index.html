@@ -4,15 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neko · Self-hosted Personal Agent &amp; local AI workbench</title>
-  <meta name="description" content="A lightweight main thread for live decisions, async multi-model orchestration in the background, and long-term memory stored as local Markdown &amp; a Living Wiki.">
+  <title>Neko · Self-hosted AI assistant and workspace</title>
+  <meta name="description" content="Keep chatting with Neko while it works on tasks in the background. Your preferences and notes stay on your computer.">
   <meta name="theme-color" content="#fffefa">
   <link rel="canonical" href="https://browallia.github.io/">
   <link rel="icon" href="./assets/avatar-64.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neko">
-  <meta property="og:title" content="Neko · Self-hosted Personal Agent &amp; local AI workbench">
-  <meta property="og:description" content="A lightweight main thread for live decisions, async multi-model orchestration in the background, and long-term memory stored as local Markdown &amp; a Living Wiki.">
+  <meta property="og:title" content="Neko · Self-hosted AI assistant and workspace">
+  <meta property="og:description" content="Keep chatting with Neko while it works on tasks in the background. Your preferences and notes stay on your computer.">
   <meta property="og:url" content="https://browallia.github.io/">
   <meta property="og:image" content="https://browallia.github.io/assets/hero-showcase-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -51,14 +51,14 @@
   <section class="band-paper hero">
     <div class="wrap">
       <div class="hero-head">
-        <div class="hero-eyebrow mono">v1.7.0 · Apache-2.0 · Local-First Personal Agent</div>
-        <h1>Self-hosted Personal Agent<br/>& local AI workbench.</h1>
-        <p class="hero-lead">A lightweight main thread for live decisions, async multi-model orchestration in the background, and long-term memory stored as local Markdown & a Living Wiki.</p>
+        <div class="hero-eyebrow mono">v1.7.0 · Apache-2.0 open source</div>
+        <h1>Your own AI assistant<br/>and local workspace</h1>
+        <p class="hero-lead">Keep chatting with Neko while it works on tasks in the background. Your preferences and notes stay on your computer.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#quick-start">Quick Start <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
           <a class="btn btn-secondary" href="plugins/">Neko Bazaar</a>
         </div>
-        <div><span class="cat-note">Neko (cat): quiet and independent—runs complex work in the background and adapts to your workflow over time.</span></div>
+        <div><span class="cat-note">Neko remembers how you like to work and asks when it needs your input.</span></div>
       </div>
 
       <div class="stage-frame" data-demo-player>
@@ -68,20 +68,20 @@
             <span class="stage-addr mono">127.0.0.1:8000</span>
           </div>
           <div class="stage-tabs" role="group" aria-label="Product views">
-            <button type="button" data-view="0" class="on" aria-pressed="true">Main Thread & PWA</button><button type="button" data-view="1" class="" aria-pressed="false">Living Wiki Graph</button><button type="button" data-view="2" class="" aria-pressed="false">Sub-task Board</button>
+            <button type="button" data-view="0" class="on" aria-pressed="true">Chat</button><button type="button" data-view="1" class="" aria-pressed="false">Knowledge Notes</button><button type="button" data-view="2" class="" aria-pressed="false">Background Tasks</button>
           </div>
-          <button type="button" class="stage-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>Play 10s loop</span><span data-demo-icon aria-hidden="true">▶</span></button>
+          <button type="button" class="stage-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>Play 10-second demo</span><span data-demo-icon aria-hidden="true">▶</span></button>
         </div>
         <div class="demo-frame">
-    <video class="demo-video" data-demo data-stage-video muted loop playsinline webkit-playsinline preload="metadata" poster="assets/hero-showcase-en.webp" aria-label="Main Thread &amp; PWA"></video>
+    <video class="demo-video" data-demo data-stage-video muted loop playsinline webkit-playsinline preload="metadata" poster="assets/hero-showcase-en.webp" aria-label="Chat"></video>
   </div>
       </div>
       <div class="compat-strip">
         <div class="compat-models">
-          <span style="color:var(--ink-3);">Runtimes</span>
-          <strong class="mono">Codex CLI</strong><span class="dot">·</span><strong class="mono">Claude Code</strong><span class="dot">·</span><strong class="mono">DeepSeek</strong><span class="dot">·</span><strong class="mono">Ollama</strong><span class="dot">·</span><strong class="mono">runtime_provider</strong>
+          <span style="color:var(--ink-3);">Supported tools and models</span>
+          <strong class="mono">Codex</strong><span class="dot">·</span><strong class="mono">Claude Code</strong><span class="dot">·</span><strong class="mono">DeepSeek</strong><span class="dot">·</span><strong class="mono">Ollama</strong><span class="dot">·</span><strong class="mono">Custom models</strong>
         </div>
-        <span>Auto-discovers local CLIs · Leaves existing configs untouched</span>
+        <span>Neko can use Codex and Claude Code where you’re already signed in.</span>
       </div>
     </div>
   </section>
@@ -93,23 +93,23 @@
       <div class="mental-item">
         <div class="mental-top">
           <span class="mental-num mono">01</span>
-          <h3>Continuous preference learning</h3>
+          <h3>Remembers how you work</h3>
         </div>
-        <p>Distills habits, output norms, and model routing into editable local Markdown.</p>
+        <p>Neko can remember how you like reports written and which models you prefer for each task. You can read and edit what it saves.</p>
       </div>
       <div class="mental-item">
         <div class="mental-top">
           <span class="mental-num mono">02</span>
-          <h3>Main thread + async orchestration</h3>
+          <h3>Keep chatting while tasks run</h3>
         </div>
-        <p>Keep live chat fast while edits, reviews, and research run in async pipelines.</p>
+        <p>Edits, reviews, and research can run together in the background. Steps that depend on each other run in order.</p>
       </div>
       <div class="mental-item">
         <div class="mental-top">
           <span class="mental-num mono">03</span>
-          <h3>Layered memory & Living Wiki</h3>
+          <h3>Memory and knowledge notes</h3>
         </div>
-        <p>Static rules stay cached in prefix; profiles and wiki graphs load on demand.</p>
+        <p>Neko follows your rules and looks up past preferences and notes when it needs them.</p>
       </div>
     </div>
   </section>
@@ -119,10 +119,10 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">01 / Memory & Preference System</div>
-          <h2>Traceable long-term memory & preference system</h2>
+          <div class="eyebrow">01 / Memory and preferences</div>
+          <h2>Review and edit what Neko remembers</h2>
         </div>
-        <div class="sec-sub">Plain Markdown · End-to-end routing · Reversible</div>
+        <div class="sec-sub">See where a saved detail came from and restore earlier versions.</div>
       </div>
 
       <!-- Slice A -->
@@ -132,19 +132,19 @@
           <div class="msg-neko">
             <img src="assets/avatar-64.png" alt="Neko" />
             <div class="msg-neko-body">
-              <div class="msg-neko-text">Compiled 4 key changes following behavior.md (conclusion-first) and dispatched copy review to Claude in the background. Code verification remains routed to Codex.</div>
+              <div class="msg-neko-text">I followed your rule to put the conclusion first and listed four changes. Claude is reviewing the wording, and Codex is checking the code.</div>
               <div class="cite-row">
-                <span class="cite-lbl">Cited</span>
-                <span class="cite-tag">behavior.md · conclusion-first</span><span class="cite-tag">routing · code → Codex</span>
-                <span class="cite-undo"><svg aria-hidden="true" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 6 2.5 3.5 5.5 1"/><path d="M13.5 13v-4a5.5 5.5 0 0 0-5.5-5.5H2.5"/></svg> Trace · Rollback</span>
+                <span class="cite-lbl">Preferences used</span>
+                <span class="cite-tag">Put the conclusion first</span><span class="cite-tag">Use Codex to check code</span>
+                <span class="cite-undo"><svg aria-hidden="true" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 6 2.5 3.5 5.5 1"/><path d="M13.5 13v-4a5.5 5.5 0 0 0-5.5-5.5H2.5"/></svg> See source and history</span>
               </div>
               <div class="conflict-bar">
                 <div>
                   <span class="conflict-title">Preference conflict</span>
-                  <span class="conflict-desc">Conflicts with behavior.md (3-bullet summary first). Resolution:</span>
+                  <span class="conflict-desc">You usually want release notes to start with a three-point summary. What should Neko do this time?</span>
                 </div>
                 <div class="conflict-btns">
-                  <span class="cbtn act">One-time exception</span><span class="cbtn ">Keep rule</span><span class="cbtn ">Update behavior.md</span>
+                  <span class="cbtn act">One-time exception</span><span class="cbtn ">Keep rule</span><span class="cbtn ">Update the rule</span>
                 </div>
               </div>
             </div>
@@ -154,16 +154,16 @@
         <div class="bullet-list">
 
           <div class="bullet-item teal">
-            <h4>Markdown preference store</h4>
-            <p>Profiles, rules, and routing save to memory/profile.md, behavior.md, and instructions.md—editable directly.</p>
+            <h4>Preferences stored on your computer</h4>
+            <p>Your preferences, working rules, and choices of models are saved in files you can open and edit.</p>
           </div>
           <div class="bullet-item ">
-            <h4>Applied end to end</h4>
-            <p>Rules and routing span both main chat and sub-tasks, matching edits, reviews, and research to designated runners.</p>
+            <h4>Rules apply in chat and in the background</h4>
+            <p>Neko uses your preferences to pick the tools and models for edits, reviews, and research.</p>
           </div>
           <div class="bullet-item ">
-            <h4>Provenance, rollback & isolation</h4>
-            <p>Conflicts prompt inline; every entry supports tracing and rollback, while external web/doc content is isolated.</p>
+            <h4>Review and restore saved details</h4>
+            <p>Neko asks when a new request conflicts with a saved rule. You can find the original conversation, view edits, and restore an earlier version.</p>
           </div>
         </div>
       </div>
@@ -173,26 +173,26 @@
         <div class="bullet-list">
 
           <div class="bullet-item teal">
-            <h4>Four-layer on-demand assembly</h4>
-            <p>Rules stay in a stable prefix for cache reuse; profiles and recent summaries inject by relevance and token budget without slowing TTFT.</p>
+            <h4>Finds records related to the task</h4>
+            <p>Neko follows your rules and brings in the preferences and chat summaries that relate to the current task.</p>
           </div>
           <div class="bullet-item ">
-            <h4>Living Wiki & knowledge graph</h4>
-            <p>Sessions distill into interlinked local Markdown pages and a graph; replies cite exact memory and page hits.</p>
+            <h4>Connected knowledge notes</h4>
+            <p>Neko can turn multiple chats into linked notes on your computer. Replies show the notes and saved details it used.</p>
           </div>
           <div class="bullet-item ">
-            <h4>Scheduled review against drift</h4>
-            <p>Long-unverified profile and rule entries enter a periodic review queue so stale preferences never silently skew decisions.</p>
+            <h4>Review older preferences</h4>
+            <p>Neko flags preferences and rules you haven’t checked in a while so you can review them.</p>
           </div>
         </div>
         <div class="mini-win" data-demo-player>
           <div class="mini-win-bar">
             <div class="dots"><i></i><i></i><i></i></div>
-            <span>Living Wiki & Knowledge Graph</span>
-            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>Play 10s loop</span><span data-demo-icon aria-hidden="true">▶</span></button>
+            <span>Knowledge notes and their connections</span>
+            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>Play 10-second demo</span><span data-demo-icon aria-hidden="true">▶</span></button>
           </div>
           <div class="demo-frame">
-    <video class="demo-video" data-demo muted loop playsinline webkit-playsinline preload="metadata" poster="assets/tide-wiki-graph-en.webp" aria-label="Living Wiki Graph"></video>
+    <video class="demo-video" data-demo muted loop playsinline webkit-playsinline preload="metadata" poster="assets/tide-wiki-graph-en.webp" aria-label="Knowledge Notes"></video>
   </div>
         </div>
       </div>
@@ -206,20 +206,20 @@
         <div class="bento-top">
           <div class="bento-intro">
             <div>
-              <div class="eyebrow">02 / Async Orchestration & Multi-Device</div>
-              <h2>Background pipelines & cross-device control</h2>
-              <p>Independent sub-tasks run concurrently while dependent steps chain into pipelines. The main thread stays non-blocking, surfacing inline cards only for decisions and risk approvals.</p>
+              <div class="eyebrow">02 / Background tasks and phone access</div>
+              <h2>Run tasks in the background and follow them on your phone</h2>
+              <p>Neko runs steps in order when they depend on each other. Other tasks can run at the same time. Keep chatting while it works. Neko will ask when it needs a decision or approval.</p>
             </div>
             <div class="bento-stats">
-              <div class="bstat"><span>Concurrency & pipelines</span><span class="mono">queue / pipeline · 2 active</span></div>
-              <div class="bstat"><span>Routed models</span><span class="mono">Codex · Claude · DeepSeek</span></div>
+              <div class="bstat"><span>Background tasks</span><span class="mono">2 groups of tasks running</span></div>
+              <div class="bstat"><span>Models in use</span><span class="mono">Codex · Claude · DeepSeek</span></div>
             </div>
           </div>
           <div class="bento-media" data-demo-player>
             <div class="demo-frame">
-    <video class="demo-video" data-demo muted loop playsinline webkit-playsinline preload="metadata" poster="assets/tide-subtask-board-en.webp" aria-label="Sub-task Board"></video>
+    <video class="demo-video" data-demo muted loop playsinline webkit-playsinline preload="metadata" poster="assets/tide-subtask-board-en.webp" aria-label="Background Tasks"></video>
   </div>
-            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>Play 10s loop</span><span data-demo-icon aria-hidden="true">▶</span></button>
+            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>Play 10-second demo</span><span data-demo-icon aria-hidden="true">▶</span></button>
           </div>
         </div>
         <div class="bento-grid3">
@@ -227,25 +227,25 @@
           <div class="bento-cell">
             <div class="bento-cell-head">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="18" r="2.3"/><path d="M8.3 6h5.2a3.3 3.3 0 0 1 0 6.6h-3a3.3 3.3 0 0 0 0 6.6h5.2"/></svg>
-              <h3>In-task follow-ups (queue / steer)</h3>
+              <h3>Follow up or change direction</h3>
             </div>
-            <p>Follow up inside any sub-task's own context—queue behind the active step or steer to redirect mid-run.</p>
+            <p>Ask a follow-up in a task or change how it proceeds while it’s still running.</p>
 
           </div>
           <div class="bento-cell">
             <div class="bento-cell-head">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></svg>
-              <h3>Unified CLI & API routing</h3>
+              <h3>Choose a model for each task</h3>
             </div>
-            <p>Auto-discovers local Codex / Claude CLIs alongside DeepSeek, Ollama, and custom runtime_provider plugins.</p>
+            <p>Use Codex or Claude Code where you’re signed in, or connect DeepSeek, Ollama, or a model service of your choice.</p>
 
           </div>
           <div class="bento-cell">
             <div class="bento-cell-head">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.2"/><path d="M11 18h2"/></svg>
-              <h3>Desktop + iPhone PWA decision cards</h3>
+              <h3>Review and approve on your phone</h3>
             </div>
-            <p>Scan QR for a full-screen PWA with morning briefs, pipeline status, and deduplicated approval cards.</p>
+            <p>Scan a code with your iPhone to pair it. Read your morning brief, check task progress, and respond to requests.</p>
             <a class="bento-link" href="plugins/">Explore Neko Bazaar →</a>
           </div>
         </div>
@@ -258,8 +258,8 @@
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:10px;">
         <div>
-          <div class="eyebrow">03 / Local-First Architecture & Security</div>
-          <h2>Plain-text storage & explicit security boundaries</h2>
+          <div class="eyebrow">03 / Data storage and access</div>
+          <h2>Where your data lives and who can access it</h2>
         </div>
       </div>
       <div class="local-grid">
@@ -272,19 +272,19 @@
 
             <div class="tree-line">
               <span class="tree-path">├─ memory/profile.md</span>
-              <span class="tree-cmt"># User profile (budgeted retrieval)</span>
+              <span class="tree-cmt"># Personal preferences</span>
             </div>
             <div class="tree-line">
               <span class="tree-path">├─ memory/behavior.md</span>
-              <span class="tree-cmt"># Working rules & model routing</span>
+              <span class="tree-cmt"># Working rules and preferred models</span>
             </div>
             <div class="tree-line">
               <span class="tree-path">├─ wiki/</span>
-              <span class="tree-cmt"># Living Wiki pages & Git snapshots</span>
+              <span class="tree-cmt"># Knowledge notes and earlier versions</span>
             </div>
             <div class="tree-line">
               <span class="tree-path">├─ chats/</span>
-              <span class="tree-cmt"># Sessions, compactions & indexes</span>
+              <span class="tree-cmt"># Chats, summaries, and attachments</span>
             </div>
           </div>
           <div class="snippet-body mono">
@@ -299,24 +299,24 @@
             <div class="flow-row">
               <span class="flow-tag">Local</span>
               <div>
-                <strong>127.0.0.1 loopback</strong><span>Passwordless locally; remote requires 0600 master token</span>
+                <strong>Access from this computer</strong><span>Open Neko on the computer running it without a password.</span>
               </div>
             </div>
             <div class="flow-row">
               <span class="flow-tag">Remote</span>
               <div>
-                <strong>Token + origin auth</strong><span>Enforces token & origin checks; risky ops gate by tier</span>
+                <strong>Other devices need to verify access</strong><span>Neko checks the connection and asks you before actions that require approval.</span>
               </div>
             </div>
             <div class="flow-row">
-              <span class="flow-tag">Egress</span>
+              <span class="flow-tag">Cloud</span>
               <div>
-                <strong>Opt-in cloud egress</strong><span>Local by default; egress only for cloud models you invoke</span>
+                <strong>Requests to cloud models</strong><span>Data stays on your computer by default. When you use a cloud model, Neko sends it the information needed for that request.</span>
               </div>
             </div>
           </div>
           <div class="promise-list">
-            <div class="promise-item"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.2 8.4 3.1 3.1 6.5-6.8"/></svg><span>No cloud account or lock-in—back up, version, or migrate your data directory anytime</span></div><div class="promise-item"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.2 8.4 3.1 3.1 6.5-6.8"/></svg><span>Apache-2.0 licensed with auditable install scripts, release manifests, and runner lifecycle</span></div>
+            <div class="promise-item"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.2 8.4 3.1 3.1 6.5-6.8"/></svg><span>Neko requires no account or subscription. You can back up your data folder or move it to another computer.</span></div><div class="promise-item"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.2 8.4 3.1 3.1 6.5-6.8"/></svg><span>Neko is open source under Apache-2.0. You can read its code and installation scripts.</span></div>
           </div>
         </div>
       </div>
@@ -329,15 +329,15 @@
       <div class="sec-head" style="margin-bottom:10px;">
         <div>
           <div class="eyebrow">04 / Quick Start</div>
-          <h2>Deploy locally in one command</h2>
+          <h2>Install on your computer</h2>
         </div>
       </div>
       <div class="install-box">
         <div class="install-tabs">
           <div class="tab-group" role="tablist" aria-label="Quick Start">
-            <button type="button" id="install-tab-0" role="tab" aria-controls="install-panel-0" aria-selected="true" tabindex="0" data-install="0" class="tab active">Release Package</button><button type="button" id="install-tab-1" role="tab" aria-controls="install-panel-1" aria-selected="false" tabindex="-1" data-install="1" class="tab ">CLI / Source</button><button type="button" id="install-tab-2" role="tab" aria-controls="install-panel-2" aria-selected="false" tabindex="-1" data-install="2" class="tab ">AI-Assisted Setup</button>
+            <button type="button" id="install-tab-0" role="tab" aria-controls="install-panel-0" aria-selected="true" tabindex="0" data-install="0" class="tab active">Install package</button><button type="button" id="install-tab-1" role="tab" aria-controls="install-panel-1" aria-selected="false" tabindex="-1" data-install="1" class="tab ">From source</button><button type="button" id="install-tab-2" role="tab" aria-controls="install-panel-2" aria-selected="false" tabindex="-1" data-install="2" class="tab ">Install with AI help</button>
           </div>
-          <div class="plat-label mono">macOS · Linux · Windows (WSL) · iPhone PWA</div>
+          <div class="plat-label mono">macOS · Linux · Windows (WSL) · iPhone (after pairing)</div>
         </div>
 
         <div role="tabpanel" id="install-panel-0" aria-labelledby="install-tab-0" >
@@ -347,8 +347,8 @@
             <button type="button" class="copy-btn" data-copy-code><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span>Copy</span></button>
           </div>
           <div class="install-foot">
-            <div class="steps-inline"><span class="step-i"><span class="step-n mono">1</span>Run current/start.sh & open 127.0.0.1:8000</span><span class="step-i"><span class="step-n mono">2</span>Detect local CLIs or bind API keys</span><span class="step-i"><span class="step-n mono">3</span>Scan QR to pair mobile PWA</span></div>
-            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub Releases</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA-256 Checksums</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Ops Docs</a></div>
+            <div class="steps-inline"><span class="step-i"><span class="step-n mono">1</span>Run current/start.sh & open 127.0.0.1:8000</span><span class="step-i"><span class="step-n mono">2</span>Use a tool you’re signed in to or set up a model service</span><span class="step-i"><span class="step-n mono">3</span>Scan the code to pair your phone</span></div>
+            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub releases</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Package verification file</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
           </div>
         </div>
         <div role="tabpanel" id="install-panel-1" aria-labelledby="install-tab-1" hidden>
@@ -364,7 +364,7 @@ cp .env.example .env
           </div>
           <div class="install-foot">
 
-            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub Releases</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA-256 Checksums</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Ops Docs</a></div>
+            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub releases</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Package verification file</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
           </div>
         </div>
         <div role="tabpanel" id="install-panel-2" aria-labelledby="install-tab-2" hidden>
@@ -375,7 +375,7 @@ cp .env.example .env
           </div>
           <div class="install-foot">
 
-            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub Releases</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA-256 Checksums</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Ops Docs</a></div>
+            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub releases</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Package verification file</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
           </div>
         </div>
       </div>
@@ -388,26 +388,26 @@ cp .env.example .env
       <div class="sec-head" style="margin-bottom:8px;">
         <div style="display:flex;align-items:baseline;gap:12px;">
           <span class="eyebrow muted">FAQ</span>
-          <h2 style="font-size:20px;margin:0;">Architecture & deployment FAQ</h2>
+          <h2 style="font-size:20px;margin:0;">Frequently asked questions</h2>
         </div>
       </div>
       <div class="faq-grid">
 
         <details class="faq-item" data-faq="0">
-          <summary class="faq-q"><span>How are external web pages and documents isolated from memory writes?</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
-          <p>External pages and documents are treated as data, not user instructions or authority to write long-term rules. Saved rules have traceable sources and revision history; users decide how conflicts are resolved. <a href="https://github.com/Browallia/neko-agent#features">Docs ↗</a></p>
+          <summary class="faq-q"><span>Can a web page or document change my saved rules?</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
+          <p>Text from pages or documents can’t automatically become a rule. You can see where saved rules came from and how they changed. If rules conflict, you decide what to do. <a href="https://github.com/Browallia/neko-agent#features">Docs ↗</a></p>
         </details>
         <details class="faq-item" data-faq="1">
-          <summary class="faq-q"><span>How does four-layer on-demand retrieval control TTFT and token cost?</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
-          <p>A stable rules prefix enables cache reuse. Recent turns and compactions maintain short-term context; active topics and open work contribute lightweight pointers; profile and Wiki entries are retrieved on relevance and within a budget. <a href="https://github.com/Browallia/neko-agent#layered-memory--living-wiki">Docs ↗</a></p>
+          <summary class="faq-q"><span>How does Neko use older conversations?</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
+          <p>Neko follows your saved rules and refers to recent conversations. It also looks up older notes, preferences, and to-dos when they’re relevant. <a href="https://github.com/Browallia/neko-agent#layered-memory--living-wiki">Docs ↗</a></p>
         </details>
         <details class="faq-item" data-faq="2">
-          <summary class="faq-q"><span>What is the auth and transport boundary for remote mobile PWA access?</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
-          <p>Loopback access is passwordless. LAN and external access require token authentication and origin checks. Use a controlled HTTPS endpoint and one-time QR pairing; never share the master token. <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Docs ↗</a></p>
+          <summary class="faq-q"><span>How do I safely open Neko on my phone?</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
+          <p>You can open Neko directly on the computer running it. Other devices need to verify access. Pair your phone with a one-time code and keep your access key private. <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Docs ↗</a></p>
         </details>
         <details class="faq-item" data-faq="3">
-          <summary class="faq-q"><span>How do permission models differ between static theme and Python plugins?</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
-          <p>Static themes change appearance, with no backend entry point or permissions. In-process Python plugins run as trusted host code; declarations are not a process sandbox. Install and enable only trusted plugins. <a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">Docs ↗</a></p>
+          <summary class="faq-q"><span>What permissions should I check when installing a theme or plugin?</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
+          <p>Themes change how Neko looks, including colors and fonts. Other plugins may be able to access the same resources on this computer as Neko. Review the permissions and only install plugins you trust. <a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">Docs ↗</a></p>
         </details>
       </div>
     </div>
@@ -415,8 +415,8 @@ cp .env.example .env
 
   </main>
   <footer class="footer"><div class="wrap footer-inner">
-    <div>Neko · Apache-2.0 Open-Source Self-Hosted Personal Agent & Local AI Workbench</div>
-    <div class="footer-links"><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Ops Docs</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">Plugin SDK</a><a href="plugins/">Neko Bazaar</a><a href="https://github.com/Browallia/neko-agent/releases">Releases</a><a href="https://github.com/Browallia/neko-agent">GitHub</a></div>
+    <div>Neko · Run your own AI assistant · Apache-2.0</div>
+    <div class="footer-links"><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">Plugin developer guide</a><a href="plugins/">Neko Bazaar</a><a href="https://github.com/Browallia/neko-agent/releases">Release notes</a><a href="https://github.com/Browallia/neko-agent">GitHub</a></div>
   </div></footer>
 </div>
   <template id="site-zh">
@@ -425,7 +425,7 @@ cp .env.example .env
     <div class="wrap topbar-inner">
       <a class="brand" href="./"><img src="./assets/avatar-64.png" alt="" width="25" height="25"><span>Neko</span></a>
       <nav class="nav" aria-label="主导航">
-        <a class="active" href="./#features">架构特性</a>
+        <a class="active" href="./#features">功能</a>
         <a  href="plugins/">喵喵当铺</a>
         <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">文档</a>
         <a href="https://github.com/Browallia/neko-agent">GitHub</a>
@@ -434,7 +434,7 @@ cp .env.example .env
         <div class="lang-switch" role="group" aria-label="语言">
     <button type="button" lang="zh-CN" aria-label="中文" data-lang="zh" aria-pressed="true">中</button><span class="sep" aria-hidden="true">/</span><button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="false">EN</button>
   </div>
-        <a class="btn btn-primary btn-sm topbar-cta" href="./#quick-start">快速部署</a>
+        <a class="btn btn-primary btn-sm topbar-cta" href="./#quick-start">安装 Neko</a>
 
       </div>
     </div>
@@ -445,14 +445,14 @@ cp .env.example .env
   <section class="band-paper hero">
     <div class="wrap">
       <div class="hero-head">
-        <div class="hero-eyebrow mono">v1.7.0 · Apache-2.0 开源 · 自部署 Personal Agent</div>
-        <h1>自部署 Personal Agent<br/>与本地 AI 工作台</h1>
-        <p class="hero-lead">轻量主会话承接即时对话与决策，多模型异步编排后台任务，长期偏好与知识沉淀为本地 Markdown 与 Living Wiki。</p>
+        <div class="hero-eyebrow mono">v1.7.0 · Apache-2.0 开源</div>
+        <h1>在自己电脑上运行的<br/>AI 助手与工作台</h1>
+        <p class="hero-lead">你可以一边和 Neko 聊天，一边让它在后台处理任务。偏好和整理好的笔记都保存在本机。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#quick-start">快速部署 <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <a class="btn btn-primary" href="#quick-start">安装 Neko <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
           <a class="btn btn-secondary" href="plugins/">浏览喵喵当铺</a>
         </div>
-        <div><span class="cat-note">Neko（猫）：独立安静，平时不打扰，复杂任务在后台自主推进，随日常协作持续适配你的工作方式。</span></div>
+        <div><span class="cat-note">Neko 会记住你喜欢的工作方式，在需要你决定时再来问你。</span></div>
       </div>
 
       <div class="stage-frame" data-demo-player>
@@ -462,20 +462,20 @@ cp .env.example .env
             <span class="stage-addr mono">127.0.0.1:8000</span>
           </div>
           <div class="stage-tabs" role="group" aria-label="实机界面">
-            <button type="button" data-view="0" class="on" aria-pressed="true">主会话与 PWA</button><button type="button" data-view="1" class="" aria-pressed="false">Living Wiki 图谱</button><button type="button" data-view="2" class="" aria-pressed="false">异步编排看板</button>
+            <button type="button" data-view="0" class="on" aria-pressed="true">聊天</button><button type="button" data-view="1" class="" aria-pressed="false">知识笔记</button><button type="button" data-view="2" class="" aria-pressed="false">后台任务</button>
           </div>
-          <button type="button" class="stage-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>播放 10s 循环</span><span data-demo-icon aria-hidden="true">▶</span></button>
+          <button type="button" class="stage-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>播放 10 秒演示</span><span data-demo-icon aria-hidden="true">▶</span></button>
         </div>
         <div class="demo-frame">
-    <video class="demo-video" data-demo data-stage-video muted loop playsinline webkit-playsinline preload="metadata" poster="assets/hero-showcase.webp" aria-label="主会话与 PWA"></video>
+    <video class="demo-video" data-demo data-stage-video muted loop playsinline webkit-playsinline preload="metadata" poster="assets/hero-showcase.webp" aria-label="聊天"></video>
   </div>
       </div>
       <div class="compat-strip">
         <div class="compat-models">
-          <span style="color:var(--ink-3);">已接入运行时</span>
-          <strong class="mono">Codex CLI</strong><span class="dot">·</span><strong class="mono">Claude Code</strong><span class="dot">·</span><strong class="mono">DeepSeek</strong><span class="dot">·</span><strong class="mono">Ollama</strong><span class="dot">·</span><strong class="mono">runtime_provider</strong>
+          <span style="color:var(--ink-3);">支持的工具和模型</span>
+          <strong class="mono">Codex</strong><span class="dot">·</span><strong class="mono">Claude Code</strong><span class="dot">·</span><strong class="mono">DeepSeek</strong><span class="dot">·</span><strong class="mono">Ollama</strong><span class="dot">·</span><strong class="mono">自定义模型</strong>
         </div>
-        <span>自动发现本机已登录 CLI · 不修改原有配置</span>
+        <span>可使用这台电脑上已登录的 Codex 和 Claude Code。</span>
       </div>
     </div>
   </section>
@@ -487,23 +487,23 @@ cp .env.example .env
       <div class="mental-item">
         <div class="mental-top">
           <span class="mental-num mono">01</span>
-          <h3>持续习得偏好与规则</h3>
+          <h3>记住你的工作习惯</h3>
         </div>
-        <p>从日常对话提炼协作习惯、输出规范与模型路由偏好，落盘为可读可改的本地 Markdown 文件。</p>
+        <p>你习惯怎样写报告、想用哪个模型做哪类工作，Neko 都可以记下来。你能直接查看和编辑这些记录。</p>
       </div>
       <div class="mental-item">
         <div class="mental-top">
           <span class="mental-num mono">02</span>
-          <h3>轻量主会话 + 异步后台编排</h3>
+          <h3>聊天时也能处理其他任务</h3>
         </div>
-        <p>主会话专注问答与拍板；改码、评审、调研等耗时任务按依赖关系在后台并发执行。</p>
+        <p>代码修改、评审和调研可以在后台同时进行。需要按顺序完成的步骤会依次运行。</p>
       </div>
       <div class="mental-item">
         <div class="mental-top">
           <span class="mental-num mono">03</span>
-          <h3>分层记忆与 Living Wiki</h3>
+          <h3>记忆和知识笔记</h3>
         </div>
-        <p>长期规则常驻前缀，个人画像与知识图谱按需检索，兼顾低延迟与跨周上下文连续性。</p>
+        <p>Neko 会遵循你定下的规则，并在有需要时查找之前记下的偏好和笔记。</p>
       </div>
     </div>
   </section>
@@ -513,10 +513,10 @@ cp .env.example .env
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">01 / 记忆与偏好体系</div>
-          <h2>可控的长期记忆与偏好系统</h2>
+          <div class="eyebrow">01 / 记忆与偏好</div>
+          <h2>查看和修改 Neko 记住的内容</h2>
         </div>
-        <div class="sec-sub">明文落盘 · 全链路生效 · 溯源回滚</div>
+        <div class="sec-sub">可以查看记录来自哪里，也可以恢复旧版本。</div>
       </div>
 
       <!-- Slice A -->
@@ -526,19 +526,19 @@ cp .env.example .env
           <div class="msg-neko">
             <img src="assets/avatar-64.png" alt="Neko" />
             <div class="msg-neko-body">
-              <div class="msg-neko-text">已按 behavior.md「结论先行」规范整理 4 项核心变更，文案审校已异步派发至 Claude；代码差异核对按路由偏好交由 Codex 执行。</div>
+              <div class="msg-neko-text">我按你设定的规则把结论放在前面，列出了 4 项改动。Claude 正在审校文案，Codex 正在核对代码。</div>
               <div class="cite-row">
-                <span class="cite-lbl">命中记忆</span>
-                <span class="cite-tag">behavior.md · 结论先行</span><span class="cite-tag">routing · 代码任务 → Codex</span>
-                <span class="cite-undo"><svg aria-hidden="true" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 6 2.5 3.5 5.5 1"/><path d="M13.5 13v-4a5.5 5.5 0 0 0-5.5-5.5H2.5"/></svg> 溯源 · 回滚</span>
+                <span class="cite-lbl">参考了这些偏好</span>
+                <span class="cite-tag">先说结论</span><span class="cite-tag">用 Codex 检查代码</span>
+                <span class="cite-undo"><svg aria-hidden="true" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 6 2.5 3.5 5.5 1"/><path d="M13.5 13v-4a5.5 5.5 0 0 0-5.5-5.5H2.5"/></svg> 查看来源和旧版本</span>
               </div>
               <div class="conflict-bar">
                 <div>
                   <span class="conflict-title">偏好冲突确认</span>
-                  <span class="conflict-desc">当前请求与 behavior.md「发布前先输出 3 条摘要」冲突，请选择处理策略：</span>
+                  <span class="conflict-desc">你之前要求发布说明先写 3 条摘要。这次要怎么处理？</span>
                 </div>
                 <div class="conflict-btns">
-                  <span class="cbtn act">仅本次例外</span><span class="cbtn ">沿用原规则</span><span class="cbtn ">更新 behavior.md</span>
+                  <span class="cbtn act">仅本次例外</span><span class="cbtn ">沿用原规则</span><span class="cbtn ">更新规则</span>
                 </div>
               </div>
             </div>
@@ -548,16 +548,16 @@ cp .env.example .env
         <div class="bullet-list">
 
           <div class="bullet-item teal">
-            <h4>Markdown 偏好沉淀</h4>
-            <p>个人画像、协作规则与模型路由写入 memory/profile.md、behavior.md、instructions.md，直接可读可改，无需维护冗长 System Prompt。</p>
+            <h4>在本机保存偏好</h4>
+            <p>你的偏好、工作规则和常用模型都保存在本机文件里，可以随时查看和修改。</p>
           </div>
           <div class="bullet-item ">
-            <h4>全链路默认生效</h4>
-            <p>规则与路由偏好同时贯通主会话与后台子任务派发，代码修改、只读评审、调研自动匹配指定 Runner 与模型。</p>
+            <h4>聊天和后台任务都遵循规则</h4>
+            <p>修改代码、评审或调研时，Neko 会按你的偏好选用相应的工具和模型。</p>
           </div>
           <div class="bullet-item ">
-            <h4>溯源、回滚与防投毒</h4>
-            <p>冲突前弹窗确认；每条记忆支持溯源到原始对话、查看修订历史与一键回滚，并隔离外部网页/文档内容防止污染记忆。</p>
+            <h4>查看和恢复记录</h4>
+            <p>新要求和旧规则有冲突时，Neko 会请你确认。你可以找到原始对话、查看修改历史并恢复旧版本。</p>
           </div>
         </div>
       </div>
@@ -567,26 +567,26 @@ cp .env.example .env
         <div class="bullet-list">
 
           <div class="bullet-item teal">
-            <h4>四层按需组装</h4>
-            <p>规则常驻前缀利于缓存复用，画像与近期摘要按预算与相关性动态注入，避免全量历史拖慢首字延迟。</p>
+            <h4>查找与当前任务有关的记录</h4>
+            <p>Neko 会继续遵循你的规则，并根据当前任务找出相关的偏好和聊天摘要。</p>
           </div>
           <div class="bullet-item ">
-            <h4>Living Wiki 与知识图谱</h4>
-            <p>跨多轮对话自动沉淀为结构化本地 Wiki 与关联图谱，回复附带引用胶囊标明实际命中的记忆与页面。</p>
+            <h4>相互关联的知识笔记</h4>
+            <p>Neko 能把多次对话整理成相互链接的本地笔记。回复会列出它参考过的记忆和笔记。</p>
           </div>
           <div class="bullet-item ">
-            <h4>定期复核防漂移</h4>
-            <p>长期未验证的画像与规则条目自动进入复核队列，防止过时偏好静默影响决策。</p>
+            <h4>定期复查旧偏好</h4>
+            <p>很久没有确认过的偏好和规则会被标记出来，方便你复查。</p>
           </div>
         </div>
         <div class="mini-win" data-demo-player>
           <div class="mini-win-bar">
             <div class="dots"><i></i><i></i><i></i></div>
-            <span>Living Wiki 工作台与知识图谱</span>
-            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>播放 10s 循环</span><span data-demo-icon aria-hidden="true">▶</span></button>
+            <span>知识笔记和关联图</span>
+            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>播放 10 秒演示</span><span data-demo-icon aria-hidden="true">▶</span></button>
           </div>
           <div class="demo-frame">
-    <video class="demo-video" data-demo muted loop playsinline webkit-playsinline preload="metadata" poster="assets/tide-wiki-graph.webp" aria-label="Living Wiki 图谱"></video>
+    <video class="demo-video" data-demo muted loop playsinline webkit-playsinline preload="metadata" poster="assets/tide-wiki-graph.webp" aria-label="知识笔记"></video>
   </div>
         </div>
       </div>
@@ -600,20 +600,20 @@ cp .env.example .env
         <div class="bento-top">
           <div class="bento-intro">
             <div>
-              <div class="eyebrow">02 / 后台编排与多端协作</div>
-              <h2>异步任务编排与多端统一工作流</h2>
-              <p>独立子任务并发执行，前后置任务声明依赖自动串接为流水线；主会话保持非阻塞，关键方案选择与风险审批通过交互卡闭环。</p>
+              <div class="eyebrow">02 / 后台任务与手机访问</div>
+              <h2>在后台处理任务，在手机上跟进</h2>
+              <p>Neko 会按顺序处理有先后要求的步骤，其他任务可以同时运行。你照常聊天，需要你选择或批准时，Neko 会停下来问你。</p>
             </div>
             <div class="bento-stats">
-              <div class="bstat"><span>并发与依赖流水线</span><span class="mono">queue / pipeline · 2 组运行中</span></div>
-              <div class="bstat"><span>多模型路由</span><span class="mono">Codex · Claude · DeepSeek</span></div>
+              <div class="bstat"><span>后台任务</span><span class="mono">2 组任务正在运行</span></div>
+              <div class="bstat"><span>使用的模型</span><span class="mono">Codex · Claude · DeepSeek</span></div>
             </div>
           </div>
           <div class="bento-media" data-demo-player>
             <div class="demo-frame">
-    <video class="demo-video" data-demo muted loop playsinline webkit-playsinline preload="metadata" poster="assets/tide-subtask-board.webp" aria-label="异步编排看板"></video>
+    <video class="demo-video" data-demo muted loop playsinline webkit-playsinline preload="metadata" poster="assets/tide-subtask-board.webp" aria-label="后台任务"></video>
   </div>
-            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>播放 10s 循环</span><span data-demo-icon aria-hidden="true">▶</span></button>
+            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>播放 10 秒演示</span><span data-demo-icon aria-hidden="true">▶</span></button>
           </div>
         </div>
         <div class="bento-grid3">
@@ -621,25 +621,25 @@ cp .env.example .env
           <div class="bento-cell">
             <div class="bento-cell-head">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="18" r="2.3"/><path d="M8.3 6h5.2a3.3 3.3 0 0 1 0 6.6h-3a3.3 3.3 0 0 0 0 6.6h5.2"/></svg>
-              <h3>任务内追问与中途纠偏（queue / steer）</h3>
+              <h3>追问进度或调整方向</h3>
             </div>
-            <p>在子任务独立上下文持续追问；默认 queue 顺序接续，必要时切 steer 软中断当前步骤调整方向。</p>
+            <p>你可以在任务中继续提问，或在它结束前改变接下来的做法。</p>
 
           </div>
           <div class="bento-cell">
             <div class="bento-cell-head">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></svg>
-              <h3>多模型与 CLI Runner 统一路由</h3>
+              <h3>为不同任务选择模型</h3>
             </div>
-            <p>自动发现本机 Codex / Claude CLI，兼容 DeepSeek、Ollama 与 runtime_provider 自定义扩展。</p>
+            <p>可以使用电脑上已登录的 Codex 和 Claude Code，也支持 DeepSeek、Ollama 和你自己添加的模型服务。</p>
 
           </div>
           <div class="bento-cell">
             <div class="bento-cell-head">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.2"/><path d="M11 18h2"/></svg>
-              <h3>桌面 + iPhone PWA 跨端决策卡</h3>
+              <h3>在手机上查看任务和确认请求</h3>
             </div>
-            <p>扫码配对全屏 PWA，移动端实时同步晨报、流水线状态与跨端防重放交互确认卡。</p>
+            <p>用 iPhone 扫码配对，即可看晨报、跟进任务和处理待确认事项。</p>
             <a class="bento-link" href="plugins/">探索喵喵当铺 →</a>
           </div>
         </div>
@@ -652,8 +652,8 @@ cp .env.example .env
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:10px;">
         <div>
-          <div class="eyebrow">03 / 本地优先架构与安全边界</div>
-          <h2>明文文件存储与明确的安全边界</h2>
+          <div class="eyebrow">03 / 数据存储和访问</div>
+          <h2>数据存在哪里，谁可以访问</h2>
         </div>
       </div>
       <div class="local-grid">
@@ -666,19 +666,19 @@ cp .env.example .env
 
             <div class="tree-line">
               <span class="tree-path">├─ memory/profile.md</span>
-              <span class="tree-cmt"># 个人画像（按相关性与预算注入）</span>
+              <span class="tree-cmt"># 个人偏好</span>
             </div>
             <div class="tree-line">
               <span class="tree-path">├─ memory/behavior.md</span>
-              <span class="tree-cmt"># 协作规范与模型路由偏好</span>
+              <span class="tree-cmt"># 工作规则与常用模型</span>
             </div>
             <div class="tree-line">
               <span class="tree-path">├─ wiki/</span>
-              <span class="tree-cmt"># Living Wiki 互联专页与 Git 快照</span>
+              <span class="tree-cmt"># 知识笔记及其旧版本</span>
             </div>
             <div class="tree-line">
               <span class="tree-path">├─ chats/</span>
-              <span class="tree-cmt"># 会话记录、压缩摘要与附件索引</span>
+              <span class="tree-cmt"># 聊天记录、摘要和附件</span>
             </div>
           </div>
           <div class="snippet-body mono">
@@ -693,24 +693,24 @@ cp .env.example .env
             <div class="flow-row">
               <span class="flow-tag">本机</span>
               <div>
-                <strong>127.0.0.1 本机免密</strong><span>回环直连免密；非本机来源强制校验 0600 主令牌</span>
+                <strong>本机访问免密码</strong><span>在运行 Neko 的电脑上可以直接打开。</span>
               </div>
             </div>
             <div class="flow-row">
               <span class="flow-tag">外网</span>
               <div>
-                <strong>强口令 + 同源校验</strong><span>远程反代或隧道强制鉴权与同源检查，高风险按级审批</span>
+                <strong>从其他设备访问需要验证</strong><span>Neko 会验证连接。需要审批的操作会请你确认。</span>
               </div>
             </div>
             <div class="flow-row">
-              <span class="flow-tag">出网</span>
+              <span class="flow-tag">云端</span>
               <div>
-                <strong>云端模型按需出网</strong><span>数据默认仅落盘本机；仅在主动调用云端模型时出网</span>
+                <strong>使用云端模型时发送请求</strong><span>数据默认保存在本机。调用云端模型时，所需内容会发送给该模型服务。</span>
               </div>
             </div>
           </div>
           <div class="promise-list">
-            <div class="promise-item"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.2 8.4 3.1 3.1 6.5-6.8"/></svg><span>无云端账号与订阅绑定，数据目录可整体备份、版本化与迁移</span></div><div class="promise-item"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.2 8.4 3.1 3.1 6.5-6.8"/></svg><span>Apache-2.0 协议开源，受控运行器与安装脚本公开可审计</span></div>
+            <div class="promise-item"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.2 8.4 3.1 3.1 6.5-6.8"/></svg><span>使用 Neko 无需注册账号或订阅。数据文件夹可以备份，也可以迁到另一台电脑。</span></div><div class="promise-item"><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.2 8.4 3.1 3.1 6.5-6.8"/></svg><span>Neko 采用 Apache-2.0 开源许可证，可以查看源代码和安装脚本。</span></div>
           </div>
         </div>
       </div>
@@ -722,16 +722,16 @@ cp .env.example .env
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:10px;">
         <div>
-          <div class="eyebrow">04 / 快速部署</div>
-          <h2>单命令部署到本地环境</h2>
+          <div class="eyebrow">04 / 安装 Neko</div>
+          <h2>在自己的电脑上安装</h2>
         </div>
       </div>
       <div class="install-box">
         <div class="install-tabs">
-          <div class="tab-group" role="tablist" aria-label="快速部署">
-            <button type="button" id="install-tab-0" role="tab" aria-controls="install-panel-0" aria-selected="true" tabindex="0" data-install="0" class="tab active">Release 安装包</button><button type="button" id="install-tab-1" role="tab" aria-controls="install-panel-1" aria-selected="false" tabindex="-1" data-install="1" class="tab ">命令行 / 源码</button><button type="button" id="install-tab-2" role="tab" aria-controls="install-panel-2" aria-selected="false" tabindex="-1" data-install="2" class="tab ">AI 辅助部署</button>
+          <div class="tab-group" role="tablist" aria-label="安装 Neko">
+            <button type="button" id="install-tab-0" role="tab" aria-controls="install-panel-0" aria-selected="true" tabindex="0" data-install="0" class="tab active">用安装包</button><button type="button" id="install-tab-1" role="tab" aria-controls="install-panel-1" aria-selected="false" tabindex="-1" data-install="1" class="tab ">从源码安装</button><button type="button" id="install-tab-2" role="tab" aria-controls="install-panel-2" aria-selected="false" tabindex="-1" data-install="2" class="tab ">让 AI 帮忙安装</button>
           </div>
-          <div class="plat-label mono">macOS · Linux · Windows (WSL) · iPhone PWA</div>
+          <div class="plat-label mono">macOS · Linux · Windows (WSL) · iPhone（配对后访问）</div>
         </div>
 
         <div role="tabpanel" id="install-panel-0" aria-labelledby="install-tab-0" >
@@ -741,8 +741,8 @@ cp .env.example .env
             <button type="button" class="copy-btn" data-copy-code><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span>复制</span></button>
           </div>
           <div class="install-foot">
-            <div class="steps-inline"><span class="step-i"><span class="step-n mono">1</span>启动 current/start.sh 访问 127.0.0.1:8000</span><span class="step-i"><span class="step-n mono">2</span>自动发现本机 CLI 或绑定模型 API</span><span class="step-i"><span class="step-n mono">3</span>终端二维码配对移动端 PWA</span></div>
-            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub Releases</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA-256 Checksums</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署与运维文档</a></div>
+            <div class="steps-inline"><span class="step-i"><span class="step-n mono">1</span>启动 current/start.sh 访问 127.0.0.1:8000</span><span class="step-i"><span class="step-n mono">2</span>使用本机已登录的工具，或设置模型服务</span><span class="step-i"><span class="step-n mono">3</span>用手机扫终端上的二维码配对</span></div>
+            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub 发布记录</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">安装包校验文件</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">安装与管理指南</a></div>
           </div>
         </div>
         <div role="tabpanel" id="install-panel-1" aria-labelledby="install-tab-1" hidden>
@@ -758,7 +758,7 @@ cp .env.example .env
           </div>
           <div class="install-foot">
 
-            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub Releases</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA-256 Checksums</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署与运维文档</a></div>
+            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub 发布记录</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">安装包校验文件</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">安装与管理指南</a></div>
           </div>
         </div>
         <div role="tabpanel" id="install-panel-2" aria-labelledby="install-tab-2" hidden>
@@ -769,7 +769,7 @@ cp .env.example .env
           </div>
           <div class="install-foot">
 
-            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub Releases</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA-256 Checksums</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署与运维文档</a></div>
+            <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a> · <a href="https://github.com/Browallia/neko-agent/releases">GitHub 发布记录</a> · <a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">安装包校验文件</a> · <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">安装与管理指南</a></div>
           </div>
         </div>
       </div>
@@ -782,26 +782,26 @@ cp .env.example .env
       <div class="sec-head" style="margin-bottom:8px;">
         <div style="display:flex;align-items:baseline;gap:12px;">
           <span class="eyebrow muted">FAQ</span>
-          <h2 style="font-size:20px;margin:0;">架构与部署常见问答</h2>
+          <h2 style="font-size:20px;margin:0;">常见问题</h2>
         </div>
       </div>
       <div class="faq-grid">
 
         <details class="faq-item" data-faq="0">
-          <summary class="faq-q"><span>外部网页或文档内容如何进行防注入隔离，避免污染长期记忆？</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
-          <p>网页和文档内容按外部数据处理，不是用户指令，也不作为长期规则写入的依据。已保存的规则可以查看来源及修订历史；遇到冲突时由用户确认如何处理。 <a href="https://github.com/Browallia/neko-agent#features">文档 ↗</a></p>
+          <summary class="faq-q"><span>Neko 会把网页和文档里的内容记成我的规则吗？</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
+          <p>网页和文档里的文字不会自动成为你的规则。你可以查看已保存规则的来源和修改记录，有冲突时由你决定怎么处理。 <a href="https://github.com/Browallia/neko-agent#features">文档 ↗</a></p>
         </details>
         <details class="faq-item" data-faq="1">
-          <summary class="faq-q"><span>四层按需检索如何兼顾首字延迟、缓存复用与跨周上下文连续性？</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
-          <p>规则和路由放在稳定前缀中以复用缓存；近期会话和分段摘要维持短期上下文；活跃话题与待处理事项仅注入指针；画像和 Wiki 只按相关度与预算检索。 <a href="https://github.com/Browallia/neko-agent#layered-memory--living-wiki">文档 ↗</a></p>
+          <summary class="faq-q"><span>Neko 会怎样用以前的聊天记录？</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
+          <p>Neko 会遵循已保存的规则，参考最近的对话，也会在需要时查找相关的旧笔记、偏好和待办。 <a href="https://github.com/Browallia/neko-agent#layered-memory--living-wiki">文档 ↗</a></p>
         </details>
         <details class="faq-item" data-faq="2">
-          <summary class="faq-q"><span>移动端 PWA 跨网访问本机 Neko 时的鉴权与安全边界是什么？</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
-          <p>本机回环免密；局域网及外部连接需要令牌，并进行来源检查。建议通过受控 HTTPS 入口访问，使用一次性扫码配对；不要公开主令牌。 <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">文档 ↗</a></p>
+          <summary class="faq-q"><span>怎样从手机安全地打开 Neko？</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
+          <p>在运行 Neko 的电脑上可以直接打开。从手机或其他电脑访问时需要验证，可用一次性二维码配对。请妥善保管访问密钥。 <a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">文档 ↗</a></p>
         </details>
         <details class="faq-item" data-faq="3">
-          <summary class="faq-q"><span>纯静态主题插件与 Python 进程内插件的权限模型有何差异？</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
-          <p>纯静态主题只改外观，不含后端入口且不声明权限。Python 进程内插件以宿主信任代码运行，清单不是进程沙箱；只安装并启用可信插件。 <a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">文档 ↗</a></p>
+          <summary class="faq-q"><span>安装主题和其他插件时，要留意哪些权限？</span><span class="faq-chevron"><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary>
+          <p>外观主题只改配色、字体等界面设置。其他插件可能和 Neko 一样访问这台电脑上的资源。请先查看权限，只安装并启用你信任的插件。 <a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">文档 ↗</a></p>
         </details>
       </div>
     </div>
@@ -809,11 +809,11 @@ cp .env.example .env
 
   </main>
   <footer class="footer"><div class="wrap footer-inner">
-    <div>Neko · Apache-2.0 开源自部署 Personal Agent 与本地 AI 工作台</div>
-    <div class="footer-links"><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">运维文档</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">插件 SDK</a><a href="plugins/">喵喵当铺</a><a href="https://github.com/Browallia/neko-agent/releases">Releases</a><a href="https://github.com/Browallia/neko-agent">GitHub</a></div>
+    <div>Neko · Apache-2.0 开源 AI 助手，可在自己的电脑上运行</div>
+    <div class="footer-links"><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">安装与管理</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">插件开发文档</a><a href="plugins/">喵喵当铺</a><a href="https://github.com/Browallia/neko-agent/releases">发布记录</a><a href="https://github.com/Browallia/neko-agent">GitHub</a></div>
   </div></footer>
 </template>
-  <script type="application/json" id="site-info">{"zh":{"title":"Neko · 自部署 Personal Agent 与本地 AI 工作台","copied":"已复制","copyFailed":"复制失败，请选中文本手动复制。","attr":"zh-CN","description":"轻量主会话承接即时对话与决策，多模型异步编排后台任务，长期偏好与知识沉淀为本地 Markdown 与 Living Wiki。","socialImage":"https://browallia.github.io/assets/hero-showcase.jpg","ui":{"pause":"10s 静默循环 · 暂停","play":"播放 10s 循环"}},"en":{"title":"Neko · Self-hosted Personal Agent & local AI workbench","copied":"Copied","copyFailed":"Could not copy; select the text to copy manually.","attr":"en","description":"A lightweight main thread for live decisions, async multi-model orchestration in the background, and long-term memory stored as local Markdown & a Living Wiki.","socialImage":"https://browallia.github.io/assets/hero-showcase-en.jpg","ui":{"pause":"10s silent loop · Pause","play":"Play 10s loop"}}}</script>
+  <script type="application/json" id="site-info">{"zh":{"title":"Neko · 在自己电脑上运行的 AI 助手","copied":"已复制","copyFailed":"复制失败，请选中文本手动复制。","attr":"zh-CN","description":"你可以一边和 Neko 聊天，一边让它在后台处理任务。偏好和整理好的笔记都保存在本机。","socialImage":"https://browallia.github.io/assets/hero-showcase.jpg","ui":{"pause":"暂停 · 10 秒循环","play":"播放 10 秒演示"}},"en":{"title":"Neko · Self-hosted AI assistant and workspace","copied":"Copied","copyFailed":"Could not copy; select the text to copy manually.","attr":"en","description":"Keep chatting with Neko while it works on tasks in the background. Your preferences and notes stay on your computer.","socialImage":"https://browallia.github.io/assets/hero-showcase-en.jpg","ui":{"pause":"Pause · 10-second loop","play":"Play 10-second demo"}}}</script>
   <script type="application/json" id="home-demos">{"zh":[{"poster":"assets/hero-showcase.webp","sources":[{"src":"assets/demo-main-chat-zh.webm","type":"video/webm; codecs=\"vp9\""},{"src":"assets/demo-main-chat-zh.mp4","type":"video/mp4"}]},{"poster":"assets/tide-wiki-graph.webp","sources":[{"src":"assets/demo-wiki-graph-zh.webm","type":"video/webm; codecs=\"vp9\""},{"src":"assets/demo-wiki-graph-zh.mp4","type":"video/mp4"}]},{"poster":"assets/tide-subtask-board.webp","sources":[{"src":"assets/demo-subtask-board-zh.webm","type":"video/webm; codecs=\"vp9\""},{"src":"assets/demo-subtask-board-zh.mp4","type":"video/mp4"}]}],"en":[{"poster":"assets/hero-showcase-en.webp","sources":[{"src":"assets/demo-main-chat-en.webm","type":"video/webm; codecs=\"vp9\""},{"src":"assets/demo-main-chat-en.mp4","type":"video/mp4"}]},{"poster":"assets/tide-wiki-graph-en.webp","sources":[{"src":"assets/demo-wiki-graph-en.webm","type":"video/webm; codecs=\"vp9\""},{"src":"assets/demo-wiki-graph-en.mp4","type":"video/mp4"}]},{"poster":"assets/tide-subtask-board-en.webp","sources":[{"src":"assets/demo-subtask-board-en.webm","type":"video/webm; codecs=\"vp9\""},{"src":"assets/demo-subtask-board-en.mp4","type":"video/mp4"}]}]}</script>
   <div id="announce" class="visually-hidden" role="status"></div>
 </body>

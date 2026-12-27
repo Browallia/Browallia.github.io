@@ -11,7 +11,7 @@ python3 -m http.server 8703 --bind 127.0.0.1
 - 首页：<http://127.0.0.1:8703/>；当铺：<http://127.0.0.1:8703/plugins/>。
 - 指定语言：`?lang=zh` 或 `?lang=en`。优先级是 URL → 同源 `localStorage` → 浏览器首选语言（`zh*` 为中文，其余英文）。可直接打开两个 HTML 文件；跨页偏好、剪贴板权限与刷新建议在 HTTP 下验证，因为 `file:` 的存储及权限行为依浏览器而异。
 - “我的 Neko”只保存地址和可选设备名，不探测在线，不读取凭证，不把地址发送给目录服务。导入按钮只接受 `http(s)` 地址，执行顶层导航，不由官网安装插件。
-- 深链契约为 `<base>/#plugins/import?source=official&id=<plugin_id>`。当前核对的 Neko 源码（`e5dcae6`）尚未处理此导入路由；需目标 Neko 版本支持，才能弹出确认流程。当前版本请使用“安装口令与指引”：复制官方 `registry.json` 地址，在 Neko 插件市场安装指定 ID；也可克隆官方仓按本机文件夹安装。不提供未经验证的插件 CLI 命令。
+- 导入链接格式为 `<base>/#plugins/import?source=official&id=<plugin_id>`。已与 Neko `ae5af08` 的插件页路由及导入解析核对：参数都在 `#` 后面，打开时先显示确认窗口，用户确认后才安装。没有看到确认窗口时，可通过“查看手动安装步骤”在 Neko 插件市场选择插件。
 
 ## 编辑与同步 / Editing & catalog sync
 
@@ -21,7 +21,7 @@ python3 -m http.server 8703 --bind 127.0.0.1
 | `src/` | 双语文案、页面模板、SEO 与静态渲染输入 |
 | `styles/`, `js/` | v3 样式、移动端布局、独立浏览器交互（无运行时框架） |
 | `assets/` | 6 条双语实机演示（WebM 与 MP4）、6 张 WebP 封面、首页中英文 JPEG 分享图、原版 logo 和用于页面与 favicon 的 64px 缩图 |
-| `data/catalog-copy.json` | 既有插件的卡片图标、双语标签和排列顺序 |
+| `data/catalog-copy.json` | 已知插件的双语卡片文案、市场名称、图标和排列顺序 |
 | `data/catalog-snapshot.json` | 上游目录快照，附带与官方清单、registry 和归档包核对后的展示信息 |
 | `scripts/`, `tests/` | 无依赖生成/校验脚本、Playwright 本地回归 |
 
@@ -31,6 +31,7 @@ python3 -m http.server 8703 --bind 127.0.0.1
 node scripts/sync-catalog.mjs ../neko-plugins
 node scripts/build.mjs
 node scripts/build.mjs --check
+node tests/catalog.mjs
 ```
 
 `scripts/sync-catalog.mjs` 要求 `catalog.json`、`plugins/*/plugin.json` 与 `registry.json` 一一对应，按当前版本读取 `dist/` 的真实归档，校验 SHA-256 并核对归档内部 `plugin.json`。版本或清单不一致时直接失败，不覆盖上一次快照。更新插件时先在上游完成打包，再同步本站；新增插件默认使用通用图标和目录中的分类名称。提交快照及两个重生成的 HTML。仅调整站点文案时直接执行 `node scripts/build.mjs`。

@@ -14,8 +14,8 @@ const homeDemos = Object.fromEntries(Object.keys(COPY).map((lang) => [lang, DEMO
 const json = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
 const site = 'https://browallia.github.io/';
 const meta = {
-  en: { title: 'Neko · Self-hosted Personal Agent & local AI workbench', copied: 'Copied', copyFailed: 'Could not copy; select the text to copy manually.' },
-  zh: { title: 'Neko · 自部署 Personal Agent 与本地 AI 工作台', copied: '已复制', copyFailed: '复制失败，请选中文本手动复制。' },
+  en: { title: 'Neko · Self-hosted AI assistant and workspace', copied: 'Copied', copyFailed: 'Could not copy; select the text to copy manually.' },
+  zh: { title: 'Neko · 在自己电脑上运行的 AI 助手', copied: '已复制', copyFailed: '复制失败，请选中文本手动复制。' },
 };
 
 for (const page of ['home', 'shop']) {
@@ -76,7 +76,7 @@ for (const page of ['home', 'shop']) {
   <template id="site-zh">${render('zh')}</template>
   <script type="application/json" id="site-info">${json(info)}</script>
   ${isShop ? `<script type="application/json" id="catalog-snapshot">${json(snapshot)}</script>
-  <noscript><p class="wrap no-results">Install from <a href="${globalThis.CatalogView.reg}">the official registry</a> in Neko → Plugins.</p></noscript>` :
+  <noscript><p class="wrap no-results">Install from <a href="${globalThis.CatalogView.reg}">the official plugin library</a> in Neko → Plugins.</p></noscript>` :
     `<script type="application/json" id="home-demos">${json(homeDemos)}</script>`}
   <div id="announce" class="visually-hidden" role="status"></div>
 </body>

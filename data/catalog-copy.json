@@ -1,80 +1,58 @@
 {
   "neko-plugin-apple-health": {
+    "marketName": "苹果健康与健身记录",
     "icon": "heart",
-    "tags": {
-      "zh": [
-        "健康数据",
-        "WebDAV / Webhook"
-      ],
-      "en": [
-        "Health Data",
-        "WebDAV / Webhook"
-      ]
-    }
+    "description": {
+      "zh": "同步 iPhone 和 Apple Watch 上的睡眠、心率和运动记录，并整理成健康简报。",
+      "en": "Sync sleep, heart rate, and workout records from your iPhone and Apple Watch, and turn them into a health brief."
+    },
+    "tags": { "zh": ["健康记录", "自动同步"], "en": ["Health records", "Automatic sync"] }
   },
   "neko-plugin-custom-theme": {
+    "marketName": "自定义主题",
+    "name": { "zh": "自定义主题", "en": "Custom Themes" },
     "icon": "palette",
-    "tags": {
-      "zh": [
-        "零权限 · 纯静态",
-        "外观主题"
-      ],
-      "en": [
-        "Zero perms · Static",
-        "Themes"
-      ]
-    }
+    "description": {
+      "zh": "换一套配色、字体或壁纸，也可以随时恢复默认外观。",
+      "en": "Change Neko’s colors, fonts, or wallpaper, and restore the default look anytime."
+    },
+    "tags": { "zh": ["外观主题", "仅更改外观"], "en": ["Themes", "Appearance only"] }
   },
   "neko-plugin-bark": {
+    "marketName": "Bark iOS 推送",
     "icon": "bell",
-    "tags": {
-      "zh": [
-        "通知推送",
-        "events:subscribe"
-      ],
-      "en": [
-        "Notifications",
-        "events:subscribe"
-      ]
-    }
+    "description": {
+      "zh": "通过 Bark 把待办、任务进度和需要你确认的事项发到 iPhone。",
+      "en": "Get iPhone alerts through Bark for to-dos, task updates, and decisions that need your attention."
+    },
+    "tags": { "zh": ["消息推送", "iPhone 提醒"], "en": ["Notifications", "iPhone alerts"] }
   },
   "neko-plugin-tunnel": {
+    "marketName": "家庭主机远程连接",
+    "name": { "zh": "远程连接", "en": "Remote Access" },
     "icon": "globe",
-    "tags": {
-      "zh": [
-        "远程隧道",
-        "HTTPS / QR"
-      ],
-      "en": [
-        "Remote Tunnel",
-        "HTTPS / QR"
-      ]
-    }
+    "description": {
+      "zh": "用 Tailscale 或 Cloudflare 从其他设备打开 Neko。支持检查连接和扫码配对。",
+      "en": "Open Neko from another device with Tailscale or Cloudflare. Check the connection and scan a code to pair."
+    },
+    "tags": { "zh": ["远程访问", "扫码配对"], "en": ["Remote access", "QR pairing"] }
   },
   "neko-plugin-custom-providers": {
+    "marketName": "接入自定义 AI 模型",
     "icon": "sliders",
-    "tags": {
-      "zh": [
-        "runtime_provider",
-        "模型扩展"
-      ],
-      "en": [
-        "runtime_provider",
-        "Models"
-      ]
-    }
+    "description": {
+      "zh": "让 Neko 使用你选的模型服务，也可以连接本机运行的模型，或用单独的 Codex 配置。",
+      "en": "Connect Neko to a model service of your choice, use a model running on your computer, or set up a separate Codex profile."
+    },
+    "tags": { "zh": ["自定义模型", "本机模型"], "en": ["Custom models", "Local models"] }
   },
   "neko-plugin-dev-projects": {
+    "marketName": "研发项目与桌面伴侣",
     "icon": "code",
-    "tags": {
-      "zh": [
-        "研发协作",
-        "简报集成"
-      ],
-      "en": [
-        "Dev Workflow",
-        "Briefing"
-      ]
-    }
+    "description": {
+      "zh": "汇总多个代码项目的进度、待决定事项和检查结果，还能同步 Codex 桌面任务，把进展写进简报。",
+      "en": "See progress, open decisions, and check results across coding projects. Sync Codex desktop tasks and include updates in your briefings."
+    },
+    "tags": { "zh": ["项目进度", "工作简报"], "en": ["Project progress", "Work briefs"] }
   }
 }

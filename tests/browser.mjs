@@ -49,7 +49,7 @@ async function language(p, value, target = '.topbar') {
   await p.locator(`${target} [data-lang=${value}]`).click();
   assert.equal(await p.locator('html').getAttribute('lang'), value === 'zh' ? 'zh-CN' : 'en');
   assert.equal(new URL(p.url()).searchParams.get('lang'), value);
-  assert.match(await p.title(), value === 'zh' ? /自部署|喵喵/ : /Self-hosted|Bazaar/);
+  assert.match(await p.title(), value === 'zh' ? /AI 助手|喵喵/ : /Self-hosted|Bazaar/);
 }
 
 try {
@@ -131,6 +131,7 @@ try {
     await p.locator(`${inspector} .package-info summary`).click();
     assert.match(await p.locator(`${inspector} .package-info dd`).last().textContent(), /^[a-f0-9]{64}$/);
     await p.locator(`${inspector} [data-instructions]`).click();
+    await p.locator('[data-dialog=instructions] details summary').click();
     await copy(p, p.locator('[data-copy-source]'), registry);
     await p.keyboard.press('Escape');
     await p.locator(`${inspector} .ins-cta`).click();
@@ -206,9 +207,10 @@ try {
     const p = await ctx.newPage();
     await p.goto(`${origin}/plugins/`);
     if (mobile) await p.locator(`[data-pick="${source.id}"]`).click();
-    await p.locator(`${inspector} .ins-sec-title`).filter({ hasText: 'remote catalog' }).waitFor();
+    await p.locator(`${inspector} .ins-sec-title`).filter({ hasText: 'Permissions this plugin needs' }).waitFor();
     assert.equal(await p.locator('.pcard').count(), upstream.plugins.length);
-    assert.match(await p.locator(`${inspector} .perm-list`).innerText(), /Reads and writes the plugin's own credential vault/);
+    assert.match(await p.locator(`${inspector} .perm-list`).innerText(), /Read and save the plugin’s own connection keys/);
+    assert.equal(await p.locator(`${inspector} .package-info a`).first().isVisible(), false);
 
     remote = changed;
     let respond;
@@ -225,7 +227,7 @@ try {
     assert.equal(await p.locator('.pcard').count(), upstream.plugins.length + 1);
     assert.equal(await details.getAttribute('open'), '');
     assert.equal(await p.locator(`${inspector} h2`).innerText(), upgraded.i18n.en.name);
-    assert.equal(await details.locator('a').getAttribute('href'), upgraded.download_url);
+    assert.equal(await details.locator('a').first().getAttribute('href'), upgraded.download_url);
     assert.deepEqual(await details.locator('dd').allTextContents(), [upgraded.id, upgraded.sha256]);
     assert.match(await p.locator(`${inspector} .ins-meta`).innerText(), /contributors · ↓ 1\.4k · v0\.7\.4-rc\.1\+build\.2/);
     assert.equal(await p.locator('.pcard-meta').filter({ hasText: '↓' }).count(), 1);
@@ -239,13 +241,13 @@ try {
     await newCard.locator('[data-pick]').click();
     assert.equal(await newCard.locator('img').count(), 0);
     assert.equal(await p.locator(`${inspector} h2`).innerText(), added.i18n.en.name);
-    assert.equal(await newCard.locator('.pcard-desc').innerText(), added.i18n.en.summary);
-    assert.equal(await newCard.locator('.ptag').innerText(), added.i18n.en.category_label);
+    assert.equal(await newCard.locator('.pcard-desc').innerText(), 'For health records and data management.');
+    assert.equal(await newCard.locator('.ptag').innerText(), 'Health & Data');
     await language(p, 'zh', mobile ? '[data-dialog=sheet]' : '.topbar');
     assert.equal(await p.locator(`${inspector} h2`).innerText(), added.i18n['zh-CN'].name);
-    assert.equal(await newCard.locator('.pcard-desc').innerText(), added.i18n['zh-CN'].summary);
-    assert.equal(await newCard.locator('.ptag').innerText(), added.i18n['zh-CN'].category_label);
-    assert.match(await p.locator(`${inspector} .perm-list`).innerText(), /读写插件专属凭证库/);
+    assert.equal(await newCard.locator('.pcard-desc').innerText(), '健康记录与数据管理。');
+    assert.equal(await newCard.locator('.ptag').innerText(), '健康与数据');
+    assert.match(await p.locator(`${inspector} .perm-list`).innerText(), /读取和保存插件自己的连接密钥/);
     await details.locator('summary').click();
     assert.deepEqual(await details.locator('dd').allTextContents(), [added.id, added.sha256]);
     await p.locator(`${inspector} .ins-cta`).click();

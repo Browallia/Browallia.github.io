@@ -42,8 +42,8 @@
           download_url !== `${raw}dist/${encodeURIComponent(`${id}-${version}.tar.gz`)}`) return null;
 
       plugins.set(id, { id, version, min_pa_version, sha256, author, download_url, category,
-        name: localized(zh, en, 'name'), description: localized(zh, en, 'summary'),
-        tags: { zh: [zh.category_label], en: [en.category_label] },
+        name: localized(zh, en, 'name'), upstreamSummary: localized(zh, en, 'summary'),
+        upstreamCategory: localized(zh, en, 'category_label'),
         permissions: localized(zh, en, 'permissions_summary'), downloads: count(entry.downloads), icon: 'store' });
     }
     return plugins;
@@ -53,8 +53,8 @@
     const plugins = readCatalog(snapshot);
     if (!plugins) throw new Error('Invalid bundled catalog');
     return [...plugins.values()].map((plugin) => {
-      const { icon, tags, runtime_type, license } = snapshot.presentation?.[plugin.id] ?? {};
-      return { ...plugin, icon: catalogIcons.includes(icon) ? icon : plugin.icon, tags: tags ?? plugin.tags,
+      const { icon, tags, name, description, marketName, runtime_type, license } = snapshot.presentation?.[plugin.id] ?? {};
+      return { ...plugin, icon: catalogIcons.includes(icon) ? icon : plugin.icon, tags, displayName: name, description, marketName,
         runtime_type, license };
     });
   }
@@ -66,9 +66,10 @@
     for (const [id, entry] of remote) {
       const previous = merged.get(id);
       const verified = sameRelease(entry, previous);
-      merged.set(id, { ...entry, icon: previous?.icon ?? entry.icon, tags: verified ? previous.tags : entry.tags,
+      merged.set(id, { ...entry, icon: previous?.icon ?? entry.icon, tags: previous?.tags, description: previous?.description,
+        displayName: previous?.displayName, marketName: verified ? previous.marketName : undefined,
         runtime_type: verified ? previous.runtime_type : undefined,
-        license: verified ? previous.license : undefined, remote: true });
+        license: verified ? previous.license : undefined, remotePackage: !verified });
     }
     return [...merged.values()];
   }
@@ -86,31 +87,39 @@
     return base && typeof id === 'string' && idPattern.test(id) ? `${base}/#plugins/import?source=official&id=${encodeURIComponent(id)}` : null;
   }
 
+  function description(p, lang, ui) {
+    return p.description?.[lang] ?? ui.catalogFallback[p.category - 1];
+  }
+
+  function tags(p, lang, ui) {
+    return p.tags?.[lang] ?? [ui.catalogCategories[p.category - 1]];
+  }
+
+  function pluginName(p, lang) {
+    return p.displayName?.[lang] ?? p.name[lang];
+  }
+
   function cards(plugins, selected, lang, ui) {
     if (!plugins.length) return `<p class="no-results">${ui.empty}</p>`;
     return plugins.map((p) => `<article class="pcard ${p.id === selected ? 'selected' : ''}" data-card="${p.id}">
       <div class="pcard-head"><div class="pcard-title"><span class="pcard-icon">${icon[p.icon]}</span>
-        <h3><button class="card-pick" type="button" data-pick="${p.id}" aria-pressed="${p.id === selected}">${esc(p.name[lang])}</button></h3></div>
+        <h3><button class="card-pick" type="button" data-pick="${p.id}" aria-pressed="${p.id === selected}">${esc(pluginName(p, lang))}</button></h3></div>
         <span class="pcard-ver mono">v${esc(p.version)}</span></div>
-      <p class="pcard-desc">${esc(p.description[lang])}</p>
-      <div class="pcard-tags">${p.tags[lang].slice(0, 2).map((t, i) => `<span class="ptag ${!p.permissions[lang].length && i === 0 ? 'zero' : ''}">${esc(t)}</span>`).join('')}</div>
+      <p class="pcard-desc">${esc(description(p, lang, ui))}</p>
+      <div class="pcard-tags">${tags(p, lang, ui).slice(0, 2).map((t, i) => `<span class="ptag ${p.runtime_type === 'static_theme' && i === 0 ? 'zero' : ''}">${esc(t)}</span>`).join('')}</div>
       <div class="pcard-foot"><div class="pcard-meta mono"><span class="author">${esc(p.author)}</span>${icon.checkCircle}${downloadCount(p, lang)}</div>
-        <button class="import-btn" type="button" data-install-plugin="${p.id}" aria-label="${ui.install}: ${esc(p.name[lang])}">${ui.install}</button></div>
+        <button class="import-btn" type="button" data-install-plugin="${p.id}" aria-label="${ui.install}: ${esc(pluginName(p, lang))}">${ui.install}</button></div>
       </article>`).join('');
   }
 
-  function permissionGroups(p, lang, ui) {
-    const groups = [[], [], [], []];
-    for (const summary of p.permissions[lang]) {
-      const [code, ...description] = summary.split(' — ');
-      const group = /^(network:|http:)/.test(code) ? 0 : /^(storage:|host:)/.test(code) ? 1 : code.startsWith('secrets:') ? 2 : 3;
-      const explanation = p.remote && description.length ? ` <span>${esc(description.join(' — '))}</span>` : '';
-      groups[group].push(`<li><code>${esc(code)}</code>${explanation}</li>`);
-    }
-    const none = p.runtime_type === 'static_theme' ? ui.none : ui.noPermissions;
-    return groups.map((items, i) => items.length ? `<div class="perm-row">${icon.shield}<div>
-      <strong>${ui.groups[i]}</strong><ul class="perm-tokens">${items.join('')}</ul>
-    </div></div>` : '').join('') || `<p class="no-perms">${none}</p>`;
+  function permissions(p, lang, ui) {
+    const labels = new Set(p.permissions[lang].map((summary) => {
+      const code = summary.split(' — ', 1)[0].replace(/^events[.:]subscribe(?::.*)?$/, 'events:subscribe');
+      return Object.hasOwn(ui.permissionLabels, code) ? ui.permissionLabels[code] : ui.unknownPermission;
+    }));
+    const none = p.runtime_type === 'static_theme' ? ui.appearanceOnly : ui.noPermissions;
+    return labels.size ? `<ul class="perm-tokens">${[...labels].map((label) => `<li>${esc(label)}</li>`).join('')}</ul>` :
+      `<p class="no-perms">${none}</p>`;
   }
   function inspector(p, lang, ui, device, { compact = false } = {}) {
     if (!p) return `<div class="ins-body"><p>${ui.choose}</p></div>`;
@@ -120,18 +129,20 @@
       <div class="ins-swatch-bar">${ui.previewMetrics.map((m) => `<div class="ins-metric"><span>${m.k}</span><strong class="mono">${m.v}</strong></div>`).join('')}</div>
     </div>` : '';
     return `<div class="ins-body">
-      <div class="ins-head"><span class="pcard-icon">${icon[p.icon]}</span><h2 id="${compact ? 'sheet-title' : 'ins-title'}">${esc(p.name[lang])}</h2></div>
-      <div class="ins-meta mono"><span>${esc(p.author)}${p.downloads ? ` ${downloadCount(p, lang)}` : ''} · v${esc(p.version)} · Neko ≥ ${esc(p.min_pa_version)}</span>
-        <a href="${repo}/tree/main/plugins/${p.id}">${ui.sourceLink}</a></div>
+      <div class="ins-head"><span class="pcard-icon">${icon[p.icon]}</span><h2 id="${compact ? 'sheet-title' : 'ins-title'}">${esc(pluginName(p, lang))}</h2></div>
+      <div class="ins-meta mono"><span>${esc(p.author)}${p.downloads ? ` ${downloadCount(p, lang)}` : ''} · v${esc(p.version)} · ${ui.requiresNeko.replace('{version}', esc(p.min_pa_version))}</span></div>
+      <p class="ins-description">${esc(description(p, lang, ui))}</p>
       ${compact ? preview : ''}
-      <div class="ins-sec-title">${p.remote ? ui.remotePerm : ui.localPerm}</div>
-      <div class="perm-list">${permissionGroups(p, lang, ui)}</div>
+      <div class="ins-sec-title">${ui.permissions}</div>
+      <div class="perm-list">${permissions(p, lang, ui)}</div>
       <details class="package-info" data-id="${p.id}"><summary>${ui.metadata}</summary>
-        <p>${esc(p.description[lang])}</p>
-        <dl class="mono"><dt>ID</dt><dd>${p.id}</dd>
+        <p>${p.remotePackage ? ui.remotePackage : ui.verified}</p>
+        ${!p.description ? `<p>${esc(p.upstreamSummary[lang])}</p>` : ''}
+        <dl class="mono"><dt>${ui.packageId}</dt><dd>${p.id}</dd>
         ${p.runtime_type ? `<dt>${ui.runtime}</dt><dd>${esc(p.runtime_type)}</dd>` : ''}
-        ${p.license ? `<dt>${ui.license}</dt><dd>${esc(p.license)}</dd>` : ''}<dt>SHA-256</dt><dd>${esc(p.sha256)}</dd></dl>
-        <a href="${esc(p.download_url)}">${ui.archive} ↗</a>
+        ${p.license ? `<dt>${ui.license}</dt><dd>${esc(p.license)}</dd>` : ''}<dt>${ui.fingerprint}</dt><dd>${esc(p.sha256)}</dd></dl>
+        ${p.permissions[lang].length ? `<p>${ui.permissionDetails}</p><ul>${p.permissions[lang].map((summary) => `<li>${esc(summary)}</li>`).join('')}</ul>` : ''}
+        <a href="${esc(p.download_url)}">${ui.archive} ↗</a> · <a href="${repo}/tree/main/plugins/${p.id}">${ui.sourceLink}</a>
       </details>
       <div class="target-row"><span class="target-label">${ui.targetLabel}</span><button type="button" class="target-val mono" data-devices>${link ? `<span class="online-dot"></span>${esc(device)}` : ui.unset}</button></div>
       ${link ? `<a class="btn btn-primary ins-cta" href="${esc(link)}" target="_top" data-import>${ui.primary} ↗</a>` :
