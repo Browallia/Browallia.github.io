@@ -71,7 +71,7 @@ try {
     for (const lang of ['zh', 'en']) {
       await language(p, lang);
       await widthOK(p, `home-${width}-${lang}`);
-      assert.match(await p.locator('.stage-img').getAttribute('src'), lang === 'zh' ? /hero-showcase\.webp$/ : /hero-showcase-en\.webp$/);
+      assert.match(await p.locator('[data-stage-video]').getAttribute('poster'), lang === 'zh' ? /hero-showcase\.webp$/ : /hero-showcase-en\.webp$/);
       const image = new URL(await p.locator('meta[property="og:image"]').getAttribute('content'));
       assert.equal(image.pathname, lang === 'zh' ? '/assets/hero-showcase.jpg' : '/assets/hero-showcase-en.jpg');
       const social = await ctx.request.get(`${origin}${image.pathname}`);
@@ -81,8 +81,7 @@ try {
     }
     for (const [i, image] of ['hero-showcase', 'tide-wiki-graph', 'tide-subtask-board'].entries()) {
       await p.locator(`[data-view="${i}"]`).click();
-      assert.equal(await p.locator('.stage-img').getAttribute('src'), `assets/${image}-en.webp`);
-      await p.locator('.stage-img').evaluate((img) => img.decode());
+      assert.equal(await p.locator('[data-stage-video]').getAttribute('poster'), `assets/${image}-en.webp`);
     }
     for (const i of [0, 1, 2]) {
       await p.locator(`[data-install="${i}"]`).click();
@@ -96,7 +95,7 @@ try {
     assert.equal(await faq.getAttribute('open'), '');
     await language(p, 'zh');
     assert.equal(await p.locator('[data-install="2"]').getAttribute('aria-selected'), 'true');
-    assert.match(await p.locator('.stage-img').getAttribute('src'), /tide-subtask-board\.webp$/);
+    assert.match(await p.locator('[data-stage-video]').getAttribute('poster'), /tide-subtask-board\.webp$/);
     assert.equal(await faq.getAttribute('open'), '');
     await faq.locator('summary').click();
     assert.equal(await faq.getAttribute('open'), null);
@@ -278,17 +277,6 @@ try {
     console.log(`${width}px: upstream catalog, delayed upgrade + 48-character new ID, bilingual details, preserved package state, download spacing, strict archive and ID validation`);
     await ctx.close();
   }
-  const clockCtx = await context(1440);
-  const clockPage = await clockCtx.newPage({});
-  await clockPage.emulateMedia({ reducedMotion: 'no-preference' });
-  await clockPage.clock.install();
-  await clockPage.goto(`${origin}/`);
-  await clockPage.clock.runFor(10050);
-  assert.equal(await clockPage.locator('[data-view="1"]').getAttribute('aria-pressed'), 'true');
-  await clockPage.locator('[data-cycle]').click();
-  await clockPage.clock.runFor(10050);
-  assert.equal(await clockPage.locator('[data-view="1"]').getAttribute('aria-pressed'), 'true');
-  await clockCtx.close();
   const smoke = await context(1024);
   await smoke.route(catalog, (route) => route.fulfill({
     contentType: 'application/json', body: 'malformed JSON',
@@ -304,13 +292,13 @@ try {
   }
   await local.goto(`${pathToFileURL(join(process.cwd(), 'index.html')).href}?lang=zh`);
   await local.locator('[data-view="1"]').click();
-  await local.locator('.stage-img').evaluate((img) => img.decode());
+  assert.equal(await local.locator('[data-stage-video]').getAttribute('poster'), 'assets/tide-wiki-graph.webp');
   await local.locator('.hero-actions a').last().click();
   assert.equal(await local.locator('.pcard').count(), 6);
   assert.equal(await local.locator('html').getAttribute('lang'), 'zh-CN');
   await smoke.close();
   assert.deepEqual(errors, []);
-  console.log(`PASS: ${checks} width checks, fetch failure + delayed upstream refresh, download-count rules, 10s playback/pause, 0 console/page errors, 0 local resource errors.`);
+  console.log(`PASS: ${checks} width checks, fetch failure + delayed upstream refresh, download-count rules, 0 console/page errors, 0 local resource errors.`);
 } finally {
   await browser.close();
 }

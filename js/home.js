@@ -3,13 +3,74 @@
   const site = globalThis.NekoSite;
   const { root } = site;
   const queries = (selector) => [...root.querySelectorAll(selector)];
-  const views = ['hero-showcase', 'tide-wiki-graph', 'tide-subtask-board'];
+  const demos = JSON.parse(document.querySelector('#home-demos').textContent);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const playback = [null, null, null];
+  let players = [];
   let activeView = 0;
   let activeInstall = 0;
-  let playing = !motion.matches;
   let openFaqs = [];
-  let timer;
+
+  function updateControl(player, playing) {
+    const { button } = player;
+    button.querySelector('[data-demo-label]').textContent = playing ? site.ui.pause : site.ui.play;
+    button.querySelector('[data-demo-icon]').textContent = playing ? 'Ⅱ' : '▶';
+    button.classList.toggle('playing', playing);
+  }
+
+  function syncPlayer(player) {
+    const { video, index } = player;
+    const shouldPlay = (playback[index] ?? !motion.matches) && player.visible && !document.hidden;
+    if (shouldPlay === player.playing) return;
+    player.playing = shouldPlay;
+    updateControl(player, shouldPlay);
+    if (!shouldPlay) {
+      video.pause();
+      return;
+    }
+    if (!video.firstElementChild) {
+      const { sources } = demos[site.lang][index === 0 ? activeView : index];
+      for (const { src, type } of sources) {
+        const source = document.createElement('source');
+        source.src = src;
+        source.type = type;
+        if (src === sources.at(-1).src) source.addEventListener('error', () => failPlayback(player, source));
+        video.append(source);
+      }
+      video.load();
+    }
+    const pending = video.play();
+    player.pending = pending;
+    pending.catch((error) => {
+      if (error.name !== 'AbortError' && player.pending === pending) failPlayback(player, video.firstElementChild);
+    });
+  }
+
+  function failPlayback(player, source) {
+    if (!source?.isConnected || !player.playing) return;
+    playback[player.index] = false;
+    syncPlayer(player);
+    resetVideo(player);
+  }
+
+  function resetVideo(player) {
+    player.playing = false;
+    player.pending = null;
+    player.video.pause();
+    player.video.classList.remove('has-frame');
+    player.video.replaceChildren();
+    player.video.load();
+    updateControl(player, false);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const player = players.find(({ video }) => video === entry.target);
+      if (!player) continue;
+      player.visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      syncPlayer(player);
+    }
+  }, { threshold: 0.25 });
 
   function showView(index) {
     activeView = index;
@@ -18,19 +79,24 @@
       button.classList.toggle('on', i === index);
       button.setAttribute('aria-pressed', i === index);
     }
-    const img = root.querySelector('.stage-img');
-    const src = `assets/${views[index]}${site.lang === 'en' ? '-en' : ''}.webp`;
-    if (img.getAttribute('src') !== src) img.src = src;
-    img.alt = tabs[index].textContent;
+    const stage = players[0];
+    resetVideo(stage);
+    stage.video.poster = demos[site.lang][index].poster;
+    stage.video.setAttribute('aria-label', tabs[index].textContent);
+    syncPlayer(stage);
   }
-  function cycle() {
-    clearInterval(timer);
-    const button = root.querySelector('[data-cycle]');
-    button.querySelector('[data-cycle-label]').textContent = playing ? site.ui.pause : site.ui.play;
-    button.querySelector('[data-cycle-icon]').textContent = playing ? 'Ⅱ' : '▶';
-    button.classList.toggle('playing', playing);
-    if (playing && !document.hidden) timer = setInterval(() => showView((activeView + 1) % views.length), 10000);
+
+  function initPlayers() {
+    players = queries('[data-demo-player]').map((element, index) => {
+      const video = element.querySelector('[data-demo]');
+      const button = element.querySelector('[data-demo-toggle]');
+      video.addEventListener('playing', () => video.classList.add('has-frame'));
+      observer.observe(video);
+      return { video, button, index, visible: false, playing: false };
+    });
+    showView(activeView);
   }
+
   function showInstall(index, focus = false) {
     activeInstall = index;
     queries('[data-install]').forEach((tab, i) => {
@@ -42,23 +108,30 @@
       if (selected && focus) tab.focus();
     });
   }
-  root.addEventListener('languagewillchange', () => { openFaqs = queries('[data-faq][open]').map((el) => el.dataset.faq); });
+  root.addEventListener('languagewillchange', () => {
+    openFaqs = queries('[data-faq][open]').map((el) => el.dataset.faq);
+    observer.disconnect();
+    for (const player of players) resetVideo(player);
+  });
   root.addEventListener('languagechange', () => {
-    showView(activeView);
+    initPlayers();
     showInstall(activeInstall);
     for (const el of queries('[data-faq]')) el.open = openFaqs.includes(el.dataset.faq);
-    cycle();
   });
   root.addEventListener('click', ({ target }) => {
     const button = target.closest('button');
     if (!button) return;
     if (button.hasAttribute('data-view')) {
-      playing = false;
-      showView(Number(button.dataset.view));
-      cycle();
-    } else if (button.hasAttribute('data-cycle')) {
-      playing = !playing;
-      cycle();
+      const next = Number(button.dataset.view);
+      if (next !== activeView) showView(next);
+    } else if (button.hasAttribute('data-demo-toggle')) {
+      const player = players.find((item) => item.button === button);
+      playback[player.index] = !player.playing;
+      if (playback[player.index]) {
+        const bounds = player.video.getBoundingClientRect();
+        player.visible = bounds.bottom > 0 && bounds.top < innerHeight;
+      }
+      syncPlayer(player);
     } else if (button.hasAttribute('data-install')) showInstall(Number(button.dataset.install));
     else if (button.hasAttribute('data-copy-code')) site.copy(button.parentElement.querySelector('code').textContent, button);
   });
@@ -71,7 +144,13 @@
       showInstall(next[event.key], true);
     }
   });
-  document.addEventListener('visibilitychange', cycle);
-  motion.addEventListener('change', (event) => { if (event.matches) { playing = false; cycle(); } });
-  cycle();
+  document.addEventListener('visibilitychange', () => players.forEach(syncPlayer));
+  motion.addEventListener('change', () => {
+    playback.fill(null);
+    for (const player of players) {
+      if (motion.matches) resetVideo(player);
+      syncPlayer(player);
+    }
+  });
+  initPlayers();
 })();

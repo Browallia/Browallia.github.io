@@ -2,6 +2,7 @@ import '../js/icons.js';
 import { ASSETS, COPY } from './copy.mjs';
 import { header, footer, escapeHtml, AGENT, OPS } from './layout.mjs';
 import { HOME_UI } from './home-ui.mjs';
+import { DEMOS, demoAssets } from './demos.mjs';
 
 const SVG = globalThis.NekoIcons;
 const SOURCE_COMMAND = `git clone https://github.com/Browallia/neko-agent.git
@@ -17,6 +18,14 @@ const INSTALL_LINKS = [
   OPS,
 ];
 const FAQ_LINKS = [`${AGENT}#features`, `${AGENT}#layered-memory--living-wiki`, OPS, `${AGENT}/blob/main/docs/plugin-sdk.md`];
+
+function demoControl(label, className) {
+  return `<button type="button" class="${className}" data-demo-toggle><span class="dot-live"></span><span data-demo-label>${label}</span><span data-demo-icon aria-hidden="true">▶</span></button>`;
+}
+
+function demoVideo(lang, index, label, stage = false) {
+  return `<video class="demo-video" data-demo${stage ? ' data-stage-video' : ''} muted loop playsinline preload="metadata" poster="${demoAssets(DEMOS[index], lang).poster}" aria-label="${escapeHtml(label)}" width="1280" height="720"></video>`;
+}
 
 export function home(lang) {
   const c = COPY[lang];
@@ -39,7 +48,7 @@ export function home(lang) {
         <div><span class="cat-note">${c.hero.catNote}</span></div>
       </div>
 
-      <div class="stage-frame">
+      <div class="stage-frame" data-demo-player>
         <div class="stage-bar">
           <div class="stage-left">
             <div class="dots"><i></i><i></i><i></i></div>
@@ -48,9 +57,9 @@ export function home(lang) {
           <div class="stage-tabs" role="group" aria-label="${x.views}">
             ${c.hero.stageTabs.map((t, i) => `<button type="button" data-view="${i}" class="${i === 0 ? "on" : ""}" aria-pressed="${i === 0}">${t}</button>`).join("")}
           </div>
-          <button type="button" class="stage-ctrl" data-cycle><span class="dot-live"></span><span data-cycle-label>${x.play}</span><span data-cycle-icon aria-hidden="true">▶</span></button>
+          ${demoControl(x.play, 'stage-ctrl')}
         </div>
-        <img class="stage-img" src="${c.hero.img}" alt="${c.hero.stageTabs[0]}" fetchpriority="high" />
+        ${demoVideo(lang, 0, c.hero.stageTabs[0], true)}
       </div>
       <div class="compat-strip">
         <div class="compat-models">
@@ -131,13 +140,13 @@ export function home(lang) {
             <p>${b.desc}</p>
           </div>`).join("")}
         </div>
-        <div class="mini-win">
+        <div class="mini-win" data-demo-player>
           <div class="mini-win-bar">
             <div class="dots"><i></i><i></i><i></i></div>
             <span>${c.memory.sliceB.winTitle}</span>
-            <span class="mono" style="font-size:10px;">~/.neko/wiki/</span>
+            ${demoControl(x.play, 'demo-ctrl')}
           </div>
-          <img src="${c.memory.sliceB.img}" alt="${c.hero.stageTabs[1]}" loading="lazy" />
+          ${demoVideo(lang, 1, c.hero.stageTabs[1])}
         </div>
       </div>
     </div>
@@ -159,8 +168,9 @@ export function home(lang) {
               <div class="bstat"><span>${c.bento.stat2Label}</span><span class="mono">${c.bento.stat2Val}</span></div>
             </div>
           </div>
-          <div class="bento-media">
-            <img src="${c.bento.img}" alt="${c.hero.stageTabs[2]}" loading="lazy" />
+          <div class="bento-media" data-demo-player>
+            ${demoVideo(lang, 2, c.hero.stageTabs[2])}
+            ${demoControl(x.play, 'demo-ctrl')}
           </div>
         </div>
         <div class="bento-grid3">

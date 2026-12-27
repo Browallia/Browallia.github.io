@@ -1,14 +1,16 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { COPY } from '../src/copy.mjs';
 import { escapeHtml } from '../src/layout.mjs';
 import { home } from '../src/home.mjs';
 import { shop } from '../src/shop.mjs';
 import { SHOP_UI } from '../src/shop-ui.mjs';
 import { HOME_UI } from '../src/home-ui.mjs';
+import { DEMOS, demoAssets } from '../src/demos.mjs';
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const snapshot = JSON.parse(read('data/catalog-snapshot.json'));
 const bundled = globalThis.CatalogView.bundledPlugins(snapshot);
+const homeDemos = Object.fromEntries(Object.keys(COPY).map((lang) => [lang, DEMOS.map((demo) => demoAssets(demo, lang))]));
 const json = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
 const site = 'https://browallia.github.io/';
 const meta = {
@@ -28,6 +30,18 @@ for (const page of ['home', 'shop']) {
       ui: isShop ? SHOP_UI[lang] : { pause: c.hero.loopCtrl, play: HOME_UI[lang].play },
     }];
   }));
+  if (!isShop && process.argv.includes('--check')) {
+    for (const demos of Object.values(homeDemos)) {
+      for (const { poster, sources } of demos) {
+        for (const file of [poster, ...sources.map(({ src }) => src)]) {
+          if (!existsSync(new URL(`../${file}`, import.meta.url))) {
+            console.error(`Missing demo asset: ${file}`);
+            process.exitCode = 1;
+          }
+        }
+      }
+    }
+  }
   const render = isShop ? (lang) => shop(lang, bundled) : home;
   const title = escapeHtml(info.en.title);
   const desc = escapeHtml(info.en.description);
@@ -62,7 +76,8 @@ for (const page of ['home', 'shop']) {
   <template id="site-zh">${render('zh')}</template>
   <script type="application/json" id="site-info">${json(info)}</script>
   ${isShop ? `<script type="application/json" id="catalog-snapshot">${json(snapshot)}</script>
-  <noscript><p class="wrap no-results">Install from <a href="${globalThis.CatalogView.reg}">the official registry</a> in Neko → Plugins.</p></noscript>` : ''}
+  <noscript><p class="wrap no-results">Install from <a href="${globalThis.CatalogView.reg}">the official registry</a> in Neko → Plugins.</p></noscript>` :
+    `<script type="application/json" id="home-demos">${json(homeDemos)}</script>`}
   <div id="announce" class="visually-hidden" role="status"></div>
 </body>
 </html>

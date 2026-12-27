@@ -61,7 +61,7 @@
         <div><span class="cat-note">Neko (cat): quiet and independent—runs complex work in the background and adapts to your workflow over time.</span></div>
       </div>
 
-      <div class="stage-frame">
+      <div class="stage-frame" data-demo-player>
         <div class="stage-bar">
           <div class="stage-left">
             <div class="dots"><i></i><i></i><i></i></div>
@@ -70,9 +70,9 @@
           <div class="stage-tabs" role="group" aria-label="Product views">
             <button type="button" data-view="0" class="on" aria-pressed="true">Main Thread & PWA</button><button type="button" data-view="1" class="" aria-pressed="false">Living Wiki Graph</button><button type="button" data-view="2" class="" aria-pressed="false">Sub-task Board</button>
           </div>
-          <button type="button" class="stage-ctrl" data-cycle><span class="dot-live"></span><span data-cycle-label>Play 10s loop</span><span data-cycle-icon aria-hidden="true">▶</span></button>
+          <button type="button" class="stage-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>Play 10s loop</span><span data-demo-icon aria-hidden="true">▶</span></button>
         </div>
-        <img class="stage-img" src="assets/hero-showcase-en.webp" alt="Main Thread & PWA" fetchpriority="high" />
+        <video class="demo-video" data-demo data-stage-video muted loop playsinline preload="metadata" poster="assets/hero-showcase-en.webp" aria-label="Main Thread &amp; PWA" width="1280" height="720"></video>
       </div>
       <div class="compat-strip">
         <div class="compat-models">
@@ -183,13 +183,13 @@
             <p>Long-unverified profile and rule entries enter a periodic review queue so stale preferences never silently skew decisions.</p>
           </div>
         </div>
-        <div class="mini-win">
+        <div class="mini-win" data-demo-player>
           <div class="mini-win-bar">
             <div class="dots"><i></i><i></i><i></i></div>
             <span>Living Wiki & Knowledge Graph</span>
-            <span class="mono" style="font-size:10px;">~/.neko/wiki/</span>
+            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>Play 10s loop</span><span data-demo-icon aria-hidden="true">▶</span></button>
           </div>
-          <img src="assets/tide-wiki-graph-en.webp" alt="Living Wiki Graph" loading="lazy" />
+          <video class="demo-video" data-demo muted loop playsinline preload="metadata" poster="assets/tide-wiki-graph-en.webp" aria-label="Living Wiki Graph" width="1280" height="720"></video>
         </div>
       </div>
     </div>
@@ -211,8 +211,9 @@
               <div class="bstat"><span>Routed models</span><span class="mono">Codex · Claude · DeepSeek</span></div>
             </div>
           </div>
-          <div class="bento-media">
-            <img src="assets/tide-subtask-board-en.webp" alt="Sub-task Board" loading="lazy" />
+          <div class="bento-media" data-demo-player>
+            <video class="demo-video" data-demo muted loop playsinline preload="metadata" poster="assets/tide-subtask-board-en.webp" aria-label="Sub-task Board" width="1280" height="720"></video>
+            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>Play 10s loop</span><span data-demo-icon aria-hidden="true">▶</span></button>
           </div>
         </div>
         <div class="bento-grid3">
@@ -448,7 +449,7 @@ cp .env.example .env
         <div><span class="cat-note">Neko（猫）：独立安静，平时不打扰，复杂任务在后台自主推进，随日常协作持续适配你的工作方式。</span></div>
       </div>
 
-      <div class="stage-frame">
+      <div class="stage-frame" data-demo-player>
         <div class="stage-bar">
           <div class="stage-left">
             <div class="dots"><i></i><i></i><i></i></div>
@@ -457,9 +458,9 @@ cp .env.example .env
           <div class="stage-tabs" role="group" aria-label="实机界面">
             <button type="button" data-view="0" class="on" aria-pressed="true">主会话与 PWA</button><button type="button" data-view="1" class="" aria-pressed="false">Living Wiki 图谱</button><button type="button" data-view="2" class="" aria-pressed="false">异步编排看板</button>
           </div>
-          <button type="button" class="stage-ctrl" data-cycle><span class="dot-live"></span><span data-cycle-label>播放 10s 循环</span><span data-cycle-icon aria-hidden="true">▶</span></button>
+          <button type="button" class="stage-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>播放 10s 循环</span><span data-demo-icon aria-hidden="true">▶</span></button>
         </div>
-        <img class="stage-img" src="assets/hero-showcase.webp" alt="主会话与 PWA" fetchpriority="high" />
+        <video class="demo-video" data-demo data-stage-video muted loop playsinline preload="metadata" poster="assets/hero-showcase.webp" aria-label="主会话与 PWA" width="1280" height="720"></video>
       </div>
       <div class="compat-strip">
         <div class="compat-models">
@@ -570,13 +571,13 @@ cp .env.example .env
             <p>长期未验证的画像与规则条目自动进入复核队列，防止过时偏好静默影响决策。</p>
           </div>
         </div>
-        <div class="mini-win">
+        <div class="mini-win" data-demo-player>
           <div class="mini-win-bar">
             <div class="dots"><i></i><i></i><i></i></div>
             <span>Living Wiki 工作台与知识图谱</span>
-            <span class="mono" style="font-size:10px;">~/.neko/wiki/</span>
+            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>播放 10s 循环</span><span data-demo-icon aria-hidden="true">▶</span></button>
           </div>
-          <img src="assets/tide-wiki-graph.webp" alt="Living Wiki 图谱" loading="lazy" />
+          <video class="demo-video" data-demo muted loop playsinline preload="metadata" poster="assets/tide-wiki-graph.webp" aria-label="Living Wiki 图谱" width="1280" height="720"></video>
         </div>
       </div>
     </div>
@@ -598,8 +599,9 @@ cp .env.example .env
               <div class="bstat"><span>多模型路由</span><span class="mono">Codex · Claude · DeepSeek</span></div>
             </div>
           </div>
-          <div class="bento-media">
-            <img src="assets/tide-subtask-board.webp" alt="异步编排看板" loading="lazy" />
+          <div class="bento-media" data-demo-player>
+            <video class="demo-video" data-demo muted loop playsinline preload="metadata" poster="assets/tide-subtask-board.webp" aria-label="异步编排看板" width="1280" height="720"></video>
+            <button type="button" class="demo-ctrl" data-demo-toggle><span class="dot-live"></span><span data-demo-label>播放 10s 循环</span><span data-demo-icon aria-hidden="true">▶</span></button>
           </div>
         </div>
         <div class="bento-grid3">
@@ -800,7 +802,7 @@ cp .env.example .env
   </div></footer>
 </template>
   <script type="application/json" id="site-info">{"zh":{"title":"Neko · 自部署 Personal Agent 与本地 AI 工作台","copied":"已复制","copyFailed":"复制失败，请选中文本手动复制。","attr":"zh-CN","description":"轻量主会话承接即时对话与决策，多模型异步编排后台任务，长期偏好与知识沉淀为本地 Markdown 与 Living Wiki。","socialImage":"https://browallia.github.io/assets/hero-showcase.jpg","ui":{"pause":"10s 静默循环 · 暂停","play":"播放 10s 循环"}},"en":{"title":"Neko · Self-hosted Personal Agent & local AI workbench","copied":"Copied","copyFailed":"Could not copy; select the text to copy manually.","attr":"en","description":"A lightweight main thread for live decisions, async multi-model orchestration in the background, and long-term memory stored as local Markdown & a Living Wiki.","socialImage":"https://browallia.github.io/assets/hero-showcase-en.jpg","ui":{"pause":"10s silent loop · Pause","play":"Play 10s loop"}}}</script>
-
+  <script type="application/json" id="home-demos">{"zh":[{"poster":"assets/hero-showcase.webp","sources":[{"src":"assets/demo-main-chat-zh.webm","type":"video/webm"},{"src":"assets/demo-main-chat-zh.mp4","type":"video/mp4"}]},{"poster":"assets/tide-wiki-graph.webp","sources":[{"src":"assets/demo-wiki-graph-zh.webm","type":"video/webm"},{"src":"assets/demo-wiki-graph-zh.mp4","type":"video/mp4"}]},{"poster":"assets/tide-subtask-board.webp","sources":[{"src":"assets/demo-subtask-board-zh.webm","type":"video/webm"},{"src":"assets/demo-subtask-board-zh.mp4","type":"video/mp4"}]}],"en":[{"poster":"assets/hero-showcase-en.webp","sources":[{"src":"assets/demo-main-chat-en.webm","type":"video/webm"},{"src":"assets/demo-main-chat-en.mp4","type":"video/mp4"}]},{"poster":"assets/tide-wiki-graph-en.webp","sources":[{"src":"assets/demo-wiki-graph-en.webm","type":"video/webm"},{"src":"assets/demo-wiki-graph-en.mp4","type":"video/mp4"}]},{"poster":"assets/tide-subtask-board-en.webp","sources":[{"src":"assets/demo-subtask-board-en.webm","type":"video/webm"},{"src":"assets/demo-subtask-board-en.mp4","type":"video/mp4"}]}]}</script>
   <div id="announce" class="visually-hidden" role="status"></div>
 </body>
 </html>
