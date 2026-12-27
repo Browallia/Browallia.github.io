@@ -2,6 +2,7 @@ import { COPY } from './copy.mjs';
 
 export const AGENT = 'https://github.com/Browallia/neko-agent';
 export const OPS = `${AGENT}/blob/main/docs/deployment-and-ops.md`;
+export const DOCS = { zh: `${AGENT}/blob/main/README.zh-CN.md`, en: `${AGENT}/blob/main/README.md` };
 export const PLUGINS = 'https://github.com/Browallia/neko-plugins';
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -24,7 +25,7 @@ export function header(lang, shop = false) {
       <nav class="nav" aria-label="${lang === 'zh' ? '主导航' : 'Main navigation'}">
         <a ${shop ? '' : 'class="active"'} href="${home}#features">${nav.features}</a>
         <a ${shop ? 'class="active" aria-current="page"' : ''} href="${bazaar}">${nav.shop}</a>
-        <a href="${OPS}">${nav.docs}</a>
+        <a href="${DOCS[lang]}">${nav.docs}</a>
         <a href="${AGENT}">${nav.github}</a>
       </nav>
       <div class="nav-right">

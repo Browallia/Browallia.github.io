@@ -181,9 +181,9 @@ export const COPY = {
     },
     shop: {
       title: "喵喵当铺",
-      sub: "你可以先查看插件需要哪些权限。导入会打开你自己的 Neko，由你确认安装，Neko 会核对下载的安装包。",
+      sub: "Neko 官方插件与主题市场。收录经过验证的社区与官方扩展，支持一键导入至本地实例确认安装。",
       searchPlaceholder: "搜索插件名称、用途或作者…",
-      submitLink: "提交你的插件 →",
+      submitLink: "提交插件 →",
       filters: ["全部", "健康与数据", "外观主题", "通知与远程访问", "模型与开发工具"],
       importBtn: "安装",
       inspector: {
@@ -370,7 +370,7 @@ export const COPY = {
     },
     shop: {
       title: "Neko Bazaar",
-      sub: "You can see which permissions each plugin needs. Import opens your own Neko and asks you to confirm. Neko checks the package it downloads.",
+      sub: "The official plugin and theme directory for Neko. Discover verified extensions and import them into your local instance with confirmation.",
       searchPlaceholder: "Search by plugin name, use, or author…",
       submitLink: "Submit a plugin →",
       filters: ["All", "Health & Data", "Appearance", "Alerts & Remote Access", "Models & Developer Tools"],

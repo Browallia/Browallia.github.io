@@ -13,6 +13,14 @@ const upstream = process.env.UPSTREAM_CATALOG ? JSON.parse(readFileSync(process.
   { catalog_version: snapshot.catalog_version, default_locale: snapshot.default_locale, plugins: snapshot.plugins };
 const catalog = 'https://raw.githubusercontent.com/Browallia/neko-plugins/main/catalog.json';
 const registry = 'https://raw.githubusercontent.com/Browallia/neko-plugins/main/registry.json';
+const docs = {
+  zh: 'https://github.com/Browallia/neko-agent/blob/main/README.zh-CN.md',
+  en: 'https://github.com/Browallia/neko-agent/blob/main/README.md',
+};
+const shopSub = {
+  zh: 'Neko 官方插件与主题市场。收录经过验证的社区与官方扩展，支持一键导入至本地实例确认安装。',
+  en: 'The official plugin and theme directory for Neko. Discover verified extensions and import them into your local instance with confirmation.',
+};
 const browser = await chromium.launch();
 const errors = [];
 const widthContext = [320, 768, 1024];
@@ -70,6 +78,9 @@ try {
     assert.equal(await p.locator('meta[name="twitter:card"]').getAttribute('content'), 'summary_large_image');
     for (const lang of ['zh', 'en']) {
       await language(p, lang);
+      assert.equal(await p.locator('.topbar nav a').nth(2).getAttribute('href'), docs[lang]);
+      assert.equal(await p.locator('[data-faq="0"] a').getAttribute('href'), `${docs[lang]}#${lang === 'zh' ? '核心特性' : 'features'}`);
+      assert.equal(await p.locator('[data-faq="1"] a').getAttribute('href'), `${docs[lang]}#${lang === 'zh' ? '分层记忆与-living-wiki' : 'layered-memory--living-wiki'}`);
       await widthOK(p, `home-${width}-${lang}`);
       assert.match(await p.locator('[data-stage-video]').getAttribute('poster'), lang === 'zh' ? /hero-showcase\.webp$/ : /hero-showcase-en\.webp$/);
       const image = new URL(await p.locator('meta[property="og:image"]').getAttribute('content'));
@@ -105,11 +116,15 @@ try {
     const search = p.locator('[data-search]');
     const inspector = isMobile ? '[data-dialog=sheet]' : '.inspector';
     assert.equal(await p.locator('.pcard').count(), 6);
+    assert.equal(await p.locator('.topbar nav a').nth(2).getAttribute('href'), docs.zh);
+    assert.equal(await p.locator('.shop-header-top p').textContent(), shopSub.zh);
     assert.equal(await p.locator('.pcard-meta').filter({ hasText: '↓' }).count(), 0);
     await widthOK(p, `shop-${width}-zh`);
     if (isMobile) await p.locator('[data-pick]').first().click();
     await capture(p, `shop-${width}-zh`);
     await language(p, 'en', isMobile ? '[data-dialog=sheet]' : '.topbar');
+    assert.equal(await p.locator('.topbar nav a').nth(2).getAttribute('href'), docs.en);
+    assert.equal(await p.locator('.shop-header-top p').textContent(), shopSub.en);
     await widthOK(p, `shop-${width}-en`);
     await capture(p, `shop-${width}-en`);
     if (isMobile) await p.keyboard.press('Escape');

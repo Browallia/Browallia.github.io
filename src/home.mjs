@@ -1,6 +1,6 @@
 import '../js/icons.js';
 import { ASSETS, COPY } from './copy.mjs';
-import { header, footer, escapeHtml, AGENT, OPS } from './layout.mjs';
+import { header, footer, escapeHtml, AGENT, OPS, DOCS } from './layout.mjs';
 import { HOME_UI } from './home-ui.mjs';
 import { DEMOS, demoAssets } from './demos.mjs';
 
@@ -17,7 +17,10 @@ const INSTALL_LINKS = [
   `${AGENT}/releases/latest/download/SHA256SUMS.txt`,
   OPS,
 ];
-const FAQ_LINKS = [`${AGENT}#features`, `${AGENT}#layered-memory--living-wiki`, OPS, `${AGENT}/blob/main/docs/plugin-sdk.md`];
+const FAQ_LINKS = {
+  zh: [`${DOCS.zh}#核心特性`, `${DOCS.zh}#分层记忆与-living-wiki`, OPS, `${AGENT}/blob/main/docs/plugin-sdk.md`],
+  en: [`${DOCS.en}#features`, `${DOCS.en}#layered-memory--living-wiki`, OPS, `${AGENT}/blob/main/docs/plugin-sdk.md`],
+};
 
 function demoControl(label, className) {
   return `<button type="button" class="${className}" data-demo-toggle><span class="dot-live"></span><span data-demo-label>${label}</span><span data-demo-icon aria-hidden="true">▶</span></button>`;
@@ -281,7 +284,7 @@ export function home(lang) {
         ${c.faq.items.map((item, i) => `
         <details class="faq-item" data-faq="${i}">
           <summary class="faq-q"><span>${item.q}</span><span class="faq-chevron">${SVG.chevronDown}</span></summary>
-          <p>${x.faq[i]} <a href="${FAQ_LINKS[i]}">${c.nav.docs} ↗</a></p>
+          <p>${x.faq[i]} <a href="${FAQ_LINKS[lang][i]}">${c.nav.docs} ↗</a></p>
         </details>`).join('')}
       </div>
     </div>
