@@ -1,5 +1,7 @@
+import '../js/icons.js';
 import { COPY } from './copy.mjs';
 
+const SVG = globalThis.NekoIcons;
 export const AGENT = 'https://github.com/Browallia/neko-agent';
 export const OPS = `${AGENT}/blob/main/docs/deployment-and-ops.md`;
 export const DOCS = { zh: `${AGENT}/blob/main/README.zh-CN.md`, en: `${AGENT}/blob/main/README.md` };
@@ -21,15 +23,18 @@ export function header(lang, shop = false) {
   return `
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="${home}"><img src="${home}assets/avatar-64.png" alt="" width="25" height="25"><span>Neko</span></a>
-      <nav class="nav" aria-label="${lang === 'zh' ? '主导航' : 'Main navigation'}">
-        <a ${shop ? '' : 'class="active"'} href="${home}#features">${nav.features}</a>
-        <a ${shop ? 'class="active" aria-current="page"' : ''} href="${bazaar}">${nav.shop}</a>
-        <a href="${DOCS[lang]}">${nav.docs}</a>
-        <a href="${AGENT}">${nav.github}</a>
-      </nav>
+      <div class="topbar-left">
+        <a class="brand" href="${home}"><span class="brand-mark" aria-hidden="true">${SVG.nekoMark}</span><span>Neko</span></a>
+        <nav class="nav" aria-label="${lang === 'zh' ? '主导航' : 'Main navigation'}">
+          <a ${shop ? '' : 'class="active"'} href="${home}#features">${nav.features}</a>
+          <a href="${home}#local">${nav.local}</a>
+          <a href="${DOCS[lang]}">${nav.docs}</a>
+          <a href="${AGENT}">${nav.github}</a>
+        </nav>
+      </div>
       <div class="nav-right">
         ${languageSwitch(lang)}
+        <a class="ghost-pill ${shop ? 'active' : ''}" href="${bazaar}" ${shop ? 'aria-current="page"' : ''}>${SVG.bazaarGrid}<span>${nav.shop}</span></a>
         <a class="btn btn-primary btn-sm topbar-cta" href="${home}#quick-start">${nav.cta}</a>
         ${shop ? `<a class="btn btn-primary btn-sm mobile-shop-link" href="${bazaar}" aria-current="page">${nav.shop}</a>` : ''}
       </div>
@@ -41,7 +46,7 @@ export function footer(lang, shop = false) {
   const c = COPY[lang];
   const links = [OPS, `${AGENT}/blob/main/docs/plugin-sdk.md`, shop ? './' : 'plugins/', `${AGENT}/releases`, AGENT];
   return `<footer class="footer"><div class="wrap footer-inner">
-    <div>${c.footer.left}</div>
+    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true">${SVG.nekoMarkSm}</span><span>${c.footer.left}</span></div>
     <div class="footer-links">${c.footer.links.map((label, i) => `<a href="${links[i]}">${label}</a>`).join('')}</div>
   </div></footer>`;
 }

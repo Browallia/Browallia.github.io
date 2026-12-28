@@ -1,21 +1,19 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { COPY } from '../src/copy.mjs';
 import { escapeHtml } from '../src/layout.mjs';
 import { home } from '../src/home.mjs';
 import { shop } from '../src/shop.mjs';
 import { SHOP_UI } from '../src/shop-ui.mjs';
 import { HOME_UI } from '../src/home-ui.mjs';
-import { DEMOS, demoAssets } from '../src/demos.mjs';
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const snapshot = JSON.parse(read('data/catalog-snapshot.json'));
 const bundled = globalThis.CatalogView.bundledPlugins(snapshot);
-const homeDemos = Object.fromEntries(Object.keys(COPY).map((lang) => [lang, DEMOS.map((demo) => demoAssets(demo, lang))]));
 const json = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
 const site = 'https://browallia.github.io/';
 const meta = {
   en: { title: 'Neko · Self-hosted AI assistant and workspace', copied: 'Copied', copyFailed: 'Could not copy; select the text to copy manually.' },
-  zh: { title: 'Neko · 在自己电脑上运行的 AI 助手', copied: '已复制', copyFailed: '复制失败，请选中文本手动复制。' },
+  zh: { title: 'Neko · 跑在自己电脑上的多模型 AI 助手与工作台', copied: '已复制', copyFailed: '复制失败，请选中文本手动复制。' },
 };
 
 for (const page of ['home', 'shop']) {
@@ -27,21 +25,9 @@ for (const page of ['home', 'shop']) {
     return [lang, { ...meta[lang], attr: c.langAttr, title: isShop ? SHOP_UI[lang].title : meta[lang].title,
       description: isShop ? c.shop.sub : c.hero.lead,
       socialImage: `${site}${isShop ? 'assets/avatar.png' : c.hero.img.replace(/\.webp$/, '.jpg')}`,
-      ui: isShop ? SHOP_UI[lang] : { pause: c.hero.loopCtrl, play: HOME_UI[lang].play },
+      ui: isShop ? SHOP_UI[lang] : HOME_UI[lang],
     }];
   }));
-  if (!isShop && process.argv.includes('--check')) {
-    for (const demos of Object.values(homeDemos)) {
-      for (const { poster, sources } of demos) {
-        for (const file of [poster, ...sources.map(({ src }) => src)]) {
-          if (!existsSync(new URL(`../${file}`, import.meta.url))) {
-            console.error(`Missing demo asset: ${file}`);
-            process.exitCode = 1;
-          }
-        }
-      }
-    }
-  }
   const render = isShop ? (lang) => shop(lang, bundled) : home;
   const title = escapeHtml(info.en.title);
   const desc = escapeHtml(info.en.description);
@@ -53,7 +39,7 @@ for (const page of ['home', 'shop']) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${desc}">
-  <meta name="theme-color" content="#fffefa">
+  <meta name="theme-color" content="#f8f9fb">
   <link rel="canonical" href="${url}">
   <link rel="icon" href="${prefix}assets/avatar-64.png" type="image/png">
   <meta property="og:type" content="website">
@@ -76,8 +62,7 @@ for (const page of ['home', 'shop']) {
   <template id="site-zh">${render('zh')}</template>
   <script type="application/json" id="site-info">${json(info)}</script>
   ${isShop ? `<script type="application/json" id="catalog-snapshot">${json(snapshot)}</script>
-  <noscript><p class="wrap no-results">Install from <a href="${globalThis.CatalogView.reg}">the official plugin library</a> in Neko → Plugins.</p></noscript>` :
-    `<script type="application/json" id="home-demos">${json(homeDemos)}</script>`}
+  <noscript><p class="wrap no-results">Install from <a href="${globalThis.CatalogView.reg}">the official plugin library</a> in Neko → Plugins.</p></noscript>` : ''}
   <div id="announce" class="visually-hidden" role="status"></div>
 </body>
 </html>

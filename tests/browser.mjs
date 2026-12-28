@@ -21,7 +21,7 @@ const shopSub = {
   zh: 'Neko 官方插件与主题市场。收录经过验证的社区与官方扩展，支持一键导入至本地实例确认安装。',
   en: 'The official plugin and theme directory for Neko. Discover verified extensions and import them into your local instance with confirmation.',
 };
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROME ? { executablePath: process.env.PLAYWRIGHT_CHROME } : {});
 const errors = [];
 const widthContext = [320, 768, 1024];
 let checks = 0;
@@ -82,7 +82,8 @@ try {
       assert.equal(await p.locator('[data-faq="0"] a').getAttribute('href'), `${docs[lang]}#${lang === 'zh' ? '核心特性' : 'features'}`);
       assert.equal(await p.locator('[data-faq="1"] a').getAttribute('href'), `${docs[lang]}#${lang === 'zh' ? '分层记忆与-living-wiki' : 'layered-memory--living-wiki'}`);
       await widthOK(p, `home-${width}-${lang}`);
-      assert.match(await p.locator('[data-stage-video]').getAttribute('poster'), lang === 'zh' ? /hero-showcase\.webp$/ : /hero-showcase-en\.webp$/);
+      assert.equal(await p.locator('[data-panel="0"]').isVisible(), true);
+      assert.equal(await p.locator('[data-panel="1"]').isVisible(), false);
       const image = new URL(await p.locator('meta[property="og:image"]').getAttribute('content'));
       assert.equal(image.pathname, lang === 'zh' ? '/assets/hero-showcase.jpg' : '/assets/hero-showcase-en.jpg');
       const social = await ctx.request.get(`${origin}${image.pathname}`);
@@ -90,14 +91,16 @@ try {
       assert.equal((await social.body()).subarray(0, 3).toString('hex'), 'ffd8ff');
       await capture(p, `home-${width}-${lang}`);
     }
-    for (const [i, image] of ['hero-showcase', 'tide-wiki-graph', 'tide-subtask-board'].entries()) {
+    for (const i of [0, 1, 2, 3]) {
       await p.locator(`[data-view="${i}"]`).click();
-      assert.equal(await p.locator('[data-stage-video]').getAttribute('poster'), `assets/${image}-en.webp`);
+      assert.equal(await p.locator(`[data-view="${i}"]`).getAttribute('aria-selected'), 'true');
+      assert.equal(await p.locator(`[data-panel="${i}"]`).isVisible(), true);
+      await widthOK(p, `stage-${width}-${i}`);
     }
     for (const i of [0, 1, 2]) {
       await p.locator(`[data-install="${i}"]`).click();
       const panel = p.locator(`#install-panel-${i}`);
-      assert.equal(await p.locator('[role=tabpanel]:visible').count(), 1);
+      assert.equal(await p.locator('#quick-start [role=tabpanel]:visible').count(), 1);
       await copy(p, panel.locator('button'), await panel.locator('code').textContent());
       await widthOK(p, `install-${width}-${i}`);
     }
@@ -106,7 +109,8 @@ try {
     assert.equal(await faq.getAttribute('open'), '');
     await language(p, 'zh');
     assert.equal(await p.locator('[data-install="2"]').getAttribute('aria-selected'), 'true');
-    assert.match(await p.locator('[data-stage-video]').getAttribute('poster'), /tide-subtask-board\.webp$/);
+    assert.equal(await p.locator('[data-view="3"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await p.locator('[data-panel="3"]').isVisible(), true);
     assert.equal(await faq.getAttribute('open'), '');
     await faq.locator('summary').click();
     assert.equal(await faq.getAttribute('open'), null);
@@ -309,7 +313,7 @@ try {
   }
   await local.goto(`${pathToFileURL(join(process.cwd(), 'index.html')).href}?lang=zh`);
   await local.locator('[data-view="1"]').click();
-  assert.equal(await local.locator('[data-stage-video]').getAttribute('poster'), 'assets/tide-wiki-graph.webp');
+  assert.equal(await local.locator('[data-panel="1"]').isVisible(), true);
   await local.locator('.hero-actions a').last().click();
   assert.equal(await local.locator('.pcard').count(), 6);
   assert.equal(await local.locator('html').getAttribute('lang'), 'zh-CN');
