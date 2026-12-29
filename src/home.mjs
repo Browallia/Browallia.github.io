@@ -1,6 +1,8 @@
 import '../js/icons.js';
 import { COPY } from './copy.mjs';
 import { header, footer, escapeHtml, AGENT, OPS, DOCS } from './layout.mjs';
+import { demoAssets, DEMOS } from './demos.mjs';
+import { META, version, pluginsCount, releaseLink, releaseDate } from './site-meta.mjs';
 import { HOME_UI } from './home-ui.mjs';
 
 const SVG = globalThis.NekoIcons;
@@ -12,10 +14,10 @@ cp .env.example .env
 ./start.sh`;
 
 const INSTALL_LINKS = [
-  `${AGENT}/releases/latest/download/install.sh`,
-  `${AGENT}/releases`,
-  `${AGENT}/releases/latest/download/SHA256SUMS.txt`,
-  OPS,
+  `href="${AGENT}/releases/latest/download/install.sh"`,
+  releaseLink,
+  `href="${AGENT}/releases/latest/download/SHA256SUMS.txt"`,
+  `href="${OPS}"`,
 ];
 
 const FAQ_LINKS = {
@@ -23,300 +25,72 @@ const FAQ_LINKS = {
   en: [`${DOCS.en}#features`, `${DOCS.en}#layered-memory--living-wiki`, OPS, `${AGENT}/blob/main/docs/plugin-sdk.md`],
 };
 
-function renderSidebar(s, activeIdx) {
+function renderDemo(lang, id, index) {
+  const { poster, sources } = demoAssets(id, lang);
+  const ui = HOME_UI[lang];
+  const play = (cls, label) => `<button type="button" class="${cls}" data-demo-toggle aria-pressed="false">${SVG.play}<span>${label}</span></button>`;
   return `
-  <aside class="ws-side" aria-hidden="true">
-    <div class="ws-side-head">
-      <div class="ws-brand">
-        <span class="brand-mark brand-mark-sm">${SVG.nekoMarkSm}</span>
-        <span>Neko</span>
-      </div>
-      <span class="ws-tag">${s.tag}</span>
-    </div>
-    <div class="ws-search">
-      <span class="ws-search-l">${SVG.search}<span>${s.search}</span></span>
-      <span class="ws-kbd mono">⌘K</span>
-    </div>
-    <div class="ws-nav">
-      <div class="ws-item ${activeIdx === 0 ? 'on' : ''}">
-        <span class="ws-item-l">${SVG.chat}<span>${s.navMain}</span></span>
-      </div>
-      <div class="ws-item ${activeIdx === 2 ? 'on' : ''}">
-        <span class="ws-item-l">${SVG.book}<span>${s.navWiki}</span></span>
-        <span class="ws-cnt mono">42</span>
-      </div>
-      <div class="ws-item">
-        <span class="ws-item-l">${SVG.bazaarGrid}<span>${s.navPlugins}</span></span>
-        <span class="ws-ok-text">${s.pluginsState}</span>
+  <div id="stage-panel-${index}" role="tabpanel" aria-labelledby="stage-tab-${index}" data-panel="${index}" ${index ? 'hidden' : ''}>
+    <div class="shell-chrome">
+      <span class="chrome-left"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="chrome-title">${ui.workbench}</span></span>
+      <span class="chrome-addr mono"><span class="dot-ok"></span>127.0.0.1:8000</span>
+      <div class="chrome-mode">
+        <button type="button" data-demo-still aria-pressed="true">${ui.still}</button>
+        ${play('', ui.demo)}
       </div>
     </div>
-    <div>
-      <div class="ws-sec-label">${s.spacesTitle}</div>
-      <div class="ws-nav">
-        ${s.spaces.map((sp) => `<div class="ws-item"><span class="ws-item-l"><i class="sp-dot ${sp.cls}"></i><span>${sp.name}</span></span><span class="ws-cnt mono">${sp.count}</span></div>`).join('')}
-      </div>
+    <div class="stage-media" data-demo-media>
+      <img src="${poster}" alt="${ui.scenes[index]}" width="1280" height="720" ${index ? 'loading="lazy"' : 'fetchpriority="high"'}>
+      <template data-demo-video><video muted loop playsinline preload="none" aria-label="${ui.scenes[index]}">
+        ${sources.map(({ src, type }) => `<source src="${src}" type="${escapeHtml(type)}">`).join('')}
+      </video></template>
     </div>
-    <div>
-      <div class="ws-sec-label">${s.bgTitle}</div>
-      <div class="ws-nav">
-        <div class="ws-item ${activeIdx === 1 ? 'on' : ''}"><span class="ws-item-l"><span>${s.bgTasks}</span></span><span class="ws-pill-blue mono">${s.bgTasksCount}</span></div>
-        <div class="ws-item"><span class="ws-item-l"><span>${s.bgPrefs}</span></span><span class="ws-cnt mono">${s.bgPrefsCount}</span></div>
-        <div class="ws-item ${activeIdx === 3 ? 'on' : ''}"><span class="ws-item-l"><span>${s.bgSched}</span></span></div>
-      </div>
-    </div>
-    <div class="ws-side-foot">
-      <span>${s.footLeft}</span>
-      <span class="mono">${s.footRight}</span>
-    </div>
-  </aside>`;
-}
-
-function renderPanel0(sh) {
-  const v = sh.view0;
-  return `
-  <div class="ws-grid" id="stage-panel-0" role="tabpanel" aria-labelledby="stage-tab-0" data-panel="0">
-    ${renderSidebar(sh.sidebar, 0)}
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l">
-          <span class="ws-top-title">${v.title}</span>
-          <span class="chip"><span class="dot-live"></span>${v.modelChip}</span>
-        </div>
-        <div class="ws-top-r">
-          <span class="chip chip-warn">${v.pendingChip}</span>
-          <span class="chip chip-run">${v.runningChip}</span>
-        </div>
-      </div>
-      <div class="ws-stream">
-        <div class="brief-card">
-          <div class="brief-head">
-            <strong>${v.briefTitle}</strong>
-            <span class="mono">${v.briefTime}</span>
-          </div>
-          <div class="brief-cols">
-            ${v.briefCols.map((col) => `
-            <div class="brief-col">
-              <span class="brief-k">${col.k}</span>
-              <div class="brief-v"><strong class="mono">${col.v}</strong><em${col.cls ? ` class="${col.cls}"` : ''}>${col.sub}</em></div>
-            </div>`).join('')}
-          </div>
-        </div>
-        <div class="msg-user">${v.userMsg}</div>
-        <div class="msg-neko">
-          <div class="msg-head">
-            <span class="brand-mark brand-mark-sm">${SVG.nekoMarkSm}</span>
-            <strong>Neko</strong>
-            <span class="mono">09:42</span>
-          </div>
-          <p class="msg-p">${v.replyIntro}</p>
-          <ul class="msg-list">
-            ${v.replyBullets.map((b) => `<li>${b}</li>`).join('')}
-          </ul>
-          <div class="cite-pill">${SVG.book}<span>${v.citeText}</span></div>
-        </div>
-      </div>
-      <div class="ws-composer">
-        <span class="ws-composer-ph">${v.composer}</span>
-        <div class="ws-composer-r">
-          <span class="ws-kbd mono">Enter</span>
-          <span class="ws-send" aria-hidden="true">↑</span>
-        </div>
-      </div>
-    </div>
-    <aside class="ws-drawer">
-      <div class="ws-drawer-head">
-        <strong>${v.drawerTitle}</strong>
-        <span class="ws-pill-blue mono">${v.drawerCount}</span>
-      </div>
-      ${v.workers.map((w) => `
-      <div class="worker-pane"${w.compact ? ' style="padding-block:10px;"' : ''}>
-        <div class="worker-top">
-          <span class="worker-badge ${w.bcls}">${w.badge}</span>
-          <span class="worker-time mono">${w.time}</span>
-        </div>
-        <div class="worker-title"${w.compact ? ' style="font-size:12.5px;"' : ''}>${w.title}</div>
-        ${w.compact ? '' : `<div class="worker-bar"><i style="width:${w.pct}%;${w.fade ? 'opacity:0.45;' : ''}"></i></div><div class="worker-log">${w.log}</div>`}
-      </div>`).join('')}
-      <div class="worker-steer">
-        <div class="steer-head">
-          <span>${v.conflictHead}</span>
-          <span class="tag-warn">${v.conflictTag}</span>
-        </div>
-        <p class="steer-note">${v.conflictNote}</p>
-        <div class="steer-btns">
-          <span class="mini-btn solid">${v.conflictBtns[0]}</span>
-          <span class="mini-btn">${v.conflictBtns[1]}</span>
-        </div>
-      </div>
-    </aside>
-  </div>`;
-}
-
-function renderPanel1(sh) {
-  const v = sh.view1;
-  return `
-  <div class="ws-alt-grid" id="stage-panel-1" role="tabpanel" aria-labelledby="stage-tab-1" data-panel="1" hidden>
-    ${renderSidebar(sh.sidebar, 1)}
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l"><span class="ws-top-title">${v.title}</span></div>
-        <div class="ws-top-r"><span class="mono" style="font-size:11.5px;color:var(--ink-3);">${v.meta}</span></div>
-      </div>
-      <div class="ws-alt-body">
-        ${v.stages.map((st, idx) => `
-        <div class="alt-pipe-stage">
-          <div class="alt-pipe-step mono">${st.step}</div>
-          <div class="alt-pipe-row ${st.single ? 'single' : ''}">
-            ${st.cards.map((card) => `
-            <div class="alt-card">
-              <div class="alt-card-top">
-                <strong>${card.title}</strong>
-                <span class="worker-badge ${card.scls}">${card.state}</span>
-              </div>
-              <div class="alt-card-meta mono">
-                <span>${card.engine}</span>
-                <span>${card.time}</span>
-              </div>
-              <div class="alt-card-note">${card.note}</div>
-            </div>`).join('')}
-          </div>
-        </div>
-        ${idx === 0 ? '<div class="alt-connector" aria-hidden="true">↓</div>' : ''}`).join('')}
-        <div class="alt-steer-bar">
-          <div class="alt-steer-head">
-            <strong>${v.steerHead}</strong>
-            <div class="steer-pill-row">
-              <span class="steer-pill">${v.steerModes[0]}</span>
-              <span class="steer-pill on">${v.steerModes[1]}</span>
-            </div>
-          </div>
-          <div class="alt-steer-input">${v.steerText}</div>
-        </div>
-      </div>
+    <div class="shell-status">
+      <span>${ui.captions[index]}</span>
+      ${play('demo-play', ui.play)}
+      <span class="visually-hidden" role="status" data-demo-message></span>
     </div>
   </div>`;
 }
 
-function renderPanel2(sh) {
-  const v = sh.view2;
-  return `
-  <div class="ws-alt-grid" id="stage-panel-2" role="tabpanel" aria-labelledby="stage-tab-2" data-panel="2" hidden>
-    ${renderSidebar(sh.sidebar, 2)}
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l"><span class="ws-top-title mono" style="font-size:12px;">${v.title}</span></div>
-        <div class="ws-top-r"><span class="mono" style="font-size:11.5px;color:var(--ink-3);">${v.meta}</span></div>
-      </div>
-      <div class="ws-alt-body">
-        <div class="alt-wiki-split">
-          <div class="alt-wiki-doc">
-            <h4>${v.docTitle}</h4>
-            <p>${v.docDesc}</p>
-            ${v.docRules.map((r, i) => `<div class="alt-wiki-rule"><span class="mono">0${i + 1}</span><span>${r}</span></div>`).join('')}
-          </div>
-          <div class="alt-wiki-col">
-            <div class="alt-graph-card">
-              <strong style="font-size:12px;color:var(--ink);">${v.graphTitle}</strong>
-              <svg viewBox="0 0 220 88" width="100%" height="84" fill="none" aria-hidden="true">
-                <line x1="110" y1="44" x2="36" y2="20" stroke="var(--line-strong)" stroke-width="1.3"/>
-                <line x1="110" y1="44" x2="184" y2="22" stroke="var(--line-strong)" stroke-width="1.3"/>
-                <line x1="110" y1="44" x2="176" y2="72" stroke="var(--accent)" stroke-width="1.5"/>
-                <line x1="110" y1="44" x2="46" y2="70" stroke="var(--line-strong)" stroke-width="1.3"/>
-                <circle cx="110" cy="44" r="6.5" fill="var(--accent)"/>
-                <circle cx="36" cy="20" r="4.5" fill="var(--bg-surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-                <circle cx="184" cy="22" r="4.5" fill="var(--bg-surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-                <circle cx="176" cy="72" r="5" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.5"/>
-                <circle cx="46" cy="70" r="4" fill="var(--bg-surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-              </svg>
-              <div class="alt-graph-tags">
-                ${v.graphNodes.map((n, i) => `<span class="alt-gnode ${i === 0 ? 'on' : ''}">${n}</span>`).join('')}
-              </div>
-            </div>
-            <div class="worker-steer">
-              <div class="steer-head">
-                <span>${v.reviewTitle}</span>
-                <span class="tag-warn">${v.reviewTag}</span>
-              </div>
-              <p class="steer-note">${v.reviewText}</p>
-              <div class="steer-btns">
-                <span class="mini-btn solid">${v.reviewBtns[0]}</span>
-                <span class="mini-btn">${v.reviewBtns[1]}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>`;
-}
-
-function renderPanel3(sh) {
-  const v = sh.view3;
-  return `
-  <div class="ws-alt-grid" id="stage-panel-3" role="tabpanel" aria-labelledby="stage-tab-3" data-panel="3" hidden>
-    ${renderSidebar(sh.sidebar, 3)}
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l"><span class="ws-top-title">${v.title}</span></div>
-        <div class="ws-top-r"><span class="worker-badge wb-ok">${v.meta}</span></div>
-      </div>
-      <div class="ws-alt-body">
-        <div class="alt-sec-split">
-          <div class="alt-term mono">
-            ${v.termLines.map((l) => `<div${l.cls ? ` class="${l.cls}"` : ''}>${escapeHtml(l.txt)}</div>`).join('')}
-          </div>
-          <div class="mini-phone" style="width:100%;max-width:290px;">
-            <div class="mini-phone-notch mono">
-              <span>09:45</span>
-              <span>${v.phoneStatus}</span>
-            </div>
-            <div class="mini-phone-body">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-size:12px;color:var(--ink);">${v.phoneTitle}</strong>
-                <span class="tag-warn">${v.phoneTag}</span>
-              </div>
-              <div style="padding:8px 9px;border-radius:7px;background:var(--bg-base);border:1px solid var(--line-soft);font-size:11.5px;color:var(--ink-body);line-height:1.45;">
-                ${v.phoneMsg}
-              </div>
-              <div style="display:flex;gap:6px;">
-                <span class="mini-btn solid" style="flex:1;justify-content:center;display:inline-flex;align-items:center;height:26px;">${v.phoneBtns[0]}</span>
-                <span class="mini-btn" style="flex:1;justify-content:center;display:inline-flex;align-items:center;height:26px;">${v.phoneBtns[1]}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>`;
+function phoneImage(lang) {
+  return `<img class="phone-shot" src="assets/shot-mobile-${lang}.webp" width="780" height="1560" loading="lazy" alt="${HOME_UI[lang].phone}">`;
 }
 
 export function home(lang) {
   const c = COPY[lang];
   const x = HOME_UI[lang];
-  const sh = c.shell;
   const b = c.bento;
 
   return `
   ${header(lang)}
   <main id="top">
 
-    <!-- Hero + High-Craft 3-Pane Product Showcase Shell -->
+    <!-- Product showcase -->
     <section class="hero hero-wrap">
       <div class="wrap hero-inner">
         <div class="hero-head">
-          <div class="hero-badge">
-            <span class="dot-accent"></span>
-            <span class="mono">${c.hero.ver}</span>
-            <span class="sep">·</span>
-            <span>${c.hero.badgeOpen}</span>
-            <span class="sep">·</span>
-            <span>${c.hero.badgeLocal}</span>
+          <div class="hero-badge-row">
+            <div class="hero-badge">
+              <span class="dot-accent"></span>
+              <a ${releaseLink}>${version}</a>
+              <span class="release-date">${x.released.replace('{date}', releaseDate(lang))}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="hero-open">${c.hero.badgeOpen}</span>
+              <span class="sep hero-open" aria-hidden="true">·</span>
+              <span>${c.hero.badgeLocal}</span>
+            </div>
+            <div class="hero-metrics">
+              <a data-neko-stars-group href="${AGENT}/stargazers" ${META.stars > 0 ? '' : 'hidden'}>${SVG.star} ${x.stars} <strong class="mono" data-neko-stars>${META.stars ?? ''}</strong></a>
+              <a href="plugins/">${x.plugins.replace('{count}', pluginsCount)}</a>
+              <a class="mobile-version" ${releaseLink}>${x.latest} ${version}</a>
+            </div>
           </div>
           <h1>${c.hero.h1}</h1>
           <p class="hero-lead">${c.hero.lead}</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#quick-start"><span>${c.hero.ctaPrimary}</span>${SVG.arrow}</a>
-            <a class="btn btn-secondary" href="plugins/">${SVG.bazaarGrid}<span>${c.hero.ctaSecondary}</span></a>
+            <a class="btn btn-secondary" href="plugins/">${SVG.bazaarGrid}<span>${c.hero.ctaSecondary}</span><span class="count-chip">${pluginsCount}</span></a>
           </div>
           <p class="hero-meta">${c.hero.metaPrefix}<strong>${c.hero.metaStrong}</strong>${c.hero.metaSuffix}</p>
         </div>
@@ -330,37 +104,23 @@ export function home(lang) {
 
         <!-- Precision Desktop Showcase Shell -->
         <div class="shell-frame">
-          <div class="shell-chrome">
-            <div class="chrome-left">
-              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="chrome-title">${sh.chromeTitle}</span>
-            </div>
-            <div class="chrome-addr mono">
-              <span class="dot-ok"></span>
-              <span>${sh.addr}</span>
-            </div>
-            <div class="chrome-right">
-              <span class="chrome-live"><span class="dot-live"></span>${sh.chromeLive}</span>
-            </div>
-          </div>
-
-          ${renderPanel0(sh)}
-          ${renderPanel1(sh)}
-          ${renderPanel2(sh)}
-          ${renderPanel3(sh)}
-
-          <!-- Shell Bottom Status Bar -->
-          <div class="shell-status mono">
-            <div class="shell-status-l">
-              <span>${sh.statusLeft[0]}</span>
-              <span>·</span>
-              <span>${sh.statusLeft[1]}</span>
-            </div>
-            <div class="shell-status-r">
-              ${sh.statusRight.map((q) => `<span class="quota-item">${q.k} <strong>${q.v}</strong></span>`).join('')}
+          ${DEMOS.map((id, index) => renderDemo(lang, id, index)).join('')}
+          <div id="stage-panel-3" role="tabpanel" aria-labelledby="stage-tab-3" data-panel="3" hidden>
+            <div class="shell-chrome"><span class="chrome-title">${x.phone}</span></div>
+            <div class="phone-panel">
+              <div class="alt-term">
+                <strong>${x.running.replace('{version}', version)}</strong>
+                <span>${x.phonePair}</span>
+                <span>${x.phonePrivacy}</span>
+              </div>
+              ${phoneImage(lang)}
             </div>
           </div>
         </div>
+        <figure class="mobile-product">
+          <figcaption>${x.phone}</figcaption>
+          ${phoneImage(lang)}
+        </figure>
 
         <!-- Model & Tool Compatibility Strip -->
         <div class="compat-strip">
@@ -597,6 +357,7 @@ export function home(lang) {
             <div class="sec-eyebrow">${c.bazaar.eyebrow}</div>
             <h2>${c.bazaar.h2}</h2>
             <p>${c.bazaar.desc}</p>
+            <p class="catalog-total">${x.plugins.replace('{count}', pluginsCount)}</p>
             <a class="btn btn-primary" href="plugins/"><span>${c.bazaar.cta}</span>${SVG.arrow}</a>
           </div>
           <div class="bazaar-tiles">
@@ -628,7 +389,7 @@ export function home(lang) {
             <div class="install-tabs" role="tablist" aria-label="${c.nav.cta}">
               ${c.install.tabs.map((t, i) => `<button type="button" id="install-tab-${i}" role="tab" aria-controls="install-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-install="${i}" class="itab ${i === 0 ? 'active' : ''}">${t}</button>`).join('')}
             </div>
-            <span class="install-plat mono">${c.install.platform}</span>
+            <a class="install-plat" ${releaseLink}>${x.latest} ${version} · ${releaseDate(lang)}</a>
           </div>
 
           ${[c.install.cmd, SOURCE_COMMAND, x.prompt].map((text, i) => `
@@ -640,7 +401,7 @@ export function home(lang) {
             </div>
             <div class="install-foot">
               ${i === 0 ? `<div class="steps-row">${c.install.steps.map((step) => `<span class="step-item"><span class="step-num mono">${step.n}</span>${step.text}</span>`).join('')}</div>` : '<div></div>'}
-              <div class="audit-links">${c.install.links.map((label, n) => `<a href="${INSTALL_LINKS[n]}">${label}</a>`).join('')}</div>
+              <div class="audit-links">${c.install.links.map((label, n) => `<a ${INSTALL_LINKS[n]}>${label}</a>`).join('')}</div>
             </div>
           </div>`).join('')}
         </div>

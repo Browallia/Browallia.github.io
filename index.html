@@ -5,23 +5,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neko · Self-hosted AI assistant and workspace</title>
-  <meta name="description" content="Chat with Neko in one responsive thread while different models handle background tasks in parallel. Your habits, notes, and history stay quietly on your computer.">
+  <meta name="description" content="Keep chatting while different AI models work in the background. Your notes, preferences and conversations stay on your computer.">
   <meta name="theme-color" content="#f8f9fb">
   <link rel="canonical" href="https://browallia.github.io/">
+  <link rel="alternate" hreflang="en" href="https://browallia.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://browallia.github.io/zh.html">
   <link rel="icon" href="./assets/avatar-64.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neko">
   <meta property="og:title" content="Neko · Self-hosted AI assistant and workspace">
-  <meta property="og:description" content="Chat with Neko in one responsive thread while different models handle background tasks in parallel. Your habits, notes, and history stay quietly on your computer.">
+  <meta property="og:description" content="Keep chatting while different AI models work in the background. Your notes, preferences and conversations stay on your computer.">
   <meta property="og:url" content="https://browallia.github.io/">
-  <meta property="og:image" content="https://browallia.github.io/assets/hero-showcase-en.jpg">
+  <meta property="og:image" content="https://browallia.github.io/assets/og-home-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <link rel="stylesheet" href="./styles/base.css">
   <link rel="stylesheet" href="./styles/home.css">
-
+  <script defer src="./js/icons.js"></script>
+  <script defer src="./js/catalog-view.js"></script>
+  <script defer src="./js/meta-values.js"></script>
   <script defer src="./js/site.js"></script>
+  <script defer src="./js/live-meta.js"></script>
   <script defer src="./js/home.js"></script>
 </head>
 <body>
@@ -42,7 +49,7 @@
         <div class="lang-switch" role="group" aria-label="Language">
     <button type="button" lang="zh-CN" aria-label="中文" data-lang="zh" aria-pressed="false">中</button><span class="sep" aria-hidden="true">/</span><button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="true">EN</button>
   </div>
-        <a class="ghost-pill " href="plugins/" ><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Neko Bazaar</span></a>
+        <a class="ghost-pill " href="plugins/" ><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Neko Bazaar</span><span class="count-chip"><span class="mono" data-neko-plugins-count>7</span></span></a>
         <a class="btn btn-primary btn-sm topbar-cta" href="./#quick-start">Install Neko</a>
 
       </div>
@@ -50,23 +57,31 @@
   </header>
   <main id="top">
 
-    <!-- Hero + High-Craft 3-Pane Product Showcase Shell -->
+    <!-- Product showcase -->
     <section class="hero hero-wrap">
       <div class="wrap hero-inner">
         <div class="hero-head">
-          <div class="hero-badge">
-            <span class="dot-accent"></span>
-            <span class="mono">v1.8.2</span>
-            <span class="sep">·</span>
-            <span>Apache-2.0 Open Source</span>
-            <span class="sep">·</span>
-            <span>100% Local-First</span>
+          <div class="hero-badge-row">
+            <div class="hero-badge">
+              <span class="dot-accent"></span>
+              <a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url><strong class="mono" data-neko-version>v1.8.2</strong></a>
+              <span class="release-date">Released <time data-neko-release-date datetime="2026-12-29">Dec 29, 2026</time></span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="hero-open">Apache-2.0 Open Source</span>
+              <span class="sep hero-open" aria-hidden="true">·</span>
+              <span>100% Local-First</span>
+            </div>
+            <div class="hero-metrics">
+              <a data-neko-stars-group href="https://github.com/Browallia/neko-agent/stargazers" ><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m8 1.5 2 4.2 4.7.6-3.4 3.3.8 4.7L8 12.1l-4.2 2.2.8-4.7L1.3 6.3 6 5.7Z"/></svg> GitHub stars <strong class="mono" data-neko-stars>5</strong></a>
+              <a href="plugins/"><span class="mono" data-neko-plugins-count>7</span> official add-ons</a>
+              <a class="mobile-version" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>Latest <strong class="mono" data-neko-version>v1.8.2</strong></a>
+            </div>
           </div>
-          <h1>A multi-model AI workspace<br/>running on your machine</h1>
-          <p class="hero-lead">Chat with Neko in one responsive thread while different models handle background tasks in parallel. Your habits, notes, and history stay quietly on your computer.</p>
+          <h1>Your AI workspace,<br/>on your computer</h1>
+          <p class="hero-lead">Keep chatting while different AI models work in the background. Your notes, preferences and conversations stay on your computer.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#quick-start"><span>Install Neko</span><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-            <a class="btn btn-secondary" href="plugins/"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Explore Neko Bazaar</span></a>
+            <a class="btn btn-secondary" href="plugins/"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Explore Neko Bazaar</span><span class="count-chip"><span class="mono" data-neko-plugins-count>7</span></span></a>
           </div>
           <p class="hero-meta">Works on <strong>macOS · Linux · Windows (WSL) · iPhone companion</strong> · Reuses your signed-in Codex, Claude Code, and local models</p>
         </div>
@@ -74,471 +89,92 @@
         <!-- Floating Segmented Switcher -->
         <div class="stage-tabs-wrap">
           <div class="stage-tabs" role="tablist" aria-label="Product views">
-            <button type="button" id="stage-tab-0" role="tab" aria-controls="stage-panel-0" aria-selected="true" tabindex="0" data-view="0" class="stage-tab on">Chat & Parallel Work</button><button type="button" id="stage-tab-1" role="tab" aria-controls="stage-panel-1" aria-selected="false" tabindex="-1" data-view="1" class="stage-tab ">Multi-Step Pipelines</button><button type="button" id="stage-tab-2" role="tab" aria-controls="stage-panel-2" aria-selected="false" tabindex="-1" data-view="2" class="stage-tab ">Memory & Notes</button><button type="button" id="stage-tab-3" role="tab" aria-controls="stage-panel-3" aria-selected="false" tabindex="-1" data-view="3" class="stage-tab ">Phone & Security</button>
+            <button type="button" id="stage-tab-0" role="tab" aria-controls="stage-panel-0" aria-selected="true" tabindex="0" data-view="0" class="stage-tab on">Chat & tasks</button><button type="button" id="stage-tab-1" role="tab" aria-controls="stage-panel-1" aria-selected="false" tabindex="-1" data-view="1" class="stage-tab ">Task handoffs</button><button type="button" id="stage-tab-2" role="tab" aria-controls="stage-panel-2" aria-selected="false" tabindex="-1" data-view="2" class="stage-tab ">Notes & graph</button><button type="button" id="stage-tab-3" role="tab" aria-controls="stage-panel-3" aria-selected="false" tabindex="-1" data-view="3" class="stage-tab ">On your phone</button>
           </div>
         </div>
 
         <!-- Precision Desktop Showcase Shell -->
         <div class="shell-frame">
-          <div class="shell-chrome">
-            <div class="chrome-left">
-              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="chrome-title">Neko Workspace</span>
-            </div>
-            <div class="chrome-addr mono">
-              <span class="dot-ok"></span>
-              <span>127.0.0.1:8000</span>
-            </div>
-            <div class="chrome-right">
-              <span class="chrome-live"><span class="dot-live"></span>2 background tasks running</span>
-            </div>
-          </div>
 
-
-  <div class="ws-grid" id="stage-panel-0" role="tabpanel" aria-labelledby="stage-tab-0" data-panel="0">
-
-  <aside class="ws-side" aria-hidden="true">
-    <div class="ws-side-head">
-      <div class="ws-brand">
-        <span class="brand-mark brand-mark-sm"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span>
-        <span>Neko</span>
-      </div>
-      <span class="ws-tag">Workspace</span>
-    </div>
-    <div class="ws-search">
-      <span class="ws-search-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-4.2-4.2"/></svg><span>Quick search</span></span>
-      <span class="ws-kbd mono">⌘K</span>
-    </div>
-    <div class="ws-nav">
-      <div class="ws-item on">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z"/></svg><span>Main chat</span></span>
-      </div>
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg><span>Notes</span></span>
-        <span class="ws-cnt mono">42</span>
-      </div>
-      <div class="ws-item">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Plugins</span></span>
-        <span class="ws-ok-text">3 active</span>
+  <div id="stage-panel-0" role="tabpanel" aria-labelledby="stage-tab-0" data-panel="0" >
+    <div class="shell-chrome">
+      <span class="chrome-left"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="chrome-title">Neko workspace</span></span>
+      <span class="chrome-addr mono"><span class="dot-ok"></span>127.0.0.1:8000</span>
+      <div class="chrome-mode">
+        <button type="button" data-demo-still aria-pressed="true">Screenshot</button>
+        <button type="button" class="" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>10-second demo</span></button>
       </div>
     </div>
-    <div>
-      <div class="ws-sec-label">Spaces</div>
-      <div class="ws-nav">
-        <div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-1"></i><span>Daily</span></span><span class="ws-cnt mono">6</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-2"></i><span>Projects</span></span><span class="ws-cnt mono">14</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-3"></i><span>Research</span></span><span class="ws-cnt mono">9</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-4"></i><span>Journal</span></span><span class="ws-cnt mono">5</span></div>
-      </div>
+    <div class="stage-media" data-demo-media>
+      <img src="assets/shot-main-chat-en.webp" alt="Neko chat and background tasks" width="1280" height="720" fetchpriority="high">
+      <template data-demo-video><video muted loop playsinline preload="none" aria-label="Neko chat and background tasks">
+        <source src="assets/demo-main-chat-en.webm" type="video/webm; codecs=&quot;vp9&quot;"><source src="assets/demo-main-chat-en.mp4" type="video/mp4">
+      </video></template>
     </div>
-    <div>
-      <div class="ws-sec-label">Background & Memory</div>
-      <div class="ws-nav">
-        <div class="ws-item "><span class="ws-item-l"><span>Tasks</span></span><span class="ws-pill-blue mono">2</span></div>
-        <div class="ws-item"><span class="ws-item-l"><span>Preferences</span></span><span class="ws-cnt mono">12</span></div>
-        <div class="ws-item "><span class="ws-item-l"><span>Schedules</span></span></div>
-      </div>
-    </div>
-    <div class="ws-side-foot">
-      <span>Neko Slate · Light</span>
-      <span class="mono">Local</span>
-    </div>
-  </aside>
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l">
-          <span class="ws-top-title">Main chat</span>
-          <span class="chip"><span class="dot-live"></span>Lead · Auto-select</span>
-        </div>
-        <div class="ws-top-r">
-          <span class="chip chip-warn">Confirm · 1</span>
-          <span class="chip chip-run">2 running</span>
-        </div>
-      </div>
-      <div class="ws-stream">
-        <div class="brief-card">
-          <div class="brief-head">
-            <strong>Morning brief</strong>
-            <span class="mono">Tue · 09:00</span>
-          </div>
-          <div class="brief-cols">
-
-            <div class="brief-col">
-              <span class="brief-k">Due today</span>
-              <div class="brief-v"><strong class="mono">3</strong><em>1 due this afternoon</em></div>
-            </div>
-            <div class="brief-col">
-              <span class="brief-k">Completed</span>
-              <div class="brief-v"><strong class="mono">4</strong><em class="ok">All checks passed</em></div>
-            </div>
-            <div class="brief-col">
-              <span class="brief-k">To decide</span>
-              <div class="brief-v"><strong class="mono">1</strong><em class="warn">Note filing proposal</em></div>
-            </div>
-          </div>
-        </div>
-        <div class="msg-user">Draft the v1.8.2 release notes, add edge-case tests, and have Claude review the public copy.</div>
-        <div class="msg-neko">
-          <div class="msg-head">
-            <span class="brand-mark brand-mark-sm"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span>
-            <strong>Neko</strong>
-            <span class="mono">09:42</span>
-          </div>
-          <p class="msg-p">Split into two background tasks following your preferences—keep chatting here anytime:</p>
-          <ul class="msg-list">
-            <li>Edge-case tests and code checks are running on <strong>Codex</strong> in an isolated copy so your current folder stays clean.</li><li>The release draft follows your "conclusion first, checklist next" style and is queued for <strong>Claude Code</strong> read-only review.</li>
-          </ul>
-          <div class="cite-pill"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg><span>Used <strong>2 local preferences</strong> · Conclusion-first · Route code checks to Codex</span></div>
-        </div>
-      </div>
-      <div class="ws-composer">
-        <span class="ws-composer-ph">Ask anything, type @ to cite notes or earlier conversations…</span>
-        <div class="ws-composer-r">
-          <span class="ws-kbd mono">Enter</span>
-          <span class="ws-send" aria-hidden="true">↑</span>
-        </div>
-      </div>
-    </div>
-    <aside class="ws-drawer">
-      <div class="ws-drawer-head">
-        <strong>Background work</strong>
-        <span class="ws-pill-blue mono">2 active</span>
-      </div>
-
-      <div class="worker-pane">
-        <div class="worker-top">
-          <span class="worker-badge wb-run">Running · Codex</span>
-          <span class="worker-time mono">00:24</span>
-        </div>
-        <div class="worker-title">Add edge-case tests & verify diff</div>
-        <div class="worker-bar"><i style="width:74%;"></i></div><div class="worker-log">14 / 18 regression checks passed; verifying slow-network retry prompts.</div>
-      </div>
-      <div class="worker-pane">
-        <div class="worker-top">
-          <span class="worker-badge wb-wait">Waiting · Claude Code</span>
-          <span class="worker-time mono">Step 2</span>
-        </div>
-        <div class="worker-title">Review public release copy</div>
-        <div class="worker-bar"><i style="width:24%;opacity:0.45;"></i></div><div class="worker-log">Starts automatically after tests pass to verify plain, consistent wording.</div>
-      </div>
-      <div class="worker-pane" style="padding-block:10px;">
-        <div class="worker-top">
-          <span class="worker-badge wb-ok">Done · Local organizer</span>
-          <span class="worker-time mono">00:12</span>
-        </div>
-        <div class="worker-title" style="font-size:12.5px;">Filed last week’s decisions into notes</div>
-
-      </div>
-      <div class="worker-steer">
-        <div class="steer-head">
-          <span>Preference conflict</span>
-          <span class="tag-warn">Your call</span>
-        </div>
-        <p class="steer-note">You usually ask for 3 bullets first, but requested the full list today. How should Neko proceed?</p>
-        <div class="steer-btns">
-          <span class="mini-btn solid">Just this once</span>
-          <span class="mini-btn">Update habit</span>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <div class="ws-alt-grid" id="stage-panel-1" role="tabpanel" aria-labelledby="stage-tab-1" data-panel="1" hidden>
-
-  <aside class="ws-side" aria-hidden="true">
-    <div class="ws-side-head">
-      <div class="ws-brand">
-        <span class="brand-mark brand-mark-sm"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span>
-        <span>Neko</span>
-      </div>
-      <span class="ws-tag">Workspace</span>
-    </div>
-    <div class="ws-search">
-      <span class="ws-search-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-4.2-4.2"/></svg><span>Quick search</span></span>
-      <span class="ws-kbd mono">⌘K</span>
-    </div>
-    <div class="ws-nav">
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z"/></svg><span>Main chat</span></span>
-      </div>
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg><span>Notes</span></span>
-        <span class="ws-cnt mono">42</span>
-      </div>
-      <div class="ws-item">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Plugins</span></span>
-        <span class="ws-ok-text">3 active</span>
-      </div>
-    </div>
-    <div>
-      <div class="ws-sec-label">Spaces</div>
-      <div class="ws-nav">
-        <div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-1"></i><span>Daily</span></span><span class="ws-cnt mono">6</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-2"></i><span>Projects</span></span><span class="ws-cnt mono">14</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-3"></i><span>Research</span></span><span class="ws-cnt mono">9</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-4"></i><span>Journal</span></span><span class="ws-cnt mono">5</span></div>
-      </div>
-    </div>
-    <div>
-      <div class="ws-sec-label">Background & Memory</div>
-      <div class="ws-nav">
-        <div class="ws-item on"><span class="ws-item-l"><span>Tasks</span></span><span class="ws-pill-blue mono">2</span></div>
-        <div class="ws-item"><span class="ws-item-l"><span>Preferences</span></span><span class="ws-cnt mono">12</span></div>
-        <div class="ws-item "><span class="ws-item-l"><span>Schedules</span></span></div>
-      </div>
-    </div>
-    <div class="ws-side-foot">
-      <span>Neko Slate · Light</span>
-      <span class="mono">Local</span>
-    </div>
-  </aside>
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l"><span class="ws-top-title">Multi-step pipeline · v1.8.2 release check</span></div>
-        <div class="ws-top-r"><span class="mono" style="font-size:11.5px;color:var(--ink-3);">3 tasks · Automatic handoff · Steer anytime</span></div>
-      </div>
-      <div class="ws-alt-body">
-
-        <div class="alt-pipe-stage">
-          <div class="alt-pipe-step mono">Stage 1 · Parallel run</div>
-          <div class="alt-pipe-row ">
-
-            <div class="alt-card">
-              <div class="alt-card-top">
-                <strong>Edge-case tests & regression run</strong>
-                <span class="worker-badge wb-ok">Done</span>
-              </div>
-              <div class="alt-card-meta mono">
-                <span>Codex · Isolated copy</span>
-                <span>01:08</span>
-              </div>
-              <div class="alt-card-note">18 / 18 specs passed without touching your active working folder.</div>
-            </div>
-            <div class="alt-card">
-              <div class="alt-card-top">
-                <strong>Draft release highlights & upgrade tips</strong>
-                <span class="worker-badge wb-ok">Done</span>
-              </div>
-              <div class="alt-card-meta mono">
-                <span>DeepSeek</span>
-                <span>00:32</span>
-              </div>
-              <div class="alt-card-note">Bilingual draft prepared in your preferred conclusion-first format.</div>
-            </div>
-          </div>
-        </div>
-        <div class="alt-connector" aria-hidden="true">↓</div>
-        <div class="alt-pipe-stage">
-          <div class="alt-pipe-step mono">Stage 2 · Auto-starts when tests pass</div>
-          <div class="alt-pipe-row single">
-
-            <div class="alt-card">
-              <div class="alt-card-top">
-                <strong>Pre-release read-only copy & safety review</strong>
-                <span class="worker-badge wb-run">Running</span>
-              </div>
-              <div class="alt-card-meta mono">
-                <span>Claude Code</span>
-                <span>00:19</span>
-              </div>
-              <div class="alt-card-note">Checking plain-language clarity and verifying upgrade instructions.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="alt-steer-bar">
-          <div class="alt-steer-head">
-            <strong>Follow up or redirect mid-run</strong>
-            <div class="steer-pill-row">
-              <span class="steer-pill">Queue after this step</span>
-              <span class="steer-pill on">Redirect right now</span>
-            </div>
-          </div>
-          <div class="alt-steer-input">Also verify the checksum instructions and highlight faster main-chat responses at the top.</div>
-        </div>
-      </div>
+    <div class="shell-status">
+      <span>Follow tasks while you chat, and see which preferences Neko used.</span>
+      <button type="button" class="demo-play" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>Play 10-second demo</span></button>
+      <span class="visually-hidden" role="status" data-demo-message></span>
     </div>
   </div>
-
-  <div class="ws-alt-grid" id="stage-panel-2" role="tabpanel" aria-labelledby="stage-tab-2" data-panel="2" hidden>
-
-  <aside class="ws-side" aria-hidden="true">
-    <div class="ws-side-head">
-      <div class="ws-brand">
-        <span class="brand-mark brand-mark-sm"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span>
-        <span>Neko</span>
-      </div>
-      <span class="ws-tag">Workspace</span>
-    </div>
-    <div class="ws-search">
-      <span class="ws-search-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-4.2-4.2"/></svg><span>Quick search</span></span>
-      <span class="ws-kbd mono">⌘K</span>
-    </div>
-    <div class="ws-nav">
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z"/></svg><span>Main chat</span></span>
-      </div>
-      <div class="ws-item on">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg><span>Notes</span></span>
-        <span class="ws-cnt mono">42</span>
-      </div>
-      <div class="ws-item">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Plugins</span></span>
-        <span class="ws-ok-text">3 active</span>
+  <div id="stage-panel-1" role="tabpanel" aria-labelledby="stage-tab-1" data-panel="1" hidden>
+    <div class="shell-chrome">
+      <span class="chrome-left"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="chrome-title">Neko workspace</span></span>
+      <span class="chrome-addr mono"><span class="dot-ok"></span>127.0.0.1:8000</span>
+      <div class="chrome-mode">
+        <button type="button" data-demo-still aria-pressed="true">Screenshot</button>
+        <button type="button" class="" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>10-second demo</span></button>
       </div>
     </div>
-    <div>
-      <div class="ws-sec-label">Spaces</div>
-      <div class="ws-nav">
-        <div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-1"></i><span>Daily</span></span><span class="ws-cnt mono">6</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-2"></i><span>Projects</span></span><span class="ws-cnt mono">14</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-3"></i><span>Research</span></span><span class="ws-cnt mono">9</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-4"></i><span>Journal</span></span><span class="ws-cnt mono">5</span></div>
-      </div>
+    <div class="stage-media" data-demo-media>
+      <img src="assets/shot-pipeline-board-en.webp" alt="Neko task board" width="1280" height="720" loading="lazy">
+      <template data-demo-video><video muted loop playsinline preload="none" aria-label="Neko task board">
+        <source src="assets/demo-pipeline-board-en.webm" type="video/webm; codecs=&quot;vp9&quot;"><source src="assets/demo-pipeline-board-en.mp4" type="video/mp4">
+      </video></template>
     </div>
-    <div>
-      <div class="ws-sec-label">Background & Memory</div>
-      <div class="ws-nav">
-        <div class="ws-item "><span class="ws-item-l"><span>Tasks</span></span><span class="ws-pill-blue mono">2</span></div>
-        <div class="ws-item"><span class="ws-item-l"><span>Preferences</span></span><span class="ws-cnt mono">12</span></div>
-        <div class="ws-item "><span class="ws-item-l"><span>Schedules</span></span></div>
-      </div>
-    </div>
-    <div class="ws-side-foot">
-      <span>Neko Slate · Light</span>
-      <span class="mono">Local</span>
-    </div>
-  </aside>
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l"><span class="ws-top-title mono" style="font-size:12px;">Knowledge notes · wiki / release-checklist.md</span></div>
-        <div class="ws-top-r"><span class="mono" style="font-size:11.5px;color:var(--ink-3);">Rev v4 · Auto-updated 2m ago</span></div>
-      </div>
-      <div class="ws-alt-body">
-        <div class="alt-wiki-split">
-          <div class="alt-wiki-doc">
-            <h4>Release Checklist</h4>
-            <p>Distilled automatically from 3 earlier conversations and 1 review report, complete with source links and one-click history rollback.</p>
-            <div class="alt-wiki-rule"><span class="mono">01</span><span>Start every release note with 3 key highlights, followed by the full changelog and upgrade note.</span></div><div class="alt-wiki-rule"><span class="mono">02</span><span>Run all code edits and tests in an isolated copy before triggering a read-only copy review.</span></div>
-          </div>
-          <div class="alt-wiki-col">
-            <div class="alt-graph-card">
-              <strong style="font-size:12px;color:var(--ink);">Linked notes</strong>
-              <svg viewBox="0 0 220 88" width="100%" height="84" fill="none" aria-hidden="true">
-                <line x1="110" y1="44" x2="36" y2="20" stroke="var(--line-strong)" stroke-width="1.3"/>
-                <line x1="110" y1="44" x2="184" y2="22" stroke="var(--line-strong)" stroke-width="1.3"/>
-                <line x1="110" y1="44" x2="176" y2="72" stroke="var(--accent)" stroke-width="1.5"/>
-                <line x1="110" y1="44" x2="46" y2="70" stroke="var(--line-strong)" stroke-width="1.3"/>
-                <circle cx="110" cy="44" r="6.5" fill="var(--accent)"/>
-                <circle cx="36" cy="20" r="4.5" fill="var(--bg-surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-                <circle cx="184" cy="22" r="4.5" fill="var(--bg-surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-                <circle cx="176" cy="72" r="5" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.5"/>
-                <circle cx="46" cy="70" r="4" fill="var(--bg-surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-              </svg>
-              <div class="alt-graph-tags">
-                <span class="alt-gnode on">Release Checklist</span><span class="alt-gnode ">Writing Style</span><span class="alt-gnode ">Install Script</span><span class="alt-gnode ">Changelog Archive</span>
-              </div>
-            </div>
-            <div class="worker-steer">
-              <div class="steer-head">
-                <span>Periodic check-in</span>
-                <span class="tag-warn">1 to confirm</span>
-              </div>
-              <p class="steer-note">"Keep weekly summaries under one page" hasn’t been confirmed in 45 days. Keep using it?</p>
-              <div class="steer-btns">
-                <span class="mini-btn solid">Keep habit</span>
-                <span class="mini-btn">Archive</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="shell-status">
+      <span>Open a report, check what’s running, or give Neko new instructions.</span>
+      <button type="button" class="demo-play" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>Play 10-second demo</span></button>
+      <span class="visually-hidden" role="status" data-demo-message></span>
     </div>
   </div>
-
-  <div class="ws-alt-grid" id="stage-panel-3" role="tabpanel" aria-labelledby="stage-tab-3" data-panel="3" hidden>
-
-  <aside class="ws-side" aria-hidden="true">
-    <div class="ws-side-head">
-      <div class="ws-brand">
-        <span class="brand-mark brand-mark-sm"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span>
-        <span>Neko</span>
-      </div>
-      <span class="ws-tag">Workspace</span>
-    </div>
-    <div class="ws-search">
-      <span class="ws-search-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-4.2-4.2"/></svg><span>Quick search</span></span>
-      <span class="ws-kbd mono">⌘K</span>
-    </div>
-    <div class="ws-nav">
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z"/></svg><span>Main chat</span></span>
-      </div>
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg><span>Notes</span></span>
-        <span class="ws-cnt mono">42</span>
-      </div>
-      <div class="ws-item">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Plugins</span></span>
-        <span class="ws-ok-text">3 active</span>
+  <div id="stage-panel-2" role="tabpanel" aria-labelledby="stage-tab-2" data-panel="2" hidden>
+    <div class="shell-chrome">
+      <span class="chrome-left"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="chrome-title">Neko workspace</span></span>
+      <span class="chrome-addr mono"><span class="dot-ok"></span>127.0.0.1:8000</span>
+      <div class="chrome-mode">
+        <button type="button" data-demo-still aria-pressed="true">Screenshot</button>
+        <button type="button" class="" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>10-second demo</span></button>
       </div>
     </div>
-    <div>
-      <div class="ws-sec-label">Spaces</div>
-      <div class="ws-nav">
-        <div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-1"></i><span>Daily</span></span><span class="ws-cnt mono">6</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-2"></i><span>Projects</span></span><span class="ws-cnt mono">14</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-3"></i><span>Research</span></span><span class="ws-cnt mono">9</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-4"></i><span>Journal</span></span><span class="ws-cnt mono">5</span></div>
-      </div>
+    <div class="stage-media" data-demo-media>
+      <img src="assets/shot-wiki-graph-en.webp" alt="Neko notes and graph" width="1280" height="720" loading="lazy">
+      <template data-demo-video><video muted loop playsinline preload="none" aria-label="Neko notes and graph">
+        <source src="assets/demo-wiki-graph-en.webm" type="video/webm; codecs=&quot;vp9&quot;"><source src="assets/demo-wiki-graph-en.mp4" type="video/mp4">
+      </video></template>
     </div>
-    <div>
-      <div class="ws-sec-label">Background & Memory</div>
-      <div class="ws-nav">
-        <div class="ws-item "><span class="ws-item-l"><span>Tasks</span></span><span class="ws-pill-blue mono">2</span></div>
-        <div class="ws-item"><span class="ws-item-l"><span>Preferences</span></span><span class="ws-cnt mono">12</span></div>
-        <div class="ws-item on"><span class="ws-item-l"><span>Schedules</span></span></div>
-      </div>
-    </div>
-    <div class="ws-side-foot">
-      <span>Neko Slate · Light</span>
-      <span class="mono">Local</span>
-    </div>
-  </aside>
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l"><span class="ws-top-title">Local runner & phone companion</span></div>
-        <div class="ws-top-r"><span class="worker-badge wb-ok">Zero-auth locally · Verified remotely</span></div>
-      </div>
-      <div class="ws-alt-body">
-        <div class="alt-sec-split">
-          <div class="alt-term mono">
-            <div class="t-cmd">$ current/start.sh</div><div class="t-ok">✓ Neko v1.8.2 running locally at http://127.0.0.1:8000</div><div>✓ Reusing signed-in local tools: Codex · Claude Code</div><div>✓ Offline model ready: Ollama (sensitive files stay local)</div><div class="t-ok">✓ One-time phone QR pairing code ready (expires in 5m)</div>
-          </div>
-          <div class="mini-phone" style="width:100%;max-width:290px;">
-            <div class="mini-phone-notch mono">
-              <span>09:45</span>
-              <span>Paired via QR</span>
-            </div>
-            <div class="mini-phone-body">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-size:12px;color:var(--ink);">Neko Mobile</strong>
-                <span class="tag-warn">1 approval</span>
-              </div>
-              <div style="padding:8px 9px;border-radius:7px;background:var(--bg-base);border:1px solid var(--line-soft);font-size:11.5px;color:var(--ink-body);line-height:1.45;">
-                All edge-case tests and copy checks passed. Ready to generate the final release notes?
-              </div>
-              <div style="display:flex;gap:6px;">
-                <span class="mini-btn solid" style="flex:1;justify-content:center;display:inline-flex;align-items:center;height:26px;">Approve</span>
-                <span class="mini-btn" style="flex:1;justify-content:center;display:inline-flex;align-items:center;height:26px;">Later</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="shell-status">
+      <span>Open a related note and follow it back to the original conversation.</span>
+      <button type="button" class="demo-play" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>Play 10-second demo</span></button>
+      <span class="visually-hidden" role="status" data-demo-message></span>
     </div>
   </div>
-
-          <!-- Shell Bottom Status Bar -->
-          <div class="shell-status mono">
-            <div class="shell-status-l">
-              <span>Local folder ~/.neko/</span>
-              <span>·</span>
-              <span>Inspect or roll back any rule or note anytime</span>
-            </div>
-            <div class="shell-status-r">
-              <span class="quota-item">Codex <strong>74%</strong></span><span class="quota-item">Claude <strong>61%</strong></span><span class="quota-item">Ollama <strong>Offline ready</strong></span>
+          <div id="stage-panel-3" role="tabpanel" aria-labelledby="stage-tab-3" data-panel="3" hidden>
+            <div class="shell-chrome"><span class="chrome-title">Neko on your phone</span></div>
+            <div class="phone-panel">
+              <div class="alt-term">
+                <strong>✓ Neko <strong class="mono" data-neko-version>v1.8.2</strong> is running on this computer</strong>
+                <span>Pair your phone with a one-time QR code.</span>
+                <span>Check progress on your phone while chats and notes stay on your computer.</span>
+              </div>
+              <img class="phone-shot" src="assets/shot-mobile-en.webp" width="780" height="1560" loading="lazy" alt="Neko on your phone">
             </div>
           </div>
         </div>
+        <figure class="mobile-product">
+          <figcaption>Neko on your phone</figcaption>
+          <img class="phone-shot" src="assets/shot-mobile-en.webp" width="780" height="1560" loading="lazy" alt="Neko on your phone">
+        </figure>
 
         <!-- Model & Tool Compatibility Strip -->
         <div class="compat-strip">
@@ -821,6 +457,7 @@
             <div class="sec-eyebrow">Official extension directory</div>
             <h2>Neko Bazaar · Add extensions when you need them</h2>
             <p>Browse verified themes, phone alerts, remote access, and custom model connectors. Every extension lists its permissions upfront and installs only after you confirm inside Neko.</p>
+            <p class="catalog-total"><span class="mono" data-neko-plugins-count>7</span> official add-ons</p>
             <a class="btn btn-primary" href="plugins/"><span>Explore Neko Bazaar</span><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
           </div>
           <div class="bazaar-tiles">
@@ -839,7 +476,7 @@
                 <span class="p-perm">Review upfront</span>
               </div>
               <h4>Remote access</h4>
-              <p>Reach your home or office Neko instance safely when you are away.</p>
+              <p>Connect safely to Neko on your home or office computer while you’re away.</p>
             </div>
             <div class="p-tile">
               <div class="p-tile-top">
@@ -852,10 +489,10 @@
             <div class="p-tile">
               <div class="p-tile-top">
                 <span class="p-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.5" cy="7" r="2.1"/><circle cx="9.5" cy="17" r="2.1"/></svg></span>
-                <span class="p-perm">Model bridge</span>
+                <span class="p-perm">More AI choices</span>
               </div>
               <h4>Custom model providers</h4>
-              <p>Connect team gateways or compatible endpoints alongside your local tools.</p>
+              <p>Use your team’s AI service alongside the tools on your computer.</p>
             </div>
           </div>
         </div>
@@ -876,7 +513,7 @@
             <div class="install-tabs" role="tablist" aria-label="Install Neko">
               <button type="button" id="install-tab-0" role="tab" aria-controls="install-panel-0" aria-selected="true" tabindex="0" data-install="0" class="itab active">Install package</button><button type="button" id="install-tab-1" role="tab" aria-controls="install-panel-1" aria-selected="false" tabindex="-1" data-install="1" class="itab ">From source</button><button type="button" id="install-tab-2" role="tab" aria-controls="install-panel-2" aria-selected="false" tabindex="-1" data-install="2" class="itab ">Install with AI help</button>
             </div>
-            <span class="install-plat mono">macOS · Linux · Windows (WSL) · iPhone companion</span>
+            <a class="install-plat" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>Latest <strong class="mono" data-neko-version>v1.8.2</strong> · <time data-neko-release-date datetime="2026-12-29">Dec 29, 2026</time></a>
           </div>
 
 
@@ -888,7 +525,7 @@
             </div>
             <div class="install-foot">
               <div class="steps-row"><span class="step-item"><span class="step-num mono">01</span>Download & run install.sh</span><span class="step-item"><span class="step-num mono">02</span>Open 127.0.0.1:8000 in your browser</span><span class="step-item"><span class="step-num mono">03</span>Auto-detects your signed-in model tools</span></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases">GitHub releases</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA256 checksums</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>Release notes</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Verify downloads</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
             </div>
           </div>
           <div role="tabpanel" id="install-panel-1" aria-labelledby="install-tab-1" hidden>
@@ -904,18 +541,18 @@ cp .env.example .env
             </div>
             <div class="install-foot">
               <div></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases">GitHub releases</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA256 checksums</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>Release notes</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Verify downloads</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
             </div>
           </div>
           <div role="tabpanel" id="install-panel-2" aria-labelledby="install-tab-2" hidden>
             <p class="install-help">Paste this prompt into Codex, Claude Code, or Cursor.</p>
             <div class="cmd-row">
-              <pre class="cmd-code mono"><code>Set up Neko (https://github.com/Browallia/neko-agent) in this environment. Read Quick Start and the ops guide first. Check Python, Node.js, npm, and Git; tell me if a prerequisite is missing. Create .venv in the repo and install requirements.txt; copy .env.example only if .env is absent. Start via ./start.sh and check /api/health. Preserve existing configuration, do not print secrets, and do not expose the instance to the public internet. Report the local URL and available models.</code></pre>
+              <pre class="cmd-code mono"><code>Follow the Neko setup guide to install and start Neko on this computer (https://github.com/Browallia/neko-agent). Tell me if anything is missing. Keep any existing settings and data private, never show access keys, and keep access local. When it’s ready, tell me how to open Neko and which models I can use.</code></pre>
               <button type="button" class="copy-btn" data-copy-code><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span>Copy</span></button>
             </div>
             <div class="install-foot">
               <div></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases">GitHub releases</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA256 checksums</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>Release notes</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Verify downloads</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
             </div>
           </div>
         </div>
@@ -957,7 +594,7 @@ cp .env.example .env
 
   </main>
   <footer class="footer"><div class="wrap footer-inner">
-    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span><span>Neko · Apache-2.0 open-source local AI workspace</span></div>
+    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span><span>Neko · Apache-2.0 open-source local AI workspace</span><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url><strong class="mono" data-neko-version>v1.8.2</strong></a></div>
     <div class="footer-links"><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">Plugin developer guide</a><a href="plugins/">Neko Bazaar</a><a href="https://github.com/Browallia/neko-agent/releases">Releases</a><a href="https://github.com/Browallia/neko-agent">GitHub</a></div>
   </div></footer>
 </div>
@@ -978,7 +615,7 @@ cp .env.example .env
         <div class="lang-switch" role="group" aria-label="语言">
     <button type="button" lang="zh-CN" aria-label="中文" data-lang="zh" aria-pressed="true">中</button><span class="sep" aria-hidden="true">/</span><button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="false">EN</button>
   </div>
-        <a class="ghost-pill " href="plugins/" ><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>喵喵当铺</span></a>
+        <a class="ghost-pill " href="plugins/" ><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>喵喵当铺</span><span class="count-chip"><span class="mono" data-neko-plugins-count>7</span></span></a>
         <a class="btn btn-primary btn-sm topbar-cta" href="./#quick-start">安装 Neko</a>
 
       </div>
@@ -986,23 +623,31 @@ cp .env.example .env
   </header>
   <main id="top">
 
-    <!-- Hero + High-Craft 3-Pane Product Showcase Shell -->
+    <!-- Product showcase -->
     <section class="hero hero-wrap">
       <div class="wrap hero-inner">
         <div class="hero-head">
-          <div class="hero-badge">
-            <span class="dot-accent"></span>
-            <span class="mono">v1.8.2</span>
-            <span class="sep">·</span>
-            <span>Apache-2.0 开源</span>
-            <span class="sep">·</span>
-            <span>纯本机运行</span>
+          <div class="hero-badge-row">
+            <div class="hero-badge">
+              <span class="dot-accent"></span>
+              <a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url><strong class="mono" data-neko-version>v1.8.2</strong></a>
+              <span class="release-date"><time data-neko-release-date datetime="2026-12-29">2026年12月29日</time> 发布</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="hero-open">Apache-2.0 开源</span>
+              <span class="sep hero-open" aria-hidden="true">·</span>
+              <span>纯本机运行</span>
+            </div>
+            <div class="hero-metrics">
+              <a data-neko-stars-group href="https://github.com/Browallia/neko-agent/stargazers" ><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m8 1.5 2 4.2 4.7.6-3.4 3.3.8 4.7L8 12.1l-4.2 2.2.8-4.7L1.3 6.3 6 5.7Z"/></svg> GitHub 星标 <strong class="mono" data-neko-stars>5</strong></a>
+              <a href="plugins/"><span class="mono" data-neko-plugins-count>7</span> 款官方扩展</a>
+              <a class="mobile-version" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>最新 <strong class="mono" data-neko-version>v1.8.2</strong></a>
+            </div>
           </div>
           <h1>跑在自己电脑上的<br/>多模型 AI 工作台</h1>
           <p class="hero-lead">你可以一边和 Neko 聊天，一边让不同模型在后台并行处理任务。你的工作习惯、整理好的笔记与历史记录，全部安静地保存在本机。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#quick-start"><span>一键安装 Neko</span><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-            <a class="btn btn-secondary" href="plugins/"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>浏览喵喵当铺</span></a>
+            <a class="btn btn-secondary" href="plugins/"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>浏览喵喵当铺</span><span class="count-chip"><span class="mono" data-neko-plugins-count>7</span></span></a>
           </div>
           <p class="hero-meta">支持 <strong>macOS · Linux · Windows (WSL) · iPhone 随行</strong> · 可直接复用已登录的 Codex、Claude Code 与本地模型</p>
         </div>
@@ -1010,471 +655,92 @@ cp .env.example .env
         <!-- Floating Segmented Switcher -->
         <div class="stage-tabs-wrap">
           <div class="stage-tabs" role="tablist" aria-label="实机界面">
-            <button type="button" id="stage-tab-0" role="tab" aria-controls="stage-panel-0" aria-selected="true" tabindex="0" data-view="0" class="stage-tab on">主会话与并行协作</button><button type="button" id="stage-tab-1" role="tab" aria-controls="stage-panel-1" aria-selected="false" tabindex="-1" data-view="1" class="stage-tab ">多步骤任务编排</button><button type="button" id="stage-tab-2" role="tab" aria-controls="stage-panel-2" aria-selected="false" tabindex="-1" data-view="2" class="stage-tab ">偏好记忆与知识笔记</button><button type="button" id="stage-tab-3" role="tab" aria-controls="stage-panel-3" aria-selected="false" tabindex="-1" data-view="3" class="stage-tab ">手机随行与本机安全</button>
+            <button type="button" id="stage-tab-0" role="tab" aria-controls="stage-panel-0" aria-selected="true" tabindex="0" data-view="0" class="stage-tab on">聊天与协作</button><button type="button" id="stage-tab-1" role="tab" aria-controls="stage-panel-1" aria-selected="false" tabindex="-1" data-view="1" class="stage-tab ">任务接力</button><button type="button" id="stage-tab-2" role="tab" aria-controls="stage-panel-2" aria-selected="false" tabindex="-1" data-view="2" class="stage-tab ">笔记与图谱</button><button type="button" id="stage-tab-3" role="tab" aria-controls="stage-panel-3" aria-selected="false" tabindex="-1" data-view="3" class="stage-tab ">手机随行</button>
           </div>
         </div>
 
         <!-- Precision Desktop Showcase Shell -->
         <div class="shell-frame">
-          <div class="shell-chrome">
-            <div class="chrome-left">
-              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="chrome-title">Neko 工作台</span>
-            </div>
-            <div class="chrome-addr mono">
-              <span class="dot-ok"></span>
-              <span>127.0.0.1:8000</span>
-            </div>
-            <div class="chrome-right">
-              <span class="chrome-live"><span class="dot-live"></span>2 项后台任务运行中</span>
-            </div>
-          </div>
 
-
-  <div class="ws-grid" id="stage-panel-0" role="tabpanel" aria-labelledby="stage-tab-0" data-panel="0">
-
-  <aside class="ws-side" aria-hidden="true">
-    <div class="ws-side-head">
-      <div class="ws-brand">
-        <span class="brand-mark brand-mark-sm"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span>
-        <span>Neko</span>
-      </div>
-      <span class="ws-tag">工作台</span>
-    </div>
-    <div class="ws-search">
-      <span class="ws-search-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-4.2-4.2"/></svg><span>全站快搜</span></span>
-      <span class="ws-kbd mono">⌘K</span>
-    </div>
-    <div class="ws-nav">
-      <div class="ws-item on">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z"/></svg><span>主会话</span></span>
-      </div>
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg><span>知识笔记</span></span>
-        <span class="ws-cnt mono">42</span>
-      </div>
-      <div class="ws-item">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>扩展插件</span></span>
-        <span class="ws-ok-text">3 已启用</span>
+  <div id="stage-panel-0" role="tabpanel" aria-labelledby="stage-tab-0" data-panel="0" >
+    <div class="shell-chrome">
+      <span class="chrome-left"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="chrome-title">Neko 工作台</span></span>
+      <span class="chrome-addr mono"><span class="dot-ok"></span>127.0.0.1:8000</span>
+      <div class="chrome-mode">
+        <button type="button" data-demo-still aria-pressed="true">实机画面</button>
+        <button type="button" class="" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>10 秒演示</span></button>
       </div>
     </div>
-    <div>
-      <div class="ws-sec-label">空间归类</div>
-      <div class="ws-nav">
-        <div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-1"></i><span>日常</span></span><span class="ws-cnt mono">6</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-2"></i><span>工作项目</span></span><span class="ws-cnt mono">14</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-3"></i><span>资料调研</span></span><span class="ws-cnt mono">9</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-4"></i><span>随笔记录</span></span><span class="ws-cnt mono">5</span></div>
-      </div>
+    <div class="stage-media" data-demo-media>
+      <img src="assets/shot-main-chat-zh.webp" alt="Neko 对话与后台任务" width="1280" height="720" fetchpriority="high">
+      <template data-demo-video><video muted loop playsinline preload="none" aria-label="Neko 对话与后台任务">
+        <source src="assets/demo-main-chat-zh.webm" type="video/webm; codecs=&quot;vp9&quot;"><source src="assets/demo-main-chat-zh.mp4" type="video/mp4">
+      </video></template>
     </div>
-    <div>
-      <div class="ws-sec-label">后台与记忆</div>
-      <div class="ws-nav">
-        <div class="ws-item "><span class="ws-item-l"><span>后台任务</span></span><span class="ws-pill-blue mono">2</span></div>
-        <div class="ws-item"><span class="ws-item-l"><span>习惯与偏好</span></span><span class="ws-cnt mono">12</span></div>
-        <div class="ws-item "><span class="ws-item-l"><span>定时提醒</span></span></div>
-      </div>
-    </div>
-    <div class="ws-side-foot">
-      <span>冷调石板 · 浅色</span>
-      <span class="mono">本机</span>
-    </div>
-  </aside>
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l">
-          <span class="ws-top-title">主会话</span>
-          <span class="chip"><span class="dot-live"></span>智能主力 · 自动选模型</span>
-        </div>
-        <div class="ws-top-r">
-          <span class="chip chip-warn">待确认 · 1</span>
-          <span class="chip chip-run">2 项并行中</span>
-        </div>
-      </div>
-      <div class="ws-stream">
-        <div class="brief-card">
-          <div class="brief-head">
-            <strong>今日早报</strong>
-            <span class="mono">周二 · 09:00</span>
-          </div>
-          <div class="brief-cols">
-
-            <div class="brief-col">
-              <span class="brief-k">今日待办</span>
-              <div class="brief-v"><strong class="mono">3</strong><em>1 项下午截止</em></div>
-            </div>
-            <div class="brief-col">
-              <span class="brief-k">后台已完成</span>
-              <div class="brief-v"><strong class="mono">4</strong><em class="ok">全部核对通过</em></div>
-            </div>
-            <div class="brief-col">
-              <span class="brief-k">待你拍板</span>
-              <div class="brief-v"><strong class="mono">1</strong><em class="warn">笔记归类建议</em></div>
-            </div>
-          </div>
-        </div>
-        <div class="msg-user">整理 v1.8.2 发布说明并补齐边界测试，同时派 Claude 帮我核对一遍对外文案。</div>
-        <div class="msg-neko">
-          <div class="msg-head">
-            <span class="brand-mark brand-mark-sm"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span>
-            <strong>Neko</strong>
-            <span class="mono">09:42</span>
-          </div>
-          <p class="msg-p">已按你的工作习惯拆成两项后台任务并行推进，你可以继续在这里聊别的事：</p>
-          <ul class="msg-list">
-            <li>边界测试与代码核对已交由 <strong>Codex</strong> 在独立副本中运行，不干扰你当前的工作目录。</li><li>发布说明初稿已按「先说结论、再列清单」整理好，正由 <strong>Claude Code</strong> 做只读审校。</li>
-          </ul>
-          <div class="cite-pill"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg><span>参考了 <strong>2 条本机偏好</strong> · 先说结论 · 代码检查默认用 Codex</span></div>
-        </div>
-      </div>
-      <div class="ws-composer">
-        <span class="ws-composer-ph">输入你想交代的事，键入 @ 可引用笔记或历史对话…</span>
-        <div class="ws-composer-r">
-          <span class="ws-kbd mono">Enter</span>
-          <span class="ws-send" aria-hidden="true">↑</span>
-        </div>
-      </div>
-    </div>
-    <aside class="ws-drawer">
-      <div class="ws-drawer-head">
-        <strong>后台协作</strong>
-        <span class="ws-pill-blue mono">2 项并行</span>
-      </div>
-
-      <div class="worker-pane">
-        <div class="worker-top">
-          <span class="worker-badge wb-run">运行中 · Codex</span>
-          <span class="worker-time mono">00:24</span>
-        </div>
-        <div class="worker-title">补齐边界测试并核对变更</div>
-        <div class="worker-bar"><i style="width:74%;"></i></div><div class="worker-log">已完成 14 / 18 项回归用例，正在核对弱网超时与重试提示。</div>
-      </div>
-      <div class="worker-pane">
-        <div class="worker-top">
-          <span class="worker-badge wb-wait">等待上游 · Claude Code</span>
-          <span class="worker-time mono">第 2 步</span>
-        </div>
-        <div class="worker-title">发布说明对外文案审校</div>
-        <div class="worker-bar"><i style="width:24%;opacity:0.45;"></i></div><div class="worker-log">测试通过后自动接力，检查中英文表达是否通俗一致。</div>
-      </div>
-      <div class="worker-pane" style="padding-block:10px;">
-        <div class="worker-top">
-          <span class="worker-badge wb-ok">已完成 · 本机整理</span>
-          <span class="worker-time mono">00:12</span>
-        </div>
-        <div class="worker-title" style="font-size:12.5px;">归档上周讨论结论至知识笔记</div>
-
-      </div>
-      <div class="worker-steer">
-        <div class="steer-head">
-          <span>偏好冲突确认</span>
-          <span class="tag-warn">待你决定</span>
-        </div>
-        <p class="steer-note">你之前要求发布说明先写 3 条摘要，这次希望直接输出完整清单，要怎么处理？</p>
-        <div class="steer-btns">
-          <span class="mini-btn solid">仅本次例外</span>
-          <span class="mini-btn">更新习惯</span>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <div class="ws-alt-grid" id="stage-panel-1" role="tabpanel" aria-labelledby="stage-tab-1" data-panel="1" hidden>
-
-  <aside class="ws-side" aria-hidden="true">
-    <div class="ws-side-head">
-      <div class="ws-brand">
-        <span class="brand-mark brand-mark-sm"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span>
-        <span>Neko</span>
-      </div>
-      <span class="ws-tag">工作台</span>
-    </div>
-    <div class="ws-search">
-      <span class="ws-search-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-4.2-4.2"/></svg><span>全站快搜</span></span>
-      <span class="ws-kbd mono">⌘K</span>
-    </div>
-    <div class="ws-nav">
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z"/></svg><span>主会话</span></span>
-      </div>
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg><span>知识笔记</span></span>
-        <span class="ws-cnt mono">42</span>
-      </div>
-      <div class="ws-item">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>扩展插件</span></span>
-        <span class="ws-ok-text">3 已启用</span>
-      </div>
-    </div>
-    <div>
-      <div class="ws-sec-label">空间归类</div>
-      <div class="ws-nav">
-        <div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-1"></i><span>日常</span></span><span class="ws-cnt mono">6</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-2"></i><span>工作项目</span></span><span class="ws-cnt mono">14</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-3"></i><span>资料调研</span></span><span class="ws-cnt mono">9</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-4"></i><span>随笔记录</span></span><span class="ws-cnt mono">5</span></div>
-      </div>
-    </div>
-    <div>
-      <div class="ws-sec-label">后台与记忆</div>
-      <div class="ws-nav">
-        <div class="ws-item on"><span class="ws-item-l"><span>后台任务</span></span><span class="ws-pill-blue mono">2</span></div>
-        <div class="ws-item"><span class="ws-item-l"><span>习惯与偏好</span></span><span class="ws-cnt mono">12</span></div>
-        <div class="ws-item "><span class="ws-item-l"><span>定时提醒</span></span></div>
-      </div>
-    </div>
-    <div class="ws-side-foot">
-      <span>冷调石板 · 浅色</span>
-      <span class="mono">本机</span>
-    </div>
-  </aside>
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l"><span class="ws-top-title">多步骤任务编排 · v1.8.2 发布核对</span></div>
-        <div class="ws-top-r"><span class="mono" style="font-size:11.5px;color:var(--ink-3);">3 项任务 · 自动接力 · 中途可随时插话</span></div>
-      </div>
-      <div class="ws-alt-body">
-
-        <div class="alt-pipe-stage">
-          <div class="alt-pipe-step mono">第 1 阶段 · 并行推进</div>
-          <div class="alt-pipe-row ">
-
-            <div class="alt-card">
-              <div class="alt-card-top">
-                <strong>补齐边界测试与回归验证</strong>
-                <span class="worker-badge wb-ok">已完成</span>
-              </div>
-              <div class="alt-card-meta mono">
-                <span>Codex · 独立副本</span>
-                <span>01:08</span>
-              </div>
-              <div class="alt-card-note">18 / 18 项用例通过，不改动你正在编辑的工作区。</div>
-            </div>
-            <div class="alt-card">
-              <div class="alt-card-top">
-                <strong>整理版本更新要点与迁移提示</strong>
-                <span class="worker-badge wb-ok">已完成</span>
-              </div>
-              <div class="alt-card-meta mono">
-                <span>DeepSeek</span>
-                <span>00:32</span>
-              </div>
-              <div class="alt-card-note">已按「先说结论、再列清单」生成中英文初稿。</div>
-            </div>
-          </div>
-        </div>
-        <div class="alt-connector" aria-hidden="true">↓</div>
-        <div class="alt-pipe-stage">
-          <div class="alt-pipe-step mono">第 2 阶段 · 测试通过后自动接力</div>
-          <div class="alt-pipe-row single">
-
-            <div class="alt-card">
-              <div class="alt-card-top">
-                <strong>发布前只读安全与文案复核</strong>
-                <span class="worker-badge wb-run">运行中</span>
-              </div>
-              <div class="alt-card-meta mono">
-                <span>Claude Code</span>
-                <span>00:19</span>
-              </div>
-              <div class="alt-card-note">核对对外措辞是否自然，检查是否存在遗漏的升级提醒。</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="alt-steer-bar">
-          <div class="alt-steer-head">
-            <strong>任务内追问与中途转向</strong>
-            <div class="steer-pill-row">
-              <span class="steer-pill">等本步完成后调整</span>
-              <span class="steer-pill on">立刻按新要求转向</span>
-            </div>
-          </div>
-          <div class="alt-steer-input">补充检查安装脚本的校验说明，并在更新日志顶部突出「主会话响应更快」。</div>
-        </div>
-      </div>
+    <div class="shell-status">
+      <span>边聊天边看任务进度，也能展开查看 Neko 参考过的偏好。</span>
+      <button type="button" class="demo-play" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>播放 10 秒演示</span></button>
+      <span class="visually-hidden" role="status" data-demo-message></span>
     </div>
   </div>
-
-  <div class="ws-alt-grid" id="stage-panel-2" role="tabpanel" aria-labelledby="stage-tab-2" data-panel="2" hidden>
-
-  <aside class="ws-side" aria-hidden="true">
-    <div class="ws-side-head">
-      <div class="ws-brand">
-        <span class="brand-mark brand-mark-sm"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span>
-        <span>Neko</span>
-      </div>
-      <span class="ws-tag">工作台</span>
-    </div>
-    <div class="ws-search">
-      <span class="ws-search-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-4.2-4.2"/></svg><span>全站快搜</span></span>
-      <span class="ws-kbd mono">⌘K</span>
-    </div>
-    <div class="ws-nav">
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z"/></svg><span>主会话</span></span>
-      </div>
-      <div class="ws-item on">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg><span>知识笔记</span></span>
-        <span class="ws-cnt mono">42</span>
-      </div>
-      <div class="ws-item">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>扩展插件</span></span>
-        <span class="ws-ok-text">3 已启用</span>
+  <div id="stage-panel-1" role="tabpanel" aria-labelledby="stage-tab-1" data-panel="1" hidden>
+    <div class="shell-chrome">
+      <span class="chrome-left"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="chrome-title">Neko 工作台</span></span>
+      <span class="chrome-addr mono"><span class="dot-ok"></span>127.0.0.1:8000</span>
+      <div class="chrome-mode">
+        <button type="button" data-demo-still aria-pressed="true">实机画面</button>
+        <button type="button" class="" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>10 秒演示</span></button>
       </div>
     </div>
-    <div>
-      <div class="ws-sec-label">空间归类</div>
-      <div class="ws-nav">
-        <div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-1"></i><span>日常</span></span><span class="ws-cnt mono">6</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-2"></i><span>工作项目</span></span><span class="ws-cnt mono">14</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-3"></i><span>资料调研</span></span><span class="ws-cnt mono">9</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-4"></i><span>随笔记录</span></span><span class="ws-cnt mono">5</span></div>
-      </div>
+    <div class="stage-media" data-demo-media>
+      <img src="assets/shot-pipeline-board-zh.webp" alt="Neko 任务看板" width="1280" height="720" loading="lazy">
+      <template data-demo-video><video muted loop playsinline preload="none" aria-label="Neko 任务看板">
+        <source src="assets/demo-pipeline-board-zh.webm" type="video/webm; codecs=&quot;vp9&quot;"><source src="assets/demo-pipeline-board-zh.mp4" type="video/mp4">
+      </video></template>
     </div>
-    <div>
-      <div class="ws-sec-label">后台与记忆</div>
-      <div class="ws-nav">
-        <div class="ws-item "><span class="ws-item-l"><span>后台任务</span></span><span class="ws-pill-blue mono">2</span></div>
-        <div class="ws-item"><span class="ws-item-l"><span>习惯与偏好</span></span><span class="ws-cnt mono">12</span></div>
-        <div class="ws-item "><span class="ws-item-l"><span>定时提醒</span></span></div>
-      </div>
-    </div>
-    <div class="ws-side-foot">
-      <span>冷调石板 · 浅色</span>
-      <span class="mono">本机</span>
-    </div>
-  </aside>
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l"><span class="ws-top-title mono" style="font-size:12px;">知识笔记 · wiki / release-checklist.md</span></div>
-        <div class="ws-top-r"><span class="mono" style="font-size:11.5px;color:var(--ink-3);">修订 v4 · 2 分钟前自动整理</span></div>
-      </div>
-      <div class="ws-alt-body">
-        <div class="alt-wiki-split">
-          <div class="alt-wiki-doc">
-            <h4>版本发布核对清单</h4>
-            <p>从 3 次历史对话与 1 份评审结论自动提炼，保留原始消息出处与历史版本，随时可一键回滚。</p>
-            <div class="alt-wiki-rule"><span class="mono">01</span><span>发布说明默认先写 3 条核心变化，再附完整清单与升级提醒。</span></div><div class="alt-wiki-rule"><span class="mono">02</span><span>所有代码改动先在独立副本跑完测试，再由只读审校确认对外文案。</span></div>
-          </div>
-          <div class="alt-wiki-col">
-            <div class="alt-graph-card">
-              <strong style="font-size:12px;color:var(--ink);">相关笔记自动互链</strong>
-              <svg viewBox="0 0 220 88" width="100%" height="84" fill="none" aria-hidden="true">
-                <line x1="110" y1="44" x2="36" y2="20" stroke="var(--line-strong)" stroke-width="1.3"/>
-                <line x1="110" y1="44" x2="184" y2="22" stroke="var(--line-strong)" stroke-width="1.3"/>
-                <line x1="110" y1="44" x2="176" y2="72" stroke="var(--accent)" stroke-width="1.5"/>
-                <line x1="110" y1="44" x2="46" y2="70" stroke="var(--line-strong)" stroke-width="1.3"/>
-                <circle cx="110" cy="44" r="6.5" fill="var(--accent)"/>
-                <circle cx="36" cy="20" r="4.5" fill="var(--bg-surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-                <circle cx="184" cy="22" r="4.5" fill="var(--bg-surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-                <circle cx="176" cy="72" r="5" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.5"/>
-                <circle cx="46" cy="70" r="4" fill="var(--bg-surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-              </svg>
-              <div class="alt-graph-tags">
-                <span class="alt-gnode on">版本发布清单</span><span class="alt-gnode ">文案风格偏好</span><span class="alt-gnode ">安装脚本核对</span><span class="alt-gnode ">历史变更记录</span>
-              </div>
-            </div>
-            <div class="worker-steer">
-              <div class="steer-head">
-                <span>定期复查提醒</span>
-                <span class="tag-warn">1 条待确认</span>
-              </div>
-              <p class="steer-note">「周报控制在 1 页以内」已 45 天未复查，是否继续沿用这条习惯？</p>
-              <div class="steer-btns">
-                <span class="mini-btn solid">继续沿用</span>
-                <span class="mini-btn">归档旧习惯</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="shell-status">
+      <span>打开任务报告，看看现在做到哪一步，或告诉 Neko 接下来怎么改。</span>
+      <button type="button" class="demo-play" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>播放 10 秒演示</span></button>
+      <span class="visually-hidden" role="status" data-demo-message></span>
     </div>
   </div>
-
-  <div class="ws-alt-grid" id="stage-panel-3" role="tabpanel" aria-labelledby="stage-tab-3" data-panel="3" hidden>
-
-  <aside class="ws-side" aria-hidden="true">
-    <div class="ws-side-head">
-      <div class="ws-brand">
-        <span class="brand-mark brand-mark-sm"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span>
-        <span>Neko</span>
-      </div>
-      <span class="ws-tag">工作台</span>
-    </div>
-    <div class="ws-search">
-      <span class="ws-search-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-4.2-4.2"/></svg><span>全站快搜</span></span>
-      <span class="ws-kbd mono">⌘K</span>
-    </div>
-    <div class="ws-nav">
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H7.5A2.5 2.5 0 0 1 5 13.5v-7Z"/></svg><span>主会话</span></span>
-      </div>
-      <div class="ws-item ">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg><span>知识笔记</span></span>
-        <span class="ws-cnt mono">42</span>
-      </div>
-      <div class="ws-item">
-        <span class="ws-item-l"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>扩展插件</span></span>
-        <span class="ws-ok-text">3 已启用</span>
+  <div id="stage-panel-2" role="tabpanel" aria-labelledby="stage-tab-2" data-panel="2" hidden>
+    <div class="shell-chrome">
+      <span class="chrome-left"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="chrome-title">Neko 工作台</span></span>
+      <span class="chrome-addr mono"><span class="dot-ok"></span>127.0.0.1:8000</span>
+      <div class="chrome-mode">
+        <button type="button" data-demo-still aria-pressed="true">实机画面</button>
+        <button type="button" class="" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>10 秒演示</span></button>
       </div>
     </div>
-    <div>
-      <div class="ws-sec-label">空间归类</div>
-      <div class="ws-nav">
-        <div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-1"></i><span>日常</span></span><span class="ws-cnt mono">6</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-2"></i><span>工作项目</span></span><span class="ws-cnt mono">14</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-3"></i><span>资料调研</span></span><span class="ws-cnt mono">9</span></div><div class="ws-item"><span class="ws-item-l"><i class="sp-dot sp-4"></i><span>随笔记录</span></span><span class="ws-cnt mono">5</span></div>
-      </div>
+    <div class="stage-media" data-demo-media>
+      <img src="assets/shot-wiki-graph-zh.webp" alt="Neko 笔记和图谱" width="1280" height="720" loading="lazy">
+      <template data-demo-video><video muted loop playsinline preload="none" aria-label="Neko 笔记和图谱">
+        <source src="assets/demo-wiki-graph-zh.webm" type="video/webm; codecs=&quot;vp9&quot;"><source src="assets/demo-wiki-graph-zh.mp4" type="video/mp4">
+      </video></template>
     </div>
-    <div>
-      <div class="ws-sec-label">后台与记忆</div>
-      <div class="ws-nav">
-        <div class="ws-item "><span class="ws-item-l"><span>后台任务</span></span><span class="ws-pill-blue mono">2</span></div>
-        <div class="ws-item"><span class="ws-item-l"><span>习惯与偏好</span></span><span class="ws-cnt mono">12</span></div>
-        <div class="ws-item on"><span class="ws-item-l"><span>定时提醒</span></span></div>
-      </div>
-    </div>
-    <div class="ws-side-foot">
-      <span>冷调石板 · 浅色</span>
-      <span class="mono">本机</span>
-    </div>
-  </aside>
-    <div class="ws-main">
-      <div class="ws-top">
-        <div class="ws-top-l"><span class="ws-top-title">本机运行状态与手机随行</span></div>
-        <div class="ws-top-r"><span class="worker-badge wb-ok">本机免密 · 远程强验证</span></div>
-      </div>
-      <div class="ws-alt-body">
-        <div class="alt-sec-split">
-          <div class="alt-term mono">
-            <div class="t-cmd">$ current/start.sh</div><div class="t-ok">✓ Neko v1.8.2 已在本机启动：http://127.0.0.1:8000</div><div>✓ 已自动复用本机已登录工具：Codex · Claude Code</div><div>✓ 已连接本地离线模型：Ollama（隐私资料不出本机）</div><div class="t-ok">✓ 一次性手机扫码配对已就绪（5 分钟内有效）</div>
-          </div>
-          <div class="mini-phone" style="width:100%;max-width:290px;">
-            <div class="mini-phone-notch mono">
-              <span>09:45</span>
-              <span>扫码已配对</span>
-            </div>
-            <div class="mini-phone-body">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-size:12px;color:var(--ink);">Neko 随行</strong>
-                <span class="tag-warn">1 项待审批</span>
-              </div>
-              <div style="padding:8px 9px;border-radius:7px;background:var(--bg-base);border:1px solid var(--line-soft);font-size:11.5px;color:var(--ink-body);line-height:1.45;">
-                边界测试与文案审校已全部通过，是否生成最终发布说明？
-              </div>
-              <div style="display:flex;gap:6px;">
-                <span class="mini-btn solid" style="flex:1;justify-content:center;display:inline-flex;align-items:center;height:26px;">确认继续</span>
-                <span class="mini-btn" style="flex:1;justify-content:center;display:inline-flex;align-items:center;height:26px;">稍后处理</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="shell-status">
+      <span>点开相关笔记，查看摘要、正文和原始对话。</span>
+      <button type="button" class="demo-play" data-demo-toggle aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M4 2.5v11L13 8Z"/></svg><span>播放 10 秒演示</span></button>
+      <span class="visually-hidden" role="status" data-demo-message></span>
     </div>
   </div>
-
-          <!-- Shell Bottom Status Bar -->
-          <div class="shell-status mono">
-            <div class="shell-status-l">
-              <span>本机目录 ~/.neko/</span>
-              <span>·</span>
-              <span>所有偏好与笔记可随时查看与回滚</span>
-            </div>
-            <div class="shell-status-r">
-              <span class="quota-item">Codex <strong>74%</strong></span><span class="quota-item">Claude <strong>61%</strong></span><span class="quota-item">Ollama <strong>离线就绪</strong></span>
+          <div id="stage-panel-3" role="tabpanel" aria-labelledby="stage-tab-3" data-panel="3" hidden>
+            <div class="shell-chrome"><span class="chrome-title">手机随行 · 实机画面</span></div>
+            <div class="phone-panel">
+              <div class="alt-term">
+                <strong>✓ Neko <strong class="mono" data-neko-version>v1.8.2</strong> 已在本机启动</strong>
+                <span>用一次性二维码配对手机。</span>
+                <span>在手机查看进度，对话和笔记仍保存在电脑上。</span>
+              </div>
+              <img class="phone-shot" src="assets/shot-mobile-zh.webp" width="780" height="1560" loading="lazy" alt="手机随行 · 实机画面">
             </div>
           </div>
         </div>
+        <figure class="mobile-product">
+          <figcaption>手机随行 · 实机画面</figcaption>
+          <img class="phone-shot" src="assets/shot-mobile-zh.webp" width="780" height="1560" loading="lazy" alt="手机随行 · 实机画面">
+        </figure>
 
         <!-- Model & Tool Compatibility Strip -->
         <div class="compat-strip">
@@ -1513,7 +779,7 @@ cp .env.example .env
                     <span class="mini-row-r mono">00:18</span>
                   </div>
                   <div class="mini-row">
-                    <span class="mini-row-l"><span class="tag-run">运行中</span><span>核对发布脚本与单测</span></span>
+                    <span class="mini-row-l"><span class="tag-run">运行中</span><span>检查发布前的准备</span></span>
                     <span class="mini-row-r mono">00:24</span>
                   </div>
                   <div class="mini-row">
@@ -1525,7 +791,7 @@ cp .env.example .env
             </div>
             <div class="bento-copy">
               <h3>聊天不卡顿，任务后台并行</h3>
-              <p>主会话复用常驻进程随时保持秒级响应，代码核对、资料调研和文档整理可以同时在后台推进，互不打断。</p>
+              <p>你可以继续聊天，同时让 Neko 在后台查资料、检查代码或整理文档。</p>
             </div>
           </article>
 
@@ -1622,12 +888,12 @@ cp .env.example .env
               <div class="mini-ui">
                 <div class="mini-ui-bar">
                   <span>按任务分配合适模型</span>
-                  <span class="mono">自动路由</span>
+                  <span class="mono">按需分配</span>
                 </div>
                 <div class="mini-ui-body">
 
                   <div class="mini-row">
-                    <span class="mini-row-l">修改代码与单测</span>
+                    <span class="mini-row-l">改代码和检查结果</span>
                     <span class="mini-row-r mono" style="color:var(--ink);font-weight:600;">Codex</span>
                   </div>
                   <div class="mini-row">
@@ -1643,7 +909,7 @@ cp .env.example .env
             </div>
             <div class="bento-copy">
               <h3>为不同工作挑选最顺手的模型</h3>
-              <p>代码、写作、调研或离线检索可分别指定模型；直接调用电脑上已登录的工具，按需切换零锁死。</p>
+              <p>代码、写作、调研或离线检索可分别指定模型；直接调用电脑上已登录的工具，也可以随时换用其他工具。</p>
             </div>
           </article>
 
@@ -1756,7 +1022,8 @@ cp .env.example .env
           <div class="bazaar-copy">
             <div class="sec-eyebrow">官方扩展目录</div>
             <h2>喵喵当铺 · 按需为工作台添置扩展</h2>
-            <p>收录经过清单核对的主题外观、消息提醒、跨网访问与自定义模型扩展。安装前透明列出所需权限，点击后导入你的本机 Neko 并经你确认才生效。</p>
+            <p>用主题改变外观，给任务加提醒，或连接自己的模型。你可以先查看每款扩展需要哪些权限，再到电脑上的 Neko 确认安装。</p>
+            <p class="catalog-total"><span class="mono" data-neko-plugins-count>7</span> 款官方扩展</p>
             <a class="btn btn-primary" href="plugins/"><span>浏览喵喵当铺</span><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
           </div>
           <div class="bazaar-tiles">
@@ -1772,10 +1039,10 @@ cp .env.example .env
             <div class="p-tile">
               <div class="p-tile-top">
                 <span class="p-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.6 2.5 3.8 5.5 3.8 8.5s-1.2 6-3.8 8.5c-2.6-2.5-3.8-5.5-3.8-8.5S9.4 6 12 3.5Z"/></svg></span>
-                <span class="p-perm">安装前审权</span>
+                <span class="p-perm">先看权限</span>
               </div>
               <h4>跨网安全访问</h4>
-              <p>在外也能安全连回家中或办公室电脑上的 Neko 实例。</p>
+              <p>在外也能安全连回家中或办公室电脑上的 Neko。</p>
             </div>
             <div class="p-tile">
               <div class="p-tile-top">
@@ -1791,7 +1058,7 @@ cp .env.example .env
                 <span class="p-perm">模型连接</span>
               </div>
               <h4>自定义模型接入</h4>
-              <p>连接团队私有网关或兼容接口，与本机工具统一管理。</p>
+              <p>将团队使用的 AI 服务添加到 Neko，和电脑上的工具一起用。</p>
             </div>
           </div>
         </div>
@@ -1804,7 +1071,7 @@ cp .env.example .env
         <div class="sec-head">
           <div class="sec-eyebrow">快速开始</div>
           <h2>两分钟装在自己的电脑上</h2>
-          <p>支持一条命令自动部署、源码运行，或直接把提示发给你的 AI 编程工具代劳。</p>
+          <p>用一条命令安装，或让你常用的 AI 编程工具帮忙。熟悉开发环境的话，也可以从源码运行。</p>
         </div>
 
         <div class="install-card">
@@ -1812,7 +1079,7 @@ cp .env.example .env
             <div class="install-tabs" role="tablist" aria-label="安装 Neko">
               <button type="button" id="install-tab-0" role="tab" aria-controls="install-panel-0" aria-selected="true" tabindex="0" data-install="0" class="itab active">一键安装</button><button type="button" id="install-tab-1" role="tab" aria-controls="install-panel-1" aria-selected="false" tabindex="-1" data-install="1" class="itab ">源码运行</button><button type="button" id="install-tab-2" role="tab" aria-controls="install-panel-2" aria-selected="false" tabindex="-1" data-install="2" class="itab ">让 AI 帮你装</button>
             </div>
-            <span class="install-plat mono">macOS · Linux · Windows (WSL) · iPhone 随行</span>
+            <a class="install-plat" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>最新 <strong class="mono" data-neko-version>v1.8.2</strong> · <time data-neko-release-date datetime="2026-12-29">2026年12月29日</time></a>
           </div>
 
 
@@ -1824,7 +1091,7 @@ cp .env.example .env
             </div>
             <div class="install-foot">
               <div class="steps-row"><span class="step-item"><span class="step-num mono">01</span>下载并运行安装脚本</span><span class="step-item"><span class="step-num mono">02</span>浏览器打开 127.0.0.1:8000</span><span class="step-item"><span class="step-num mono">03</span>自动识别已登录的模型工具</span></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases">GitHub Releases</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA256 校验</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>更新说明</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">校验下载文件</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
             </div>
           </div>
           <div role="tabpanel" id="install-panel-1" aria-labelledby="install-tab-1" hidden>
@@ -1840,18 +1107,18 @@ cp .env.example .env
             </div>
             <div class="install-foot">
               <div></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases">GitHub Releases</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA256 校验</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>更新说明</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">校验下载文件</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
             </div>
           </div>
           <div role="tabpanel" id="install-panel-2" aria-labelledby="install-tab-2" hidden>
             <p class="install-help">复制以下文字到 Codex、Claude Code 或 Cursor。</p>
             <div class="cmd-row">
-              <pre class="cmd-code mono"><code>请在当前环境部署 Neko（https://github.com/Browallia/neko-agent）。先阅读 README 的 Quick Start 和部署文档，检查 Python、Node.js、npm、Git；缺少依赖先告知我。在仓库根目录创建 .venv、安装 requirements.txt；仅在没有 .env 时复制 .env.example。通过 ./start.sh 启动并检查 /api/health。保留现有配置，不输出密钥，也不要自动开放公网访问。最后报告本地访问地址与可用模型。</code></pre>
+              <pre class="cmd-code mono"><code>请按 Neko 官网的部署指南在这台电脑上安装并启动 Neko（https://github.com/Browallia/neko-agent）。如果缺少依赖，请先告诉我。保留现有设置和数据，不显示任何密钥，也不要开放公网访问。完成后告诉我怎么打开 Neko，以及可以使用哪些模型。</code></pre>
               <button type="button" class="copy-btn" data-copy-code><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span>复制命令</span></button>
             </div>
             <div class="install-foot">
               <div></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases">GitHub Releases</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">SHA256 校验</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>更新说明</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">校验下载文件</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
             </div>
           </div>
         </div>
@@ -1893,11 +1160,12 @@ cp .env.example .env
 
   </main>
   <footer class="footer"><div class="wrap footer-inner">
-    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span><span>Neko · Apache-2.0 开源本地 AI 工作台</span></div>
+    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span><span>Neko · Apache-2.0 开源本地 AI 工作台</span><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url><strong class="mono" data-neko-version>v1.8.2</strong></a></div>
     <div class="footer-links"><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署与运维</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">插件开发文档</a><a href="plugins/">喵喵当铺</a><a href="https://github.com/Browallia/neko-agent/releases">Releases</a><a href="https://github.com/Browallia/neko-agent">GitHub</a></div>
   </div></footer>
 </template>
-  <script type="application/json" id="site-info">{"zh":{"title":"Neko · 跑在自己电脑上的多模型 AI 助手与工作台","copied":"已复制","copyFailed":"复制失败，请选中文本手动复制。","attr":"zh-CN","description":"你可以一边和 Neko 聊天，一边让不同模型在后台并行处理任务。你的工作习惯、整理好的笔记与历史记录，全部安静地保存在本机。","socialImage":"https://browallia.github.io/assets/hero-showcase.jpg","ui":{"views":"实机界面","play":"播放 10 秒演示","help":["需 Python ≥ 3.11、Node.js ≥ 22.12（含 npm）和 Git。启动后访问 http://127.0.0.1:8000。","复制以下文字到 Codex、Claude Code 或 Cursor。"],"prompt":"请在当前环境部署 Neko（https://github.com/Browallia/neko-agent）。先阅读 README 的 Quick Start 和部署文档，检查 Python、Node.js、npm、Git；缺少依赖先告知我。在仓库根目录创建 .venv、安装 requirements.txt；仅在没有 .env 时复制 .env.example。通过 ./start.sh 启动并检查 /api/health。保留现有配置，不输出密钥，也不要自动开放公网访问。最后报告本地访问地址与可用模型。","faq":["网页和文档里的文字不会自动成为你的规则。你可以查看已保存规则的来源和修改记录，有冲突时由你决定怎么处理。","Neko 会遵循已保存的规则，参考最近的对话，也会在需要时查找相关的旧笔记、偏好和待办。","在运行 Neko 的电脑上可以直接打开。从手机或其他电脑访问时需要验证，可用一次性二维码配对。请妥善保管访问密钥。","外观主题只改配色、字体等界面设置。其他插件可能和 Neko 一样访问这台电脑上的资源。请先查看权限，只安装并启用你信任的插件。"]}},"en":{"title":"Neko · Self-hosted AI assistant and workspace","copied":"Copied","copyFailed":"Could not copy; select the text to copy manually.","attr":"en","description":"Chat with Neko in one responsive thread while different models handle background tasks in parallel. Your habits, notes, and history stay quietly on your computer.","socialImage":"https://browallia.github.io/assets/hero-showcase-en.jpg","ui":{"views":"Product views","play":"Play 10-second demo","help":["Requires Python ≥ 3.11, Node.js ≥ 22.12 (with npm), and Git. Open http://127.0.0.1:8000 after startup.","Paste this prompt into Codex, Claude Code, or Cursor."],"prompt":"Set up Neko (https://github.com/Browallia/neko-agent) in this environment. Read Quick Start and the ops guide first. Check Python, Node.js, npm, and Git; tell me if a prerequisite is missing. Create .venv in the repo and install requirements.txt; copy .env.example only if .env is absent. Start via ./start.sh and check /api/health. Preserve existing configuration, do not print secrets, and do not expose the instance to the public internet. Report the local URL and available models.","faq":["Text from pages or documents can’t automatically become a rule. You can see where saved rules came from and how they changed. If rules conflict, you decide what to do.","Neko follows your saved rules and refers to recent conversations. It also looks up older notes, preferences, and to-dos when they’re relevant.","You can open Neko directly on the computer running it. Other devices need to verify access. Pair your phone with a one-time code and keep your access key private.","Themes change how Neko looks, including colors and fonts. Other plugins may be able to access the same resources on this computer as Neko. Review the permissions and only install plugins you trust."]}}}</script>
+  <script type="application/json" id="site-meta">{"version":"v1.8.2","releaseDate":"2026-12-29","releaseUrl":"https://github.com/Browallia/neko-agent/releases/tag/v1.8.2","stars":5,"pluginsCount":7}</script>
+  <script type="application/json" id="site-info">{"zh":{"title":"Neko · 跑在自己电脑上的多模型 AI 助手与工作台","copied":"已复制","copyFailed":"复制失败，请选中文本手动复制。","attr":"zh-CN","description":"你可以一边和 Neko 聊天，一边让不同模型在后台并行处理任务。你的工作习惯、整理好的笔记与历史记录，全部安静地保存在本机。","socialImage":"https://browallia.github.io/assets/og-home-zh.jpg","url":"https://browallia.github.io/zh.html","ui":{"views":"实机界面","play":"播放 10 秒演示","pause":"暂停演示","demo":"10 秒演示","still":"实机画面","unavailable":"请重试播放演示。","workbench":"Neko 工作台","phone":"手机随行 · 实机画面","released":"{date} 发布","latest":"最新","stars":"GitHub 星标","plugins":"{count} 款官方扩展","running":"✓ Neko {version} 已在本机启动","phonePair":"用一次性二维码配对手机。","phonePrivacy":"在手机查看进度，对话和笔记仍保存在电脑上。","scenes":["Neko 对话与后台任务","Neko 任务看板","Neko 笔记和图谱"],"captions":["边聊天边看任务进度，也能展开查看 Neko 参考过的偏好。","打开任务报告，看看现在做到哪一步，或告诉 Neko 接下来怎么改。","点开相关笔记，查看摘要、正文和原始对话。"],"help":["需 Python ≥ 3.11、Node.js ≥ 22.12（含 npm）和 Git。启动后访问 http://127.0.0.1:8000。","复制以下文字到 Codex、Claude Code 或 Cursor。"],"prompt":"请按 Neko 官网的部署指南在这台电脑上安装并启动 Neko（https://github.com/Browallia/neko-agent）。如果缺少依赖，请先告诉我。保留现有设置和数据，不显示任何密钥，也不要开放公网访问。完成后告诉我怎么打开 Neko，以及可以使用哪些模型。","faq":["网页和文档里的文字不会自动成为你的规则。你可以查看已保存规则的来源和修改记录，有冲突时由你决定怎么处理。","Neko 会遵循已保存的规则，参考最近的对话，也会在需要时查找相关的旧笔记、偏好和待办。","在运行 Neko 的电脑上可以直接打开。从手机或其他电脑访问时需要验证，可用一次性二维码配对。请妥善保管访问密钥。","外观主题只改配色、字体等界面设置。其他插件可能和 Neko 一样访问这台电脑上的资源。请先查看权限，只安装并启用你信任的插件。"]}},"en":{"title":"Neko · Self-hosted AI assistant and workspace","copied":"Copied","copyFailed":"Could not copy; select the text to copy manually.","attr":"en","description":"Keep chatting while different AI models work in the background. Your notes, preferences and conversations stay on your computer.","socialImage":"https://browallia.github.io/assets/og-home-en.jpg","url":"https://browallia.github.io/","ui":{"views":"Product views","play":"Play 10-second demo","pause":"Pause demo","demo":"10-second demo","still":"Screenshot","unavailable":"Try playing the demo again.","workbench":"Neko workspace","phone":"Neko on your phone","released":"Released {date}","latest":"Latest","stars":"GitHub stars","plugins":"{count} official add-ons","running":"✓ Neko {version} is running on this computer","phonePair":"Pair your phone with a one-time QR code.","phonePrivacy":"Check progress on your phone while chats and notes stay on your computer.","scenes":["Neko chat and background tasks","Neko task board","Neko notes and graph"],"captions":["Follow tasks while you chat, and see which preferences Neko used.","Open a report, check what’s running, or give Neko new instructions.","Open a related note and follow it back to the original conversation."],"help":["Requires Python ≥ 3.11, Node.js ≥ 22.12 (with npm), and Git. Open http://127.0.0.1:8000 after startup.","Paste this prompt into Codex, Claude Code, or Cursor."],"prompt":"Follow the Neko setup guide to install and start Neko on this computer (https://github.com/Browallia/neko-agent). Tell me if anything is missing. Keep any existing settings and data private, never show access keys, and keep access local. When it’s ready, tell me how to open Neko and which models I can use.","faq":["Text from pages or documents can’t automatically become a rule. You can see where saved rules came from and how they changed. If rules conflict, you decide what to do.","Neko follows your saved rules and refers to recent conversations. It also looks up older notes, preferences, and to-dos when they’re relevant.","You can open Neko directly on the computer running it. Other devices need to verify access. Pair your phone with a one-time code and keep your access key private.","Themes change how Neko looks, including colors and fonts. Other plugins may be able to access the same resources on this computer as Neko. Review the permissions and only install plugins you trust."]}}}</script>
 
   <div id="announce" class="visually-hidden" role="status"></div>
 </body>

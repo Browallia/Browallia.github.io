@@ -2,6 +2,7 @@ import '../js/icons.js';
 import '../js/catalog-view.js';
 import { COPY } from './copy.mjs';
 import { header, footer, languageSwitch, PLUGINS } from './layout.mjs';
+import { pluginsCount } from './site-meta.mjs';
 import { SHOP_UI } from './shop-ui.mjs';
 
 const icon = globalThis.NekoIcons;
@@ -23,6 +24,7 @@ export function shop(lang, plugins) {
             <a class="submit-link" href="${PLUGINS}/blob/main/docs/DEVELOPMENT.md">${s.submitLink}</a>
           </div>
         </div>
+        <p class="catalog-total">${lang === 'zh' ? `${pluginsCount} 款官方扩展` : `${pluginsCount} official add-ons`}</p>
         <div class="catalog-controls">
           <div class="filter-row" role="group" aria-label="${ui.filterLabel}">
             ${s.filters.map((f, i) => `<button type="button" data-category="${i}" class="ftab ${i === 0 ? 'active' : ''}" aria-pressed="${i === 0}">${f}</button>`).join('')}

@@ -1,5 +1,6 @@
 import '../js/icons.js';
 import { COPY } from './copy.mjs';
+import { pluginsCount, releaseLink, version } from './site-meta.mjs';
 
 const SVG = globalThis.NekoIcons;
 export const AGENT = 'https://github.com/Browallia/neko-agent';
@@ -34,7 +35,7 @@ export function header(lang, shop = false) {
       </div>
       <div class="nav-right">
         ${languageSwitch(lang)}
-        <a class="ghost-pill ${shop ? 'active' : ''}" href="${bazaar}" ${shop ? 'aria-current="page"' : ''}>${SVG.bazaarGrid}<span>${nav.shop}</span></a>
+        <a class="ghost-pill ${shop ? 'active' : ''}" href="${bazaar}" ${shop ? 'aria-current="page"' : ''}>${SVG.bazaarGrid}<span>${nav.shop}</span><span class="count-chip">${pluginsCount}</span></a>
         <a class="btn btn-primary btn-sm topbar-cta" href="${home}#quick-start">${nav.cta}</a>
         ${shop ? `<a class="btn btn-primary btn-sm mobile-shop-link" href="${bazaar}" aria-current="page">${nav.shop}</a>` : ''}
       </div>
@@ -46,7 +47,7 @@ export function footer(lang, shop = false) {
   const c = COPY[lang];
   const links = [OPS, `${AGENT}/blob/main/docs/plugin-sdk.md`, shop ? './' : 'plugins/', `${AGENT}/releases`, AGENT];
   return `<footer class="footer"><div class="wrap footer-inner">
-    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true">${SVG.nekoMarkSm}</span><span>${c.footer.left}</span></div>
+    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true">${SVG.nekoMarkSm}</span><span>${c.footer.left}</span><a ${releaseLink}>${version}</a></div>
     <div class="footer-links">${c.footer.links.map((label, i) => `<a href="${links[i]}">${label}</a>`).join('')}</div>
   </div></footer>`;
 }

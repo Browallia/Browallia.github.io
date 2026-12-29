@@ -1,23 +1,22 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEMOS, demoAssets } from '../src/demos.mjs';
 
 const require = createRequire(import.meta.url);
-const { chromium, webkit } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const origin = process.env.SITE_URL || 'http://127.0.0.1:8703';
-const shots = process.env.DEMO_SCREENSHOTS;
-if (shots) await mkdir(shots, { recursive: true });
 
+let mediaBytes = 0;
 for (const lang of ['en', 'zh']) {
   for (const demo of DEMOS) {
     for (const { src } of demoAssets(demo, lang).sources) {
       const file = fileURLToPath(new URL('../' + src, import.meta.url));
       const { size } = await stat(file);
-      assert.ok(size >= 500_000 && size <= 1_800_000, `${src}: ${size} bytes`);
+      mediaBytes += size;
+      assert.ok(size > 0 && size <= 950_000, `${src}: ${size} bytes`);
       const probe = spawnSync(process.env.FFMPEG || 'ffmpeg',
         ['-hide_banner', '-i', file, '-t', '0', '-f', 'null', '-'], { encoding: 'utf8' });
       assert.equal(probe.status, 0, probe.error?.message ?? probe.stderr);
@@ -43,6 +42,14 @@ for (const lang of ['en', 'zh']) {
   }
 }
 
+for (const lang of ['en', 'zh']) {
+  for (const name of [
+    ...DEMOS.map(scene => `shot-${scene}-${lang}.webp`), `shot-mobile-${lang}.webp`,
+    `og-home-${lang}.jpg`, `og-plugins-${lang}.jpg`,
+  ]) mediaBytes += (await stat(new URL(`../assets/${name}`, import.meta.url))).size;
+}
+assert.ok(mediaBytes <= 6_500_000, `Media budget exceeded: ${mediaBytes} bytes`);
+
 async function advancing(page, video) {
   const videoElement = await video.elementHandle();
   await page.waitForFunction(el => el.readyState >= 2 && !el.paused && el.currentTime > 0.17, videoElement);
@@ -54,176 +61,111 @@ async function advancing(page, video) {
   assert.deepEqual([width, height, muted, defaultMuted, loop, playsInline], [1280, 720, true, true, true, true]);
 }
 
-async function videoFrame(video) {
-  const { width, height, frameWidth, frameHeight, fit } = await video.evaluate(el => {
-    const video = el.getBoundingClientRect();
-    const frame = el.parentElement.getBoundingClientRect();
-    return { width: video.width, height: video.height, frameWidth: frame.width,
-      frameHeight: frame.height, fit: getComputedStyle(el).objectFit };
-  });
-  assert.ok(width > 0 && height > 0);
-  assert.ok(Math.abs(width - height * 16 / 9) < 1, `Expected a 16:9 video, got ${width}×${height}`);
-  assert.deepEqual([width, height, fit], [frameWidth, frameHeight, 'contain']);
-  return { width, height };
-}
+const widths = [1440, 390];
+const errors = [];
+const expectedMedia = /\/assets\/demo-.*\.(?:mp4|webm)$/;
+const browser = await chromium.launch();
 
-async function paused(page, video) {
-  const el = await video.elementHandle();
-  await page.waitForFunction(video => video.paused, el);
-  const time = await video.evaluate(el => el.currentTime);
-  await page.waitForTimeout(200);
-  assert.equal(await video.evaluate(el => el.currentTime), time);
-}
-
-async function frame(page, video, time, name) {
-  if (!shots) return;
-  const el = await video.elementHandle();
-  await page.waitForFunction(({ el, time }) => el.currentTime >= time, { el, time });
-  await video.screenshot({ path: join(shots, name + '.png') });
-}
-
-const viewports = [[chromium, 1440, false], [chromium, 390, true]];
-if (process.env.TEST_WEBKIT) viewports.push([webkit, 390, true]);
-
-for (const [engine, width, mobile] of viewports) {
-  const browser = await engine.launch();
-  const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: mobile, hasTouch: mobile });
-  const page = await context.newPage();
-  page.setDefaultTimeout(15000);
-  const errors = [];
-  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
-  page.on('pageerror', error => errors.push(error.message));
-  page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
-  const stage = page.locator('[data-stage-video]');
-  const stageControl = page.locator('.stage-ctrl');
-  const tab = index => page.locator(`[data-view="${index}"]`);
-  const language = lang => page.locator(`.topbar [data-lang="${lang}"]`);
-  const wiki = page.locator('.mini-win video');
-  const board = page.locator('.bento-media video');
-
-  try {
-    if (engine === chromium) {
-      // Load each alternate encoding in the browser as well as the homepage's preferred source.
-      await page.goto(origin + '/?lang=en');
-      for (const lang of ['en', 'zh']) {
-        for (const demo of DEMOS) {
-          const { src } = demoAssets(demo, lang).sources.find(source => source.type === 'video/mp4');
-          const alternate = await page.evaluate(async url => {
-            const video = document.createElement('video');
-            video.muted = true;
-            video.playsInline = true;
-            video.src = url;
-            await video.play();
-            await new Promise(resolve => video.addEventListener('timeupdate', resolve, { once: true }));
-            video.pause();
-            return [video.readyState, video.currentTime];
-          }, src);
-          assert.ok(alternate[0] >= 2 && alternate[1] > 0, src);
-        }
-      }
-    }
-    await page.goto(origin + '/?lang=en');
-    await advancing(page, stage);
-    assert.ok((await videoFrame(stage)).height <= 520);
-    for (const lang of ['en', 'zh']) {
-      await language(lang).click();
-      if (lang === 'zh') assert.equal(await tab(2).getAttribute('aria-pressed'), 'true');
-      for (const [index, demo] of DEMOS.entries()) {
-        await tab(index).click();
-        const assets = demoAssets(demo, lang);
-        assert.equal(await stage.getAttribute('poster'), assets.poster);
-        await advancing(page, stage);
-        const current = await stage.evaluate(el => el.currentSrc);
-        assert.ok(assets.sources.some(({ src }) => new URL(src, origin).href === current));
-        if (engine === chromium) assert.ok(current.endsWith('.webm'));
-        if (width === 1440 && lang === 'zh' && index === 0) await frame(page, stage, 4.25, 'desktop-chat-zh');
-        if (width === 1440 && lang === 'en' && index === 1) await frame(page, stage, 2.35, 'desktop-wiki-en');
-        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
-      }
-    }
-
-    for (const [video, index] of [[wiki, 1], [board, 2]]) {
-      await video.evaluate(el => el.scrollIntoView({ block: 'center' }));
-      await advancing(page, video);
-      assert.equal(await video.getAttribute('poster'), demoAssets(DEMOS[index], 'zh').poster);
-      assert.match(await video.evaluate(el => el.currentSrc), /-zh\.(webm|mp4)$/);
-    }
-    await stage.evaluate(el => el.scrollIntoView({ block: 'center' }));
-    await advancing(page, stage);
-    await stageControl.click();
-    await paused(page, stage);
-    await language('en').click();
-    assert.equal(await tab(2).getAttribute('aria-pressed'), 'true');
-    await paused(page, stage);
-    await stageControl.click();
-    await advancing(page, stage);
-    await stage.evaluate(el => { el.currentTime = 9.8; });
-    await page.waitForFunction(() => {
-      const el = document.querySelector('[data-stage-video]');
-      return el.currentTime < 0.55 && !el.paused;
-    });
-    await wiki.scrollIntoViewIfNeeded();
-    await advancing(page, wiki);
-    await board.evaluate(el => el.scrollIntoView({ block: 'center' }));
-    await advancing(page, board);
-    if (engine === chromium && mobile) await frame(page, board, 8.85, 'mobile-board-en');
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await paused(page, wiki);
-    await paused(page, board);
-
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.reload();
-    for (const [video, control] of [[stage, stageControl], [wiki, page.locator('.mini-win [data-demo-toggle]')], [board, page.locator('.bento-media [data-demo-toggle]')]]) {
-      await video.evaluate(el => el.scrollIntoView({ block: 'center' }));
-      await paused(page, video);
-      assert.equal(await video.locator('source').count(), 0);
-      assert.notEqual(await video.getAttribute('poster'), null);
-      assert.equal(await video.getAttribute('webkit-playsinline'), '');
-      const posterFrame = await videoFrame(video);
-      await control.click();
-      await advancing(page, video);
-      assert.deepEqual(await videoFrame(video), posterFrame);
-    }
-    assert.deepEqual(errors, []);
-    console.log(`${engine.name()} ${width}px: all demos, controls, locales, reduced motion and viewport playback passed`);
-  } finally {
-    await browser.close();
-  }
-}
-
-const fallbackBrowser = await chromium.launch();
 try {
-  const page = await fallbackBrowser.newPage();
-  await page.route('**/assets/demo-*.webm', route => route.fulfill({ contentType: 'video/webm', body: 'Invalid WebM' }));
-  await page.goto(origin + '/?lang=en');
-  const stage = page.locator('[data-stage-video]');
-  await advancing(page, stage);
-  assert.match(await stage.evaluate(el => el.currentSrc), /demo-main-chat-en\.mp4$/);
-  console.log('Chromium: MP4 fallback advances when WebM cannot be decoded');
+  for (const width of widths) {
+    const mobile = width === 390;
+    const context = await browser.newContext({
+      viewport: { width, height: 844 }, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce',
+    });
+    await context.route('https://api.github.com/**', route => route.fulfill({ json: {} }));
+    await context.route('https://raw.githubusercontent.com/**', route => route.fulfill({ json: {} }));
+    const page = await context.newPage();
+    const requests = [];
+    page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => {
+      if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+    });
+    page.on('request', request => { if (expectedMedia.test(request.url())) requests.push(request.url()); });
 
-  const blocked = await fallbackBrowser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await blocked.addInitScript(() => {
-    const play = HTMLMediaElement.prototype.play;
-    let refuseAutoplay = true;
-    HTMLMediaElement.prototype.play = function () {
-      if (refuseAutoplay) {
-        refuseAutoplay = false;
-        document.documentElement.dataset.autoplayBlocked = 'true';
-        return Promise.reject(new DOMException('Autoplay blocked for test', 'NotAllowedError'));
+    await page.goto(origin + '/?lang=en');
+    for (const lang of ['en', 'zh']) {
+      await page.locator(`.topbar [data-lang="${lang}"]`).click();
+      assert.equal(await page.locator('video').count(), 0);
+      const phone = page.locator('.mobile-product img');
+      assert.equal(await phone.isVisible(), mobile);
+      if (mobile) {
+        await phone.scrollIntoViewIfNeeded();
+        assert.equal(await phone.getAttribute('src'), `assets/shot-mobile-${lang}.webp`);
+        assert.ok((await phone.evaluate(img => img.decode().then(() => img.naturalWidth))) === 780);
       }
-      return play.call(this);
-    };
+      for (const [index, scene] of DEMOS.entries()) {
+        const assets = demoAssets(scene, lang);
+        await page.locator(`[data-view="${index}"]`).click();
+        const panel = page.locator('[data-panel]:visible');
+        const poster = panel.locator('img');
+        const video = panel.locator('video');
+        const play = panel.locator('.demo-play');
+        const before = requests.length;
+        assert.equal(await poster.getAttribute('src'), assets.poster);
+        assert.deepEqual(await poster.evaluate(img => img.decode().then(() => [img.naturalWidth, img.naturalHeight])), [1280, 720]);
+        assert.equal(await page.locator('video').count(), 0);
+        assert.equal(requests.length, before);
+        await play.click();
+        await advancing(page, video);
+        assert.ok(assets.sources.some(({ src }) => new URL(src, origin).href === requests.at(-1)));
+        assert.ok((await video.evaluate(el => el.currentSrc)).endsWith(assets.sources[0].src));
+        await play.click();
+        const element = await video.elementHandle();
+        await page.waitForFunction(el => el.paused, element);
+        await panel.locator('[data-demo-still]').click();
+        assert.equal(await page.locator('video').count(), 0);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      }
+      await page.locator('[data-view="3"]').click();
+      assert.equal(await page.locator('.mobile-product').isVisible(), false);
+      const pictured = page.locator('[data-panel="3"] img');
+      assert.equal(await pictured.getAttribute('src'), `assets/shot-mobile-${lang}.webp`);
+      await pictured.evaluate(img => img.decode());
+      await page.locator('[data-view="0"]').click();
+    }
+
+    const panel = page.locator('[data-panel]:visible');
+    const video = panel.locator('video');
+    await panel.locator('.demo-play').click();
+    await advancing(page, video);
+    const element = await video.elementHandle();
+    await page.locator('.footer').scrollIntoViewIfNeeded();
+    await page.waitForFunction(el => el.paused, element);
+    await page.locator(`.topbar [data-lang="en"]`).click();
+    assert.equal(await page.locator('video').count(), 0);
+    await panel.locator('.demo-play').click();
+    await advancing(page, video);
+    await page.locator('[data-view="1"]').click();
+    assert.equal(await page.locator('video').count(), 0);
+    await context.close();
+    console.log(`PASS ${width}px: bilingual images and videos, lazy loading, tabs, viewport pause, reduced-motion preference`);
+  }
+
+  const page = await browser.newPage();
+  await page.route('https://api.github.com/**', route => route.fulfill({ json: {} }));
+  await page.route('https://raw.githubusercontent.com/**', route => route.fulfill({ json: {} }));
+  await page.route('**/demo-main-chat-en.webm', route => route.fulfill({
+    contentType: 'video/webm', body: 'unavailable encoding',
+  }));
+  await page.goto(origin + '/?lang=en');
+  await page.locator('[data-panel="0"] .demo-play').click();
+  await advancing(page, page.locator('video'));
+  assert.match(await page.locator('video').evaluate(el => el.currentSrc), /demo-main-chat-en\.mp4$/);
+
+  const blocked = await browser.newPage();
+  await blocked.route('https://api.github.com/**', route => route.fulfill({ json: {} }));
+  await blocked.route('https://raw.githubusercontent.com/**', route => route.fulfill({ json: {} }));
+  await blocked.addInitScript(() => {
+    HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('Blocked', 'NotAllowedError'));
   });
-  await blocked.goto(origin + '/?lang=en');
-  const blockedStage = blocked.locator('[data-stage-video]');
-  await blocked.locator('html[data-autoplay-blocked]').waitFor();
-  await blocked.waitForFunction(() => !document.querySelector('[data-stage-video] source'));
-  await paused(blocked, blockedStage);
-  const posterFrame = await videoFrame(blockedStage);
-  await blocked.locator('.stage-ctrl').click();
-  await advancing(blocked, blockedStage);
-  assert.deepEqual(await videoFrame(blockedStage), posterFrame);
-  console.log('Chromium 390px: blocked autoplay preserves the poster and a tap starts playback');
+  await blocked.goto(origin + '/?lang=zh');
+  await blocked.locator('[data-panel="0"] .demo-play').click();
+  await blocked.locator('[data-panel="0"] [data-demo-message]').filter({ hasText: '请重试播放演示。' }).waitFor();
+  assert.equal(await blocked.locator('video').count(), 0);
+  assert.equal(await blocked.locator('[data-panel="0"] img').isVisible(), true);
+  assert.deepEqual(errors, []);
+  console.log('PASS: MP4 fallback, rejected playback, and zero console, page or local resource errors');
 } finally {
-  await fallbackBrowser.close();
+  await browser.close();
 }

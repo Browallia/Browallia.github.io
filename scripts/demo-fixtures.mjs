@@ -6,11 +6,11 @@ const copy = {
     history: 'For launch briefs, please keep the draft to one page.',
     prior: 'Saved your launch brief preference.',
     memory: '**Launch briefs** · Keep the draft to one page.', extra: 'Put action items first.',
-    reply: 'I’ve started the launch brief and dispatched a read-only review. The template includes an appendix, so I need your call on the length.',
-    conflict: 'Length preference conflict', question: 'How should I handle the appendix?',
+    reply: 'I’ve started the launch brief and asked another assistant to check it. The template includes an appendix, so I need your call on the length.',
+    conflict: 'Length preference conflict', question: 'Include the appendix?',
     keep: 'Keep the brief to one page', alternate: 'Include a separate appendix',
     confirmed: 'One page confirmed',
-    titles: ['Launch brief', 'Design notes', 'Review checklist', 'Visual language', 'Accessibility', 'Release notes', 'Content map', 'Prototype'],
+    titles: ['Launch brief', 'Design notes', 'Review checklist', 'Visual language', 'Accessibility', 'Release notes', 'Content map', 'Prototype', 'Weekly notes', 'Project brief', 'Writing style', 'Interview notes', 'Launch checklist', 'Meeting recap', 'Feedback', 'Next steps'],
     summary: 'The release brief ties together the prototype, design notes and accessibility review.',
     note: '## Scope\n\nSummarize the prototype and link to the [[lantern/design-notes|design notes]].\n\n## Release criteria\n\n- Review labels, focus order and contrast.\n- Verify the preview at narrow and wide widths.\n\n## Handoff\n\nThe reviewer records findings in the release checklist.\n\n## Sign-off\n\nPublish the brief after the review and link the final preview in the release notes.',
     source: 'Launch planning conversation', relation: 'References', timeline: 'Recorded prototype review criteria.',
@@ -25,11 +25,11 @@ const copy = {
     history: '以后写发布简报，请把初稿控制在一页。',
     prior: '已记下你的简报偏好。',
     memory: '**发布简报** · 初稿控制在一页。', extra: '把行动项放在最前面。',
-    reply: '已开始整理发布简报，并派发只读评审。模板带有附录，需要你确认篇幅。',
+    reply: '已开始整理发布简报，并请另一位助手帮忙看看。模板带有附录，需要你确认篇幅。',
     conflict: '篇幅偏好冲突', question: '这次要如何处理附录？',
     keep: '保持一页简报', alternate: '另附一份附录',
     confirmed: '已确认使用一页简报',
-    titles: ['发布简报', '设计笔记', '评审清单', '视觉语言', '无障碍', '发布说明', '内容地图', '交互原型'],
+    titles: ['发布简报', '设计笔记', '评审清单', '视觉语言', '无障碍', '发布说明', '内容地图', '交互原型', '每周笔记', '项目简报', '写作习惯', '访谈笔记', '发布清单', '会议回顾', '反馈', '下一步'],
     summary: '这份发布简报串联交互原型、设计笔记和无障碍评审。',
     note: '## 发布范围\n\n概述交互原型，并链接到 [[lantern/design-notes|设计笔记]]。\n\n## 发布标准\n\n- 核对标签、焦点顺序和对比度。\n- 在窄屏和宽屏检查预览。\n\n## 交接约定\n\n由评审者把发现写入发布清单。\n\n## 发布确认\n\n评审通过后发布简报，并在发布说明中链接最终预览。',
     source: '发布策划会话', relation: '参考', timeline: '已记录原型评审标准。',
@@ -41,7 +41,7 @@ const copy = {
   },
 };
 
-export function demoFixture(lang, scene) {
+export function demoFixture(lang, scene, { poster = false, decisionCard = false } = {}) {
   const t = copy[lang];
   const settings = { ui_locale: lang === 'zh' ? 'zh-CN' : 'en', reply_language: lang === 'zh' ? 'zh-CN' : 'en', main_provider: 'claude' };
   const stats = { model: 'claude-sonnet-4.6', models: { claude: 'claude-sonnet-4.6', codex: 'gpt-5.4', agy: 'gemini-3.1-pro' }, settings, usage: {} };
@@ -58,7 +58,7 @@ export function demoFixture(lang, scene) {
       depends_on_json: '[11]', dependency_mode: 'pipeline', progress: t.progress, step_count: 2 },
     { id: 13, status: 'queued', title: t.review, delivery_mode: 'callback', target_provider: 'agy', target_model: stats.models.agy,
       depends_on_json: '[12]', dependency_mode: 'pipeline' },
-  ].map(task => ({ message_id: scene === 'main-chat' ? 2 : 1, attempt: 1, tokens: 0, created_at: day,
+  ].map(task => ({ message_id: scene === 'main-chat' && !poster ? 2 : 1, attempt: 1, tokens: 0, pipeline_key: 'lantern-launch', created_at: day,
     started_at: task.status === 'queued' ? null : new Date(Date.now() - 90_000).toISOString(), ...task }));
   const steps = [t.read, t.build].map((title, i) => ({ attempt: 1, seq: i + 1, created_at: day, status: null,
     kind: i ? 'command' : 'file_read', step_status: 'done', title, output_preview: i ? t.output : 'design-notes.md', duration_ms: i ? 860 : 120 }));
@@ -67,7 +67,7 @@ export function demoFixture(lang, scene) {
     { text: t.extra, line_no: 2, source_type: 'user_edit' },
   ];
   const space = { slug: 'lantern', name: t.space, page_count: t.titles.length };
-  const edges = [[1, 2], [1, 3], [1, 6], [1, 8], [2, 4], [2, 8], [2, 7], [3, 5], [5, 8], [6, 7], [4, 7]]
+  const edges = [[1, 2], [1, 3], [1, 6], [1, 8], [2, 4], [2, 8], [2, 7], [3, 5], [5, 8], [6, 7], [4, 7], [3, 9], [2, 10], [1, 11], [8, 12], [4, 13], [6, 14], [2, 15], [1, 16], [12, 15], [14, 16], [7, 9]]
     .map(([source, target]) => ({ source, target, kind: 'wikilink', relation: 'references', relation_label: t.relation }));
   const pages = t.titles.map((title, i) => ({
     id: i + 1, title, slug: i === 1 ? 'design-notes' : `lantern-${i + 1}`, space_slug: space.slug, space_name: space.name,
@@ -79,8 +79,10 @@ export function demoFixture(lang, scene) {
   }));
   const followups = [];
   const requests = [];
-  let liveTasks = scene === 'subtask-board' ? tasks : [];
-  if (scene === 'subtask-board') messages = [turn(1, t.prompt, t.reply, { subtasks: tasks })];
+  let liveTasks = poster || scene === 'pipeline-board' ? tasks : [];
+  if (poster || scene === 'pipeline-board') messages = [turn(1, t.prompt, t.reply, { subtasks: tasks, decision: decisionCard ? decision : undefined,
+    memory_refs: memoryEntries.map(({ text, source_message_id }) => ({ kind: 'behavior', text, source_message_id })),
+    })];
 
   function handle(path, method, body) {
     if (path === '/api/chat/send' && method === 'POST') {
@@ -90,7 +92,7 @@ export function demoFixture(lang, scene) {
         messages = [history, resolved];
         return { turn: { ...resolved, resolved_decision_turn: resolved } };
       }
-      liveTasks = [tasks[2]];
+      liveTasks = tasks;
       const next = turn(2, body.text, t.reply, { subtasks: liveTasks,
         memory_refs: memoryEntries.map(({ text, source_message_id }) => ({ kind: 'behavior', text, source_message_id })) });
       messages = [history, next];

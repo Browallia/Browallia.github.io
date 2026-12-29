@@ -11,6 +11,7 @@ const screenshots = process.env.SCREENSHOTS_DIR;
 const snapshot = JSON.parse(readFileSync(new URL('../data/catalog-snapshot.json', import.meta.url)));
 const upstream = process.env.UPSTREAM_CATALOG ? JSON.parse(readFileSync(process.env.UPSTREAM_CATALOG)) :
   { catalog_version: snapshot.catalog_version, default_locale: snapshot.default_locale, plugins: snapshot.plugins };
+const cacheKey = 'neko.site.live-meta.v1';
 const catalog = 'https://raw.githubusercontent.com/Browallia/neko-plugins/main/catalog.json';
 const registry = 'https://raw.githubusercontent.com/Browallia/neko-plugins/main/registry.json';
 const docs = {
@@ -18,8 +19,8 @@ const docs = {
   en: 'https://github.com/Browallia/neko-agent/blob/main/README.md',
 };
 const shopSub = {
-  zh: 'Neko 官方插件与主题市场。收录经过验证的社区与官方扩展，支持一键导入至本地实例确认安装。',
-  en: 'The official plugin and theme directory for Neko. Discover verified extensions and import them into your local instance with confirmation.',
+  zh: 'Neko 官方插件与主题市场。在这里找到适合你的扩展，再到自己电脑上的 Neko 确认安装。',
+  en: 'The official plugin and theme directory for Neko. Find an add-on you like and confirm the installation in Neko on your computer.',
 };
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROME ? { executablePath: process.env.PLAYWRIGHT_CHROME } : {});
 const errors = [];
@@ -30,6 +31,7 @@ async function context(width, locale = 'en-US') {
   const mobile = width < 500;
   const ctx = await browser.newContext({ viewport: { width, height: mobile ? 844 : 900 },
     locale, isMobile: mobile, hasTouch: mobile, permissions: ['clipboard-read', 'clipboard-write'], reducedMotion: 'reduce' });
+  await ctx.route('https://api.github.com/**', route => route.fulfill({ status: 200, json: {} }));
   ctx.on('page', (p) => {
     p.on('pageerror', (err) => errors.push(err.message));
     p.on('response', (res) => { if (res.status() >= 400 && res.url().startsWith(origin)) errors.push(`${res.status()} ${res.url()}`); });
@@ -85,7 +87,7 @@ try {
       assert.equal(await p.locator('[data-panel="0"]').isVisible(), true);
       assert.equal(await p.locator('[data-panel="1"]').isVisible(), false);
       const image = new URL(await p.locator('meta[property="og:image"]').getAttribute('content'));
-      assert.equal(image.pathname, lang === 'zh' ? '/assets/hero-showcase.jpg' : '/assets/hero-showcase-en.jpg');
+      assert.equal(image.pathname, `/assets/og-home-${lang}.jpg`);
       const social = await ctx.request.get(`${origin}${image.pathname}`);
       assert.equal(social.headers()['content-type'], 'image/jpeg');
       assert.equal((await social.body()).subarray(0, 3).toString('hex'), 'ffd8ff');
@@ -119,7 +121,7 @@ try {
     assert.equal(await p.evaluate(() => globalThis.catalogFetchFailed), true);
     const search = p.locator('[data-search]');
     const inspector = isMobile ? '[data-dialog=sheet]' : '.inspector';
-    assert.equal(await p.locator('.pcard').count(), 6);
+    assert.equal(await p.locator('.pcard').count(), snapshot.plugins.length);
     assert.equal(await p.locator('.topbar nav a').nth(2).getAttribute('href'), docs.zh);
     assert.equal(await p.locator('.shop-header-top p').textContent(), shopSub.zh);
     assert.equal(await p.locator('.pcard-meta').filter({ hasText: '↓' }).count(), 0);
@@ -135,14 +137,14 @@ try {
     await search.fill('webdav');
     assert.equal(await p.locator('.pcard').count(), 1);
     await search.fill('contributors');
-    assert.equal(await p.locator('.pcard').count(), 6);
+    assert.equal(await p.locator('.pcard').count(), snapshot.plugins.length);
     await p.locator('[data-category="4"]').click();
-    assert.equal(await p.locator('.pcard').count(), 2);
+    assert.equal(await p.locator('.pcard').count(), snapshot.plugins.filter(plugin => plugin.category === 'models-dev').length);
     await search.fill('briefing');
     assert.equal(await p.locator('.pcard').count(), 1);
     const devId = 'neko-plugin-dev-projects';
     await p.locator(`[data-install-plugin="${devId}"]`).click();
-    assert.match(await p.locator(`${inspector} .ins-head h2`).textContent(), /Dev Projects/);
+    assert.match(await p.locator(`${inspector} .ins-head h2`).textContent(), /Dev(?:elopment)? Projects/);
     await language(p, 'zh', isMobile ? '[data-dialog=sheet]' : '.topbar');
     assert.equal(await search.inputValue(), 'briefing');
     assert.equal(await p.locator('[data-category="4"]').getAttribute('aria-pressed'), 'true');
@@ -232,6 +234,7 @@ try {
     assert.equal(await p.locator(`${inspector} .package-info a`).first().isVisible(), false);
 
     remote = changed;
+    await p.evaluate(key => localStorage.removeItem(key), cacheKey);
     let respond;
     releaseRequest = new Promise((resolve) => { respond = resolve; });
     await p.reload();
@@ -315,7 +318,7 @@ try {
   await local.locator('[data-view="1"]').click();
   assert.equal(await local.locator('[data-panel="1"]').isVisible(), true);
   await local.locator('.hero-actions a').last().click();
-  assert.equal(await local.locator('.pcard').count(), 6);
+  assert.equal(await local.locator('.pcard').count(), snapshot.plugins.length);
   assert.equal(await local.locator('html').getAttribute('lang'), 'zh-CN');
   await smoke.close();
   assert.deepEqual(errors, []);

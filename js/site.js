@@ -15,16 +15,19 @@
   const explicit = new URL(location.href).searchParams.get('lang');
   const saved = storage.get(preference);
   const browser = (navigator.languages?.[0] || navigator.language || '').toLowerCase();
-  const initial = valid(explicit) ? explicit : valid(saved) ? saved : browser.startsWith('zh') ? 'zh' : 'en';
-  if (valid(explicit)) storage.set(preference, explicit);
-  let lang = 'en';
-  const en = document.createElement('template');
+  const chinesePage = location.pathname.split('/').pop() === 'zh.html';
+  const initial = valid(explicit) ? explicit : chinesePage ? 'zh' :
+    valid(saved) ? saved : browser.startsWith('zh') ? 'zh' : 'en';
+  if (valid(explicit) || chinesePage) storage.set(preference, initial);
+  let lang = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
+  const templates = { [lang === 'en' ? 'zh' : 'en']: document.querySelector('template[id^="site-"]') };
   // Store the initial markup before page scripts attach state or populate dialogs.
-  en.innerHTML = root.innerHTML;
+  templates[lang] = document.createElement('template');
+  templates[lang].innerHTML = root.innerHTML;
 
   function setLanguage(next) {
     if (next !== lang) {
-      root.replaceChildren((next === 'en' ? en : document.querySelector('#site-zh')).content.cloneNode(true));
+      root.replaceChildren(templates[next].content.cloneNode(true));
       lang = next;
     }
     const copy = info[lang];
@@ -32,9 +35,10 @@
     document.title = copy.title;
     document.querySelector('meta[name="description"]').content = copy.description;
     for (const [prop, value] of Object.entries({ title: copy.title, description: copy.description,
-      image: copy.socialImage, locale: lang === 'zh' ? 'zh_CN' : 'en_US', 'locale:alternate': lang === 'zh' ? 'en_US' : 'zh_CN' })) {
+      image: copy.socialImage, url: copy.url, locale: lang === 'zh' ? 'zh_CN' : 'en_US', 'locale:alternate': lang === 'zh' ? 'en_US' : 'zh_CN' })) {
       document.querySelector(`meta[property="og:${prop}"]`).content = value;
     }
+    document.querySelector('link[rel=canonical]').href = copy.url;
     // Plain file previews need explicit filenames rather than directory indexes.
     if (location.protocol === 'file:') {
       root.querySelectorAll('a[href]').forEach((a) => {
@@ -52,6 +56,10 @@
     const next = button.dataset.lang;
     storage.set(preference, next);
     const url = new URL(location.href);
+    if (location.protocol !== 'file:') {
+      const directory = new URL('./', url);
+      url.pathname = next === 'zh' ? new URL('zh.html', directory).pathname : directory.pathname;
+    }
     url.searchParams.set('lang', next);
     try { history.replaceState(history.state, '', url); } catch { /* file protocol restrictions */ }
     if (next === lang) return;

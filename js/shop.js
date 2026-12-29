@@ -198,16 +198,12 @@
   });
   renderInspector();
 
-  // The full bundled snapshot is in the initial HTML. This is optional enrichment only.
-  async function refreshCatalog() {
-    try {
-      const response = await fetch('https://raw.githubusercontent.com/Browallia/neko-plugins/main/catalog.json', {
-        signal: AbortSignal.timeout(3500), credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
-      });
-      if (!response.ok) return;
-      const next = view.reconcile(await response.json(), snapshot);
-      if (next) { plugins = next; refreshResults(); }
-    } catch { /* timeout, offline, CORS or invalid JSON: keep the bundled data */ }
-  }
-  refreshCatalog();
+  // The card list and official count share the same catalog response.
+  void NekoLiveMeta.catalog.then(body => {
+    const next = body && view.reconcile(body, snapshot);
+    if (next) {
+      plugins = next;
+      refreshResults();
+    }
+  });
 })();
