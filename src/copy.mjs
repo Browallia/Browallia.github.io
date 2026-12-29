@@ -17,7 +17,7 @@ export const COPY = {
       cta: '安装 Neko',
     },
     hero: {
-      ver: 'v1.8.1',
+      ver: 'v1.8.2',
       badgeOpen: 'Apache-2.0 开源',
       badgeLocal: '纯本机运行',
       h1: '跑在自己电脑上的<br/>多模型 AI 工作台',
@@ -78,7 +78,7 @@ export const COPY = {
           { k: '后台已完成', v: '4', sub: '全部核对通过', cls: 'ok' },
           { k: '待你拍板', v: '1', sub: '笔记归类建议', cls: 'warn' },
         ],
-        userMsg: '整理 v1.8.1 发布说明并补齐边界测试，同时派 Claude 帮我核对一遍对外文案。',
+        userMsg: '整理 v1.8.2 发布说明并补齐边界测试，同时派 Claude 帮我核对一遍对外文案。',
         replyIntro: '已按你的工作习惯拆成两项后台任务并行推进，你可以继续在这里聊别的事：',
         replyBullets: [
           '边界测试与代码核对已交由 <strong>Codex</strong> 在独立副本中运行，不干扰你当前的工作目录。',
@@ -99,7 +99,7 @@ export const COPY = {
         conflictBtns: ['仅本次例外', '更新习惯'],
       },
       view1: {
-        title: '多步骤任务编排 · v1.8.1 发布核对',
+        title: '多步骤任务编排 · v1.8.2 发布核对',
         meta: '3 项任务 · 自动接力 · 中途可随时插话',
         stages: [
           {
@@ -142,7 +142,7 @@ export const COPY = {
         meta: '本机免密 · 远程强验证',
         termLines: [
           { txt: '$ current/start.sh', cls: 't-cmd' },
-          { txt: '✓ Neko v1.8.1 已在本机启动：http://127.0.0.1:8000', cls: 't-ok' },
+          { txt: '✓ Neko v1.8.2 已在本机启动：http://127.0.0.1:8000', cls: 't-ok' },
           { txt: '✓ 已自动复用本机已登录工具：Codex · Claude Code', cls: '' },
           { txt: '✓ 已连接本地离线模型：Ollama（隐私资料不出本机）', cls: '' },
           { txt: '✓ 一次性手机扫码配对已就绪（5 分钟内有效）', cls: 't-ok' },
@@ -317,7 +317,7 @@ export const COPY = {
       cta: 'Install Neko',
     },
     hero: {
-      ver: 'v1.8.1',
+      ver: 'v1.8.2',
       badgeOpen: 'Apache-2.0 Open Source',
       badgeLocal: '100% Local-First',
       h1: 'A multi-model AI workspace<br/>running on your machine',
@@ -378,7 +378,7 @@ export const COPY = {
           { k: 'Completed', v: '4', sub: 'All checks passed', cls: 'ok' },
           { k: 'To decide', v: '1', sub: 'Note filing proposal', cls: 'warn' },
         ],
-        userMsg: 'Draft the v1.8.1 release notes, add edge-case tests, and have Claude review the public copy.',
+        userMsg: 'Draft the v1.8.2 release notes, add edge-case tests, and have Claude review the public copy.',
         replyIntro: 'Split into two background tasks following your preferences—keep chatting here anytime:',
         replyBullets: [
           'Edge-case tests and code checks are running on <strong>Codex</strong> in an isolated copy so your current folder stays clean.',
@@ -399,7 +399,7 @@ export const COPY = {
         conflictBtns: ['Just this once', 'Update habit'],
       },
       view1: {
-        title: 'Multi-step pipeline · v1.8.1 release check',
+        title: 'Multi-step pipeline · v1.8.2 release check',
         meta: '3 tasks · Automatic handoff · Steer anytime',
         stages: [
           {
@@ -442,7 +442,7 @@ export const COPY = {
         meta: 'Zero-auth locally · Verified remotely',
         termLines: [
           { txt: '$ current/start.sh', cls: 't-cmd' },
-          { txt: '✓ Neko v1.8.1 running locally at http://127.0.0.1:8000', cls: 't-ok' },
+          { txt: '✓ Neko v1.8.2 running locally at http://127.0.0.1:8000', cls: 't-ok' },
           { txt: '✓ Reusing signed-in local tools: Codex · Claude Code', cls: '' },
           { txt: '✓ Offline model ready: Ollama (sensitive files stay local)', cls: '' },
           { txt: '✓ One-time phone QR pairing code ready (expires in 5m)', cls: 't-ok' },
