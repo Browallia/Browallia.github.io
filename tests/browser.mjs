@@ -99,7 +99,7 @@ try {
       assert.equal(await p.locator(`[data-panel="${i}"]`).isVisible(), true);
       await widthOK(p, `stage-${width}-${i}`);
     }
-    for (const i of [0, 1, 2]) {
+    for (const i of [0, 1, 2, 3]) {
       await p.locator(`[data-install="${i}"]`).click();
       const panel = p.locator(`#install-panel-${i}`);
       assert.equal(await p.locator('#quick-start [role=tabpanel]:visible').count(), 1);
@@ -110,7 +110,7 @@ try {
     await faq.locator('summary').click();
     assert.equal(await faq.getAttribute('open'), '');
     await language(p, 'zh');
-    assert.equal(await p.locator('[data-install="2"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await p.locator('[data-install="3"]').getAttribute('aria-selected'), 'true');
     assert.equal(await p.locator('[data-view="3"]').getAttribute('aria-selected'), 'true');
     assert.equal(await p.locator('[data-panel="3"]').isVisible(), true);
     assert.equal(await faq.getAttribute('open'), '');

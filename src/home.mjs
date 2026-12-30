@@ -6,6 +6,17 @@ import { META, version, pluginsCount, releaseLink, releaseDate } from './site-me
 import { HOME_UI } from './home-ui.mjs';
 
 const SVG = globalThis.NekoIcons;
+const WINDOWS_COMMAND = `$base = 'https://github.com/Browallia/neko-agent/releases/latest/download'
+Invoke-WebRequest -UseBasicParsing "$base/install.ps1" -OutFile install.ps1
+Invoke-WebRequest -UseBasicParsing "$base/SHA256SUMS.txt" -OutFile SHA256SUMS.txt
+$hash = (Get-FileHash .\\install.ps1 -Algorithm SHA256).Hash
+if ((Get-Content .\\SHA256SUMS.txt) -notcontains "$hash  install.ps1") { throw 'Invalid installer checksum' }
+$root = Join-Path $env:LOCALAPPDATA 'neko-agent'
+.\\install.ps1 -InstallDir $root
+if ($LASTEXITCODE) { throw 'Installation failed' }
+$env:PERSONAL_AGENT_HOME = Join-Path $root 'data'
+& "$root\\current\\start.ps1"`;
+
 const SOURCE_COMMAND = `git clone https://github.com/Browallia/neko-agent.git
 cd neko-agent
 python3 -m venv .venv
@@ -15,6 +26,12 @@ cp .env.example .env
 
 const INSTALL_LINKS = [
   `href="${AGENT}/releases/latest/download/install.sh"`,
+  releaseLink,
+  `href="${AGENT}/releases/latest/download/SHA256SUMS.txt"`,
+  `href="${OPS}"`,
+];
+const WINDOWS_INSTALL_LINKS = [
+  `href="${AGENT}/blob/main/scripts/install.ps1"`,
   releaseLink,
   `href="${AGENT}/releases/latest/download/SHA256SUMS.txt"`,
   `href="${OPS}"`,
@@ -392,7 +409,7 @@ export function home(lang) {
             <a class="install-plat" ${releaseLink}>${x.latest} ${version} · ${releaseDate(lang)}</a>
           </div>
 
-          ${[c.install.cmd, SOURCE_COMMAND, x.prompt].map((text, i) => `
+          ${[c.install.cmd, WINDOWS_COMMAND, SOURCE_COMMAND, x.prompt].map((text, i) => `
           <div role="tabpanel" id="install-panel-${i}" aria-labelledby="install-tab-${i}" ${i === 0 ? '' : 'hidden'}>
             ${i > 0 ? `<p class="install-help">${x.help[i - 1]}</p>` : ''}
             <div class="cmd-row">
@@ -401,7 +418,7 @@ export function home(lang) {
             </div>
             <div class="install-foot">
               ${i === 0 ? `<div class="steps-row">${c.install.steps.map((step) => `<span class="step-item"><span class="step-num mono">${step.n}</span>${step.text}</span>`).join('')}</div>` : '<div></div>'}
-              <div class="audit-links">${c.install.links.map((label, n) => `<a ${INSTALL_LINKS[n]}>${label}</a>`).join('')}</div>
+              <div class="audit-links">${c.install.links.map((label, n) => `<a ${(i === 1 ? WINDOWS_INSTALL_LINKS : INSTALL_LINKS)[n]}>${i === 1 && n === 0 ? label.replace('install.sh', 'install.ps1') : label}</a>`).join('')}</div>
             </div>
           </div>`).join('')}
         </div>

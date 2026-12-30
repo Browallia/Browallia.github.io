@@ -64,7 +64,7 @@
           <div class="hero-badge-row">
             <div class="hero-badge">
               <span class="dot-accent"></span>
-              <a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url><strong class="mono" data-neko-version>v1.8.2</strong></a>
+              <a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url><strong class="mono" data-neko-version>v1.8.3</strong></a>
               <span class="release-date"><time data-neko-release-date datetime="2026-12-29">2026年12月29日</time> 发布</span>
               <span class="sep" aria-hidden="true">·</span>
               <span class="hero-open">Apache-2.0 开源</span>
@@ -74,7 +74,7 @@
             <div class="hero-metrics">
               <a data-neko-stars-group href="https://github.com/Browallia/neko-agent/stargazers" ><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m8 1.5 2 4.2 4.7.6-3.4 3.3.8 4.7L8 12.1l-4.2 2.2.8-4.7L1.3 6.3 6 5.7Z"/></svg> GitHub 星标 <strong class="mono" data-neko-stars>5</strong></a>
               <a href="plugins/"><span class="mono" data-neko-plugins-count>7</span> 款官方扩展</a>
-              <a class="mobile-version" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>最新 <strong class="mono" data-neko-version>v1.8.2</strong></a>
+              <a class="mobile-version" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>最新 <strong class="mono" data-neko-version>v1.8.3</strong></a>
             </div>
           </div>
           <h1>跑在自己电脑上的<br/>多模型 AI 工作台</h1>
@@ -83,7 +83,7 @@
             <a class="btn btn-primary" href="#quick-start"><span>一键安装 Neko</span><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
             <a class="btn btn-secondary" href="plugins/"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>浏览喵喵当铺</span><span class="count-chip"><span class="mono" data-neko-plugins-count>7</span></span></a>
           </div>
-          <p class="hero-meta">支持 <strong>macOS · Linux · Windows (WSL) · iPhone 随行</strong> · 可直接复用已登录的 Codex、Claude Code 与本地模型</p>
+          <p class="hero-meta">支持 <strong>macOS · Linux · Windows · iPhone 随行</strong> · 支持 Codex、Claude Code、GitHub Copilot CLI 与本地模型</p>
         </div>
 
         <!-- Floating Segmented Switcher -->
@@ -163,7 +163,7 @@
             <div class="shell-chrome"><span class="chrome-title">手机随行 · 实机画面</span></div>
             <div class="phone-panel">
               <div class="alt-term">
-                <strong>✓ Neko <strong class="mono" data-neko-version>v1.8.2</strong> 已在本机启动</strong>
+                <strong>✓ Neko <strong class="mono" data-neko-version>v1.8.3</strong> 已在本机启动</strong>
                 <span>用一次性二维码配对手机。</span>
                 <span>在手机查看进度，对话和笔记仍保存在电脑上。</span>
               </div>
@@ -181,9 +181,9 @@
           <div class="compat-list">
             <span>原生支持你电脑上的工具与模型</span>
             <span class="compat-sep">|</span>
-            <span class="compat-chip">Codex</span><span class="compat-sep">·</span><span class="compat-chip">Claude Code</span><span class="compat-sep">·</span><span class="compat-chip">DeepSeek</span><span class="compat-sep">·</span><span class="compat-chip">Gemini</span><span class="compat-sep">·</span><span class="compat-chip">Ollama 本地模型</span><span class="compat-sep">·</span><span class="compat-chip">自定义接口</span>
+            <span class="compat-chip">Codex</span><span class="compat-sep">·</span><span class="compat-chip">Claude Code</span><span class="compat-sep">·</span><span class="compat-chip">GitHub Copilot CLI</span><span class="compat-sep">·</span><span class="compat-chip">DeepSeek</span><span class="compat-sep">·</span><span class="compat-chip">Gemini</span><span class="compat-sep">·</span><span class="compat-chip">Ollama 本地模型</span><span class="compat-sep">·</span><span class="compat-chip">自定义接口</span>
           </div>
-          <span>复用本机已有登录状态，不捆绑额外会员</span>
+          <span>使用现有账号与本地模型，不捆绑额外会员</span>
         </div>
       </div>
     </section>
@@ -511,9 +511,9 @@
         <div class="install-card">
           <div class="install-top">
             <div class="install-tabs" role="tablist" aria-label="安装 Neko">
-              <button type="button" id="install-tab-0" role="tab" aria-controls="install-panel-0" aria-selected="true" tabindex="0" data-install="0" class="itab active">一键安装</button><button type="button" id="install-tab-1" role="tab" aria-controls="install-panel-1" aria-selected="false" tabindex="-1" data-install="1" class="itab ">源码运行</button><button type="button" id="install-tab-2" role="tab" aria-controls="install-panel-2" aria-selected="false" tabindex="-1" data-install="2" class="itab ">让 AI 帮你装</button>
+              <button type="button" id="install-tab-0" role="tab" aria-controls="install-panel-0" aria-selected="true" tabindex="0" data-install="0" class="itab active">macOS / Linux</button><button type="button" id="install-tab-1" role="tab" aria-controls="install-panel-1" aria-selected="false" tabindex="-1" data-install="1" class="itab ">Windows (PowerShell)</button><button type="button" id="install-tab-2" role="tab" aria-controls="install-panel-2" aria-selected="false" tabindex="-1" data-install="2" class="itab ">源码运行</button><button type="button" id="install-tab-3" role="tab" aria-controls="install-panel-3" aria-selected="false" tabindex="-1" data-install="3" class="itab ">让 AI 帮你装</button>
             </div>
-            <a class="install-plat" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>最新 <strong class="mono" data-neko-version>v1.8.2</strong> · <time data-neko-release-date datetime="2026-12-29">2026年12月29日</time></a>
+            <a class="install-plat" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>最新 <strong class="mono" data-neko-version>v1.8.3</strong> · <time data-neko-release-date datetime="2026-12-29">2026年12月29日</time></a>
           </div>
 
 
@@ -525,10 +525,30 @@
             </div>
             <div class="install-foot">
               <div class="steps-row"><span class="step-item"><span class="step-num mono">01</span>下载并运行安装脚本</span><span class="step-item"><span class="step-num mono">02</span>浏览器打开 127.0.0.1:8000</span><span class="step-item"><span class="step-num mono">03</span>自动识别已登录的模型工具</span></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>更新说明</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">校验下载文件</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>更新说明</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">校验下载文件</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
             </div>
           </div>
           <div role="tabpanel" id="install-panel-1" aria-labelledby="install-tab-1" hidden>
+            <p class="install-help">需 PowerShell 5.1+（NTFS）与 Python ≥ 3.11（含 venv 与 pip）。安装完成后访问 http://127.0.0.1:8000。</p>
+            <div class="cmd-row">
+              <pre class="cmd-code mono"><code>$base = &#39;https://github.com/Browallia/neko-agent/releases/latest/download&#39;
+Invoke-WebRequest -UseBasicParsing &quot;$base/install.ps1&quot; -OutFile install.ps1
+Invoke-WebRequest -UseBasicParsing &quot;$base/SHA256SUMS.txt&quot; -OutFile SHA256SUMS.txt
+$hash = (Get-FileHash .\install.ps1 -Algorithm SHA256).Hash
+if ((Get-Content .\SHA256SUMS.txt) -notcontains &quot;$hash  install.ps1&quot;) { throw &#39;Invalid installer checksum&#39; }
+$root = Join-Path $env:LOCALAPPDATA &#39;neko-agent&#39;
+.\install.ps1 -InstallDir $root
+if ($LASTEXITCODE) { throw &#39;Installation failed&#39; }
+$env:PERSONAL_AGENT_HOME = Join-Path $root &#39;data&#39;
+&amp; &quot;$root\current\start.ps1&quot;</code></pre>
+              <button type="button" class="copy-btn" data-copy-code><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span>复制命令</span></button>
+            </div>
+            <div class="install-foot">
+              <div></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/blob/main/scripts/install.ps1">查看 install.ps1</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>更新说明</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">校验下载文件</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
+            </div>
+          </div>
+          <div role="tabpanel" id="install-panel-2" aria-labelledby="install-tab-2" hidden>
             <p class="install-help">需 Python ≥ 3.11、Node.js ≥ 22.12（含 npm）和 Git。启动后访问 http://127.0.0.1:8000。</p>
             <div class="cmd-row">
               <pre class="cmd-code mono"><code>git clone https://github.com/Browallia/neko-agent.git
@@ -541,10 +561,10 @@ cp .env.example .env
             </div>
             <div class="install-foot">
               <div></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>更新说明</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">校验下载文件</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>更新说明</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">校验下载文件</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
             </div>
           </div>
-          <div role="tabpanel" id="install-panel-2" aria-labelledby="install-tab-2" hidden>
+          <div role="tabpanel" id="install-panel-3" aria-labelledby="install-tab-3" hidden>
             <p class="install-help">复制以下文字到 Codex、Claude Code 或 Cursor。</p>
             <div class="cmd-row">
               <pre class="cmd-code mono"><code>请按 Neko 官网的部署指南在这台电脑上安装并启动 Neko（https://github.com/Browallia/neko-agent）。如果缺少依赖，请先告诉我。保留现有设置和数据，不显示任何密钥，也不要开放公网访问。完成后告诉我怎么打开 Neko，以及可以使用哪些模型。</code></pre>
@@ -552,7 +572,7 @@ cp .env.example .env
             </div>
             <div class="install-foot">
               <div></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>更新说明</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">校验下载文件</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">查看 install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>更新说明</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">校验下载文件</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署指南</a></div>
             </div>
           </div>
         </div>
@@ -594,7 +614,7 @@ cp .env.example .env
 
   </main>
   <footer class="footer"><div class="wrap footer-inner">
-    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span><span>Neko · Apache-2.0 开源本地 AI 工作台</span><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url><strong class="mono" data-neko-version>v1.8.2</strong></a></div>
+    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span><span>Neko · Apache-2.0 开源本地 AI 工作台</span><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url><strong class="mono" data-neko-version>v1.8.3</strong></a></div>
     <div class="footer-links"><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">部署与运维</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">插件开发文档</a><a href="plugins/">喵喵当铺</a><a href="https://github.com/Browallia/neko-agent/releases">Releases</a><a href="https://github.com/Browallia/neko-agent">GitHub</a></div>
   </div></footer>
 </div>
@@ -630,7 +650,7 @@ cp .env.example .env
           <div class="hero-badge-row">
             <div class="hero-badge">
               <span class="dot-accent"></span>
-              <a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url><strong class="mono" data-neko-version>v1.8.2</strong></a>
+              <a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url><strong class="mono" data-neko-version>v1.8.3</strong></a>
               <span class="release-date">Released <time data-neko-release-date datetime="2026-12-29">Dec 29, 2026</time></span>
               <span class="sep" aria-hidden="true">·</span>
               <span class="hero-open">Apache-2.0 Open Source</span>
@@ -640,7 +660,7 @@ cp .env.example .env
             <div class="hero-metrics">
               <a data-neko-stars-group href="https://github.com/Browallia/neko-agent/stargazers" ><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m8 1.5 2 4.2 4.7.6-3.4 3.3.8 4.7L8 12.1l-4.2 2.2.8-4.7L1.3 6.3 6 5.7Z"/></svg> GitHub stars <strong class="mono" data-neko-stars>5</strong></a>
               <a href="plugins/"><span class="mono" data-neko-plugins-count>7</span> official add-ons</a>
-              <a class="mobile-version" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>Latest <strong class="mono" data-neko-version>v1.8.2</strong></a>
+              <a class="mobile-version" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>Latest <strong class="mono" data-neko-version>v1.8.3</strong></a>
             </div>
           </div>
           <h1>Your AI workspace,<br/>on your computer</h1>
@@ -649,7 +669,7 @@ cp .env.example .env
             <a class="btn btn-primary" href="#quick-start"><span>Install Neko</span><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
             <a class="btn btn-secondary" href="plugins/"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Explore Neko Bazaar</span><span class="count-chip"><span class="mono" data-neko-plugins-count>7</span></span></a>
           </div>
-          <p class="hero-meta">Works on <strong>macOS · Linux · Windows (WSL) · iPhone companion</strong> · Reuses your signed-in Codex, Claude Code, and local models</p>
+          <p class="hero-meta">Works on <strong>macOS · Linux · Windows · iPhone companion</strong> · Works with Codex, Claude Code, GitHub Copilot CLI, and local models</p>
         </div>
 
         <!-- Floating Segmented Switcher -->
@@ -729,7 +749,7 @@ cp .env.example .env
             <div class="shell-chrome"><span class="chrome-title">Neko on your phone</span></div>
             <div class="phone-panel">
               <div class="alt-term">
-                <strong>✓ Neko <strong class="mono" data-neko-version>v1.8.2</strong> is running on this computer</strong>
+                <strong>✓ Neko <strong class="mono" data-neko-version>v1.8.3</strong> is running on this computer</strong>
                 <span>Pair your phone with a one-time QR code.</span>
                 <span>Check progress on your phone while chats and notes stay on your computer.</span>
               </div>
@@ -747,9 +767,9 @@ cp .env.example .env
           <div class="compat-list">
             <span>Works natively with your tools & models</span>
             <span class="compat-sep">|</span>
-            <span class="compat-chip">Codex</span><span class="compat-sep">·</span><span class="compat-chip">Claude Code</span><span class="compat-sep">·</span><span class="compat-chip">DeepSeek</span><span class="compat-sep">·</span><span class="compat-chip">Gemini</span><span class="compat-sep">·</span><span class="compat-chip">Ollama Local</span><span class="compat-sep">·</span><span class="compat-chip">Custom Endpoints</span>
+            <span class="compat-chip">Codex</span><span class="compat-sep">·</span><span class="compat-chip">Claude Code</span><span class="compat-sep">·</span><span class="compat-chip">GitHub Copilot CLI</span><span class="compat-sep">·</span><span class="compat-chip">DeepSeek</span><span class="compat-sep">·</span><span class="compat-chip">Gemini</span><span class="compat-sep">·</span><span class="compat-chip">Ollama Local</span><span class="compat-sep">·</span><span class="compat-chip">Custom Endpoints</span>
           </div>
-          <span>Uses your existing sign-ins—no extra membership required</span>
+          <span>Your own accounts · no extra membership</span>
         </div>
       </div>
     </section>
@@ -1077,9 +1097,9 @@ cp .env.example .env
         <div class="install-card">
           <div class="install-top">
             <div class="install-tabs" role="tablist" aria-label="Install Neko">
-              <button type="button" id="install-tab-0" role="tab" aria-controls="install-panel-0" aria-selected="true" tabindex="0" data-install="0" class="itab active">Install package</button><button type="button" id="install-tab-1" role="tab" aria-controls="install-panel-1" aria-selected="false" tabindex="-1" data-install="1" class="itab ">From source</button><button type="button" id="install-tab-2" role="tab" aria-controls="install-panel-2" aria-selected="false" tabindex="-1" data-install="2" class="itab ">Install with AI help</button>
+              <button type="button" id="install-tab-0" role="tab" aria-controls="install-panel-0" aria-selected="true" tabindex="0" data-install="0" class="itab active">macOS / Linux</button><button type="button" id="install-tab-1" role="tab" aria-controls="install-panel-1" aria-selected="false" tabindex="-1" data-install="1" class="itab ">Windows (PowerShell)</button><button type="button" id="install-tab-2" role="tab" aria-controls="install-panel-2" aria-selected="false" tabindex="-1" data-install="2" class="itab ">From source</button><button type="button" id="install-tab-3" role="tab" aria-controls="install-panel-3" aria-selected="false" tabindex="-1" data-install="3" class="itab ">Install with AI help</button>
             </div>
-            <a class="install-plat" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>Latest <strong class="mono" data-neko-version>v1.8.2</strong> · <time data-neko-release-date datetime="2026-12-29">Dec 29, 2026</time></a>
+            <a class="install-plat" href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>Latest <strong class="mono" data-neko-version>v1.8.3</strong> · <time data-neko-release-date datetime="2026-12-29">Dec 29, 2026</time></a>
           </div>
 
 
@@ -1091,10 +1111,30 @@ cp .env.example .env
             </div>
             <div class="install-foot">
               <div class="steps-row"><span class="step-item"><span class="step-num mono">01</span>Download & run install.sh</span><span class="step-item"><span class="step-num mono">02</span>Open 127.0.0.1:8000 in your browser</span><span class="step-item"><span class="step-num mono">03</span>Auto-detects your signed-in model tools</span></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>Release notes</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Verify downloads</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>Release notes</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Verify downloads</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
             </div>
           </div>
           <div role="tabpanel" id="install-panel-1" aria-labelledby="install-tab-1" hidden>
+            <p class="install-help">Requires PowerShell 5.1+ (NTFS) and Python ≥ 3.11 (with venv and pip). Open http://127.0.0.1:8000 after startup.</p>
+            <div class="cmd-row">
+              <pre class="cmd-code mono"><code>$base = &#39;https://github.com/Browallia/neko-agent/releases/latest/download&#39;
+Invoke-WebRequest -UseBasicParsing &quot;$base/install.ps1&quot; -OutFile install.ps1
+Invoke-WebRequest -UseBasicParsing &quot;$base/SHA256SUMS.txt&quot; -OutFile SHA256SUMS.txt
+$hash = (Get-FileHash .\install.ps1 -Algorithm SHA256).Hash
+if ((Get-Content .\SHA256SUMS.txt) -notcontains &quot;$hash  install.ps1&quot;) { throw &#39;Invalid installer checksum&#39; }
+$root = Join-Path $env:LOCALAPPDATA &#39;neko-agent&#39;
+.\install.ps1 -InstallDir $root
+if ($LASTEXITCODE) { throw &#39;Installation failed&#39; }
+$env:PERSONAL_AGENT_HOME = Join-Path $root &#39;data&#39;
+&amp; &quot;$root\current\start.ps1&quot;</code></pre>
+              <button type="button" class="copy-btn" data-copy-code><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><span>Copy</span></button>
+            </div>
+            <div class="install-foot">
+              <div></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/blob/main/scripts/install.ps1">install.ps1</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>Release notes</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Verify downloads</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
+            </div>
+          </div>
+          <div role="tabpanel" id="install-panel-2" aria-labelledby="install-tab-2" hidden>
             <p class="install-help">Requires Python ≥ 3.11, Node.js ≥ 22.12 (with npm), and Git. Open http://127.0.0.1:8000 after startup.</p>
             <div class="cmd-row">
               <pre class="cmd-code mono"><code>git clone https://github.com/Browallia/neko-agent.git
@@ -1107,10 +1147,10 @@ cp .env.example .env
             </div>
             <div class="install-foot">
               <div></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>Release notes</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Verify downloads</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>Release notes</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Verify downloads</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
             </div>
           </div>
-          <div role="tabpanel" id="install-panel-2" aria-labelledby="install-tab-2" hidden>
+          <div role="tabpanel" id="install-panel-3" aria-labelledby="install-tab-3" hidden>
             <p class="install-help">Paste this prompt into Codex, Claude Code, or Cursor.</p>
             <div class="cmd-row">
               <pre class="cmd-code mono"><code>Follow the Neko setup guide to install and start Neko on this computer (https://github.com/Browallia/neko-agent). Tell me if anything is missing. Keep any existing settings and data private, never show access keys, and keep access local. When it’s ready, tell me how to open Neko and which models I can use.</code></pre>
@@ -1118,7 +1158,7 @@ cp .env.example .env
             </div>
             <div class="install-foot">
               <div></div>
-              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url>Release notes</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Verify downloads</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
+              <div class="audit-links"><a href="https://github.com/Browallia/neko-agent/releases/latest/download/install.sh">install.sh</a><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url>Release notes</a><a href="https://github.com/Browallia/neko-agent/releases/latest/download/SHA256SUMS.txt">Verify downloads</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a></div>
             </div>
           </div>
         </div>
@@ -1160,12 +1200,12 @@ cp .env.example .env
 
   </main>
   <footer class="footer"><div class="wrap footer-inner">
-    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span><span>Neko · Apache-2.0 open-source local AI workspace</span><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.2" data-neko-release-url><strong class="mono" data-neko-version>v1.8.2</strong></a></div>
+    <div class="footer-brand"><span class="brand-mark brand-mark-sm" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 18V7.2L9.4 11H14.6L19 7.2V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9.6" cy="14.6" r="1.2" fill="currentColor"/><circle cx="14.4" cy="14.6" r="1.2" fill="currentColor"/></svg></span><span>Neko · Apache-2.0 open-source local AI workspace</span><a href="https://github.com/Browallia/neko-agent/releases/tag/v1.8.3" data-neko-release-url><strong class="mono" data-neko-version>v1.8.3</strong></a></div>
     <div class="footer-links"><a href="https://github.com/Browallia/neko-agent/blob/main/docs/deployment-and-ops.md">Setup guide</a><a href="https://github.com/Browallia/neko-agent/blob/main/docs/plugin-sdk.md">Plugin developer guide</a><a href="plugins/">Neko Bazaar</a><a href="https://github.com/Browallia/neko-agent/releases">Releases</a><a href="https://github.com/Browallia/neko-agent">GitHub</a></div>
   </div></footer>
 </template>
-  <script type="application/json" id="site-meta">{"version":"v1.8.2","releaseDate":"2026-12-29","releaseUrl":"https://github.com/Browallia/neko-agent/releases/tag/v1.8.2","stars":5,"pluginsCount":7}</script>
-  <script type="application/json" id="site-info">{"zh":{"title":"Neko · 跑在自己电脑上的多模型 AI 助手与工作台","copied":"已复制","copyFailed":"复制失败，请选中文本手动复制。","attr":"zh-CN","description":"你可以一边和 Neko 聊天，一边让不同模型在后台并行处理任务。你的工作习惯、整理好的笔记与历史记录，全部安静地保存在本机。","socialImage":"https://browallia.github.io/assets/og-home-zh.jpg","url":"https://browallia.github.io/zh.html","ui":{"views":"实机界面","play":"播放 10 秒演示","pause":"暂停演示","demo":"10 秒演示","still":"实机画面","unavailable":"请重试播放演示。","workbench":"Neko 工作台","phone":"手机随行 · 实机画面","released":"{date} 发布","latest":"最新","stars":"GitHub 星标","plugins":"{count} 款官方扩展","running":"✓ Neko {version} 已在本机启动","phonePair":"用一次性二维码配对手机。","phonePrivacy":"在手机查看进度，对话和笔记仍保存在电脑上。","scenes":["Neko 对话与后台任务","Neko 任务看板","Neko 笔记和图谱"],"captions":["边聊天边看任务进度，也能展开查看 Neko 参考过的偏好。","打开任务报告，看看现在做到哪一步，或告诉 Neko 接下来怎么改。","点开相关笔记，查看摘要、正文和原始对话。"],"help":["需 Python ≥ 3.11、Node.js ≥ 22.12（含 npm）和 Git。启动后访问 http://127.0.0.1:8000。","复制以下文字到 Codex、Claude Code 或 Cursor。"],"prompt":"请按 Neko 官网的部署指南在这台电脑上安装并启动 Neko（https://github.com/Browallia/neko-agent）。如果缺少依赖，请先告诉我。保留现有设置和数据，不显示任何密钥，也不要开放公网访问。完成后告诉我怎么打开 Neko，以及可以使用哪些模型。","faq":["网页和文档里的文字不会自动成为你的规则。你可以查看已保存规则的来源和修改记录，有冲突时由你决定怎么处理。","Neko 会遵循已保存的规则，参考最近的对话，也会在需要时查找相关的旧笔记、偏好和待办。","在运行 Neko 的电脑上可以直接打开。从手机或其他电脑访问时需要验证，可用一次性二维码配对。请妥善保管访问密钥。","外观主题只改配色、字体等界面设置。其他插件可能和 Neko 一样访问这台电脑上的资源。请先查看权限，只安装并启用你信任的插件。"]}},"en":{"title":"Neko · Self-hosted AI assistant and workspace","copied":"Copied","copyFailed":"Could not copy; select the text to copy manually.","attr":"en","description":"Keep chatting while different AI models work in the background. Your notes, preferences and conversations stay on your computer.","socialImage":"https://browallia.github.io/assets/og-home-en.jpg","url":"https://browallia.github.io/","ui":{"views":"Product views","play":"Play 10-second demo","pause":"Pause demo","demo":"10-second demo","still":"Screenshot","unavailable":"Try playing the demo again.","workbench":"Neko workspace","phone":"Neko on your phone","released":"Released {date}","latest":"Latest","stars":"GitHub stars","plugins":"{count} official add-ons","running":"✓ Neko {version} is running on this computer","phonePair":"Pair your phone with a one-time QR code.","phonePrivacy":"Check progress on your phone while chats and notes stay on your computer.","scenes":["Neko chat and background tasks","Neko task board","Neko notes and graph"],"captions":["Follow tasks while you chat, and see which preferences Neko used.","Open a report, check what’s running, or give Neko new instructions.","Open a related note and follow it back to the original conversation."],"help":["Requires Python ≥ 3.11, Node.js ≥ 22.12 (with npm), and Git. Open http://127.0.0.1:8000 after startup.","Paste this prompt into Codex, Claude Code, or Cursor."],"prompt":"Follow the Neko setup guide to install and start Neko on this computer (https://github.com/Browallia/neko-agent). Tell me if anything is missing. Keep any existing settings and data private, never show access keys, and keep access local. When it’s ready, tell me how to open Neko and which models I can use.","faq":["Text from pages or documents can’t automatically become a rule. You can see where saved rules came from and how they changed. If rules conflict, you decide what to do.","Neko follows your saved rules and refers to recent conversations. It also looks up older notes, preferences, and to-dos when they’re relevant.","You can open Neko directly on the computer running it. Other devices need to verify access. Pair your phone with a one-time code and keep your access key private.","Themes change how Neko looks, including colors and fonts. Other plugins may be able to access the same resources on this computer as Neko. Review the permissions and only install plugins you trust."]}}}</script>
+  <script type="application/json" id="site-meta">{"version":"v1.8.3","releaseDate":"2026-12-29","releaseUrl":"https://github.com/Browallia/neko-agent/releases/tag/v1.8.3","stars":5,"pluginsCount":7}</script>
+  <script type="application/json" id="site-info">{"zh":{"title":"Neko · 跑在自己电脑上的多模型 AI 助手与工作台","copied":"已复制","copyFailed":"复制失败，请选中文本手动复制。","attr":"zh-CN","description":"你可以一边和 Neko 聊天，一边让不同模型在后台并行处理任务。你的工作习惯、整理好的笔记与历史记录，全部安静地保存在本机。","socialImage":"https://browallia.github.io/assets/og-home-zh.jpg","url":"https://browallia.github.io/zh.html","ui":{"views":"实机界面","play":"播放 10 秒演示","pause":"暂停演示","demo":"10 秒演示","still":"实机画面","unavailable":"请重试播放演示。","workbench":"Neko 工作台","phone":"手机随行 · 实机画面","released":"{date} 发布","latest":"最新","stars":"GitHub 星标","plugins":"{count} 款官方扩展","running":"✓ Neko {version} 已在本机启动","phonePair":"用一次性二维码配对手机。","phonePrivacy":"在手机查看进度，对话和笔记仍保存在电脑上。","scenes":["Neko 对话与后台任务","Neko 任务看板","Neko 笔记和图谱"],"captions":["边聊天边看任务进度，也能展开查看 Neko 参考过的偏好。","打开任务报告，看看现在做到哪一步，或告诉 Neko 接下来怎么改。","点开相关笔记，查看摘要、正文和原始对话。"],"help":["需 PowerShell 5.1+（NTFS）与 Python ≥ 3.11（含 venv 与 pip）。安装完成后访问 http://127.0.0.1:8000。","需 Python ≥ 3.11、Node.js ≥ 22.12（含 npm）和 Git。启动后访问 http://127.0.0.1:8000。","复制以下文字到 Codex、Claude Code 或 Cursor。"],"prompt":"请按 Neko 官网的部署指南在这台电脑上安装并启动 Neko（https://github.com/Browallia/neko-agent）。如果缺少依赖，请先告诉我。保留现有设置和数据，不显示任何密钥，也不要开放公网访问。完成后告诉我怎么打开 Neko，以及可以使用哪些模型。","faq":["网页和文档里的文字不会自动成为你的规则。你可以查看已保存规则的来源和修改记录，有冲突时由你决定怎么处理。","Neko 会遵循已保存的规则，参考最近的对话，也会在需要时查找相关的旧笔记、偏好和待办。","在运行 Neko 的电脑上可以直接打开。从手机或其他电脑访问时需要验证，可用一次性二维码配对。请妥善保管访问密钥。","外观主题只改配色、字体等界面设置。其他插件可能和 Neko 一样访问这台电脑上的资源。请先查看权限，只安装并启用你信任的插件。"]}},"en":{"title":"Neko · Self-hosted AI assistant and workspace","copied":"Copied","copyFailed":"Could not copy; select the text to copy manually.","attr":"en","description":"Keep chatting while different AI models work in the background. Your notes, preferences and conversations stay on your computer.","socialImage":"https://browallia.github.io/assets/og-home-en.jpg","url":"https://browallia.github.io/","ui":{"views":"Product views","play":"Play 10-second demo","pause":"Pause demo","demo":"10-second demo","still":"Screenshot","unavailable":"Try playing the demo again.","workbench":"Neko workspace","phone":"Neko on your phone","released":"Released {date}","latest":"Latest","stars":"GitHub stars","plugins":"{count} official add-ons","running":"✓ Neko {version} is running on this computer","phonePair":"Pair your phone with a one-time QR code.","phonePrivacy":"Check progress on your phone while chats and notes stay on your computer.","scenes":["Neko chat and background tasks","Neko task board","Neko notes and graph"],"captions":["Follow tasks while you chat, and see which preferences Neko used.","Open a report, check what’s running, or give Neko new instructions.","Open a related note and follow it back to the original conversation."],"help":["Requires PowerShell 5.1+ (NTFS) and Python ≥ 3.11 (with venv and pip). Open http://127.0.0.1:8000 after startup.","Requires Python ≥ 3.11, Node.js ≥ 22.12 (with npm), and Git. Open http://127.0.0.1:8000 after startup.","Paste this prompt into Codex, Claude Code, or Cursor."],"prompt":"Follow the Neko setup guide to install and start Neko on this computer (https://github.com/Browallia/neko-agent). Tell me if anything is missing. Keep any existing settings and data private, never show access keys, and keep access local. When it’s ready, tell me how to open Neko and which models I can use.","faq":["Text from pages or documents can’t automatically become a rule. You can see where saved rules came from and how they changed. If rules conflict, you decide what to do.","Neko follows your saved rules and refers to recent conversations. It also looks up older notes, preferences, and to-dos when they’re relevant.","You can open Neko directly on the computer running it. Other devices need to verify access. Pair your phone with a one-time code and keep your access key private.","Themes change how Neko looks, including colors and fonts. Other plugins may be able to access the same resources on this computer as Neko. Review the permissions and only install plugins you trust."]}}}</script>
 
   <div id="announce" class="visually-hidden" role="status"></div>
 </body>
